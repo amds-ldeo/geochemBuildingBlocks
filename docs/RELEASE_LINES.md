@@ -8,6 +8,30 @@
 mBB has the same shape: `origin/main` declares `cdif/*/2.0` on every profile, and the
 `profiles-v1.1` tag declares `cdif/*/1.1`.
 
+**mBB runs TWO PARALLEL SNAPSHOT LINES, and the date in a snapshot's name is not the date it
+was cut.** Read the declared version, never the name:
+
+    profiles-v1.1                       2026-09-08   core/1.1   the release tag
+    snapshot-2026-11-16                 2026-11-16   core/1.1
+    snapshot-2026-11-16a                2026-11-23   core/1.1
+    snapshot-2026-11-16b                2026-11-24   core/1.1   <- gBB's 1.1 pin
+    snapshot-2026-11-23                 2026-11-21   core/2.0
+    snapshot-2026-11-23b                2026-11-23   core/2.0
+    snapshot-2026-11-24                 2026-11-24   core/2.0
+    origin/main                         2026-11-28   core/2.0
+
+So the `-16*` series is mBB's 1.1 maintenance line and the `-23*`/`-24` series is its 2.0
+line, and the two interleave by date: `snapshot-2026-11-23` was cut on the 21st, BEFORE
+`-16a` and `-16b`. Picking a pin by sorting names, or by `creatordate`, selects the wrong
+conformance version. Grep the version out of the candidate:
+`git grep -hoE 'w3id\.org/cdif/core/[0-9.]+' <tag> -- '_sources/**/schema.yaml' | sort -u`.
+
+**`snapshot-2026-11-16b` is therefore the NEWEST 1.1-conformance snapshot**, which is what
+makes it the right pin for gBB's 1.1 line. The compromise this file documents is narrow —
+a 1.1-lineage *snapshot* rather than the 1.1 *release tag* — and it is NOT a conformance
+mismatch. (Said otherwise in conversation once, from the fact that `-16b` is reachable from
+mBB main: reachability is not lineage, and mBB maintains 1.1 on a separate line.)
+
 **`release/1.1` is main pinned at `snapshot-2026-11-16b`, NOT at mBB's `profiles-v1.1`
 release tag.** That is a knowing compromise, not an oversight, and the rest of this file is
 why. Read it before changing a vendored pin, moving the `profiles-1.1` tag, or proposing
