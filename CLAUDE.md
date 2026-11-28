@@ -27,6 +27,7 @@ Passages that used to live here and record measurements, decisions and history r
 | `docs/CONFORMANCE_SIDECARS.md` | changing `build_conformance_sidecars.py` or any `conformance.json` |
 | `docs/COLLECTOR.md` | the Collector part, `ada:collectorConfiguration` or `ada:collectors` |
 | `docs/SHARED_CHECKOUT.md` | committing anything regenerated, or working in the main checkout |
+| `docs/RELEASE_LINES.md` | changing a vendored mBB pin, moving the `profiles-1.1` tag, working on `release/1.1`, or proposing parity with an mBB release tag |
 
 ## Commands
 
