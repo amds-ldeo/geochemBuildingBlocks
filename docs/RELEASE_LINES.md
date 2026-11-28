@@ -190,11 +190,30 @@ models are mutually exclusive, so any genuine 1.1 fix has to be authored against
 model. The branch is still the right shape — somewhere to author such a fix — but it will not
 work as "main's fixes flow down".
 
-**The gBB `profiles-1.1` tag goes stale silently.** Before this decision it pointed at
-`9a193061d4` (#308, 2026-11-23) and vendored `snapshot-2026-11-16`, so the published URIs
-served content matching neither the mBB release nor gBB main, and nothing in the repo checks
-for that. Anyone validating a published ADA record from its declared URI rather than from a
-commit pin got pre-#319 schemas.
+**DO NOT MOVE A gBB PROFILE TAG OR A w3id REDIRECT WITHOUT STEPHEN'S DIRECT INSTRUCTION.**
+Standing instruction, 2026-11-28. This is the one rule in this file that is not a
+measurement, and it exists because the paragraph below it reads as an invitation to go and
+fix something. It is not one. Publishing is the irreversible half of this system: a moved tag
+changes what every already-published URI serves, for everyone, with no version history a
+consumer can fall back to. The vendored pin, by contrast, is cheap to bump and has been
+bumped routinely (#315, #319). So the pin moves freely and the tag does not move at all
+without being asked for.
+
+The consequence to accept, rather than work around: when main's profile URIs go to
+`profiles/2.0` and no `profiles/2.0/*` redirect exists, those identifiers do not resolve.
+That is tolerable — they are conformance-class identifiers, nothing in this repo validates
+against them, the ADA loader derives `conformsTo` from record content, and CDIF's detection
+engine reads the `conformance.json` sidecars. It is also exactly the state CDIF's own
+`w3id.org/cdif/.../1.1` is in, which serves documentation rather than a schema. Leave it
+unresolved and say so; do not publish a tag to make a 404 go away.
+
+**The gBB `profiles-1.1` tag goes stale silently, and that is a reporting duty, not a
+licence to move it.** Before this decision it pointed at `9a193061d4` (#308, 2026-11-23) and
+vendored `snapshot-2026-11-16`, so the published URIs served content matching neither the mBB
+release nor gBB main, and nothing in the repo checks for that. Anyone validating a published
+ADA record from its declared URI rather than from a commit pin got pre-#319 schemas. Measure
+it, report it, and wait to be told — the staleness binds harder the moment a line is pinned
+to a snapshot that will keep being bumped, which is what gBB main's 2.0 line will be.
 
 ## Three errors made writing this, all the same mistake
 
