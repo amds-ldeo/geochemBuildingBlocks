@@ -119,13 +119,22 @@ def build_scheme(prop, data, sidecar):
     slug_override = side.get("slug", {})
     alt = side.get("altLabel", {})
     broader = side.get("broader", {})
+    # PER-SCHEME term removal, for a value the workbook lists but that cannot be a state of
+    # THIS property. Deliberately not the shared sentinel predicate: `None` means "no action
+    # was taken", which is a real reported answer for 7 properties in 26 cells
+    # (Chromatographic Separation Applied, Isotope Dilution Spike, ...), so adding it to
+    # SENTINEL_WORDS would turn a published finding into an absence -- the 2026-10-30 ruling.
+    # 85 of the 92 published schemes carry a `None` concept, and a zero REPORT count is the
+    # normal case (157 labels list it, 7 ever report it), so "nobody picked it" is not grounds
+    # for removal. The ground is that the value is meaningless for the property.
+    excluded = set(side.get("exclude", []))
 
     # An alternate label is not itself a concept: it is folded onto the preferred one.
     folded = {v for vs in alt.values() for v in vs}
 
     concepts, slugs = [], {}
     for notation in sorted(data["terms"]):
-        if notation in folded:
+        if notation in folded or notation in excluded:
             continue
         s = slug_override.get(notation) or slugify(notation)
         slugs[notation] = s
@@ -195,6 +204,15 @@ def main():
         for notation in list(side.get("slug", {})) + list(side.get("altLabel", {})):
             if notation not in schemes[pslug][2]["terms"] and notation not in known:
                 print("  WARNING sidecar %s names an absent term: %r" % (pslug, notation))
+        # `exclude` is checked SEPARATELY and against the notation set ALONE, never `known`.
+        # `known` carries slugs as well as notations, and slugify("None") is "none" -- so a
+        # lowercase typo matches the slug of the very term it failed to exclude and the warning
+        # never fires. Verified by introducing the typo on purpose: with `known` in the test it
+        # stayed silent, without it the warning appears. An exclusion that matches nothing is a
+        # silent no-op, which is the whole reason this block exists.
+        for notation in side.get("exclude", []):
+            if notation not in schemes[pslug][2]["terms"]:
+                print("  WARNING sidecar %s excludes an absent term: %r" % (pslug, notation))
         for narrower, up in side.get("broader", {}).items():
             # all_slugs[pslug] maps SLUG -> notation, so the keys are what broader names.
             have = set(all_slugs[pslug])
