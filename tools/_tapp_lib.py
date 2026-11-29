@@ -644,7 +644,7 @@ def slugify_term_code(t: str) -> str:
 # Pinned to the mBB release tag; see the note on CODELIST_SCHEMA in
 # build_instrument_codelist.py and agents.md.
 CODELIST_SCHEMA_URI = ("https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/"
-                       "metadataBuildingBlocks/refs/tags/snapshot-2026-11-16b/"
+                       "metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/"
                        "_sources/profiles/cdifProfile/cdifCodelist/schema.yaml")
 CODELIST_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 CODELIST_DATE_MODIFIED = "2026-07-31"
@@ -2267,13 +2267,13 @@ def _sample_for_provused(tapp_object_first: dict | None, pub_label: str) -> dict
 
 
 _REQUIRED_CONFORMS_TO = [
-    "https://w3id.org/cdif/core/1.1",
-    "https://w3id.org/cdif/discovery/1.1",
-    "https://w3id.org/cdif/data_description/1.1",
-    "https://w3id.org/cdif/provenance/1.1",
-    "https://w3id.org/cdif/manifest/1.1",
-    "https://w3id.org/geochem/metadata/profiles/1.1/adaEPMA",
-    "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct",
+    "https://w3id.org/cdif/core/2.0",
+    "https://w3id.org/cdif/discovery/2.0",
+    "https://w3id.org/cdif/data_description/2.0",
+    "https://w3id.org/cdif/provenance/2.0",
+    "https://w3id.org/cdif/manifest/2.0",
+    "https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA",
+    "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct",
 ]
 
 

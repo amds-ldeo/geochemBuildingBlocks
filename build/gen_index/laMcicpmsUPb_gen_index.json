@@ -35,6 +35,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:ionCounterDeadTimeDefault",
@@ -73,9 +74,11 @@
   "ada:inheritedOrInitialSignalCorrectionDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
+  "ada:referenceValueSourceDefault",
   "ada:detectionLimitMethod",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
@@ -102,9 +105,15 @@
   "laMcicpmsUPb_spikeOutlierFilteringApproachDefault",
   "laMcicpmsUPb_memoryEffectMitigationDefault",
   "laMcicpmsUPb_normalizationStandardsBasedCorrectionDefault",
+  "laMcicpmsUPb_proceduralBlankLevelDefault",
   "laMcicpmsUPb_doubleSpikeMixingRatioDefault",
   "laMcicpmsUPb_ageDatumReferenceEpochDefault",
   "laMcicpmsUPb_errorCorrelationBetweenReportedQuantitiesDefault",
+  "laMcicpmsUPb_referenceMaterialTypeDefault",
+  "laMcicpmsUPb_referenceMaterialIdentifierDefault",
+  "laMcicpmsUPb_referenceValueDefault",
+  "laMcicpmsUPb_referenceValueUncertaintyDefault",
+  "laMcicpmsUPb_referenceValueUncertaintyBasisDefault",
   "laMcicpmsUPb_detectionLimitDefault",
   "laMcicpmsUPb_limitOfQuantificationMethodDefault",
   "laMcicpmsUPb_countingStatisticsErrorDefault",
@@ -165,8 +174,15 @@
   "laMcicpmsUPb_errorCorrelationBetweenReportedQuantities",
   "laMcicpmsUPb_combinationMethod",
   "laMcicpmsUPb_constantsAndReferenceValuesUsed",
-  "laMcicpmsUPb_primaryCalibrationStandardName",
-  "laMcicpmsUPb_secondaryReferenceMaterials",
+  "laMcicpmsUPb_calibrationStandard",
+  "laMcicpmsUPb_qualityControlStandards",
+  "laMcicpmsUPb_referenceMaterials",
+  "laMcicpmsUPb_referenceMaterialType",
+  "laMcicpmsUPb_referenceMaterialIdentifier",
+  "laMcicpmsUPb_referenceValueSource",
+  "laMcicpmsUPb_referenceValue",
+  "laMcicpmsUPb_referenceValueUncertainty",
+  "laMcicpmsUPb_referenceValueUncertaintyBasis",
   "laMcicpmsUPb_countingStatisticsError",
   "laMcicpmsUPb_internalAnalyticalPrecisionAndAssessmentMethod",
   "laMcicpmsUPb_goodnessOfFitOrDispersionStatistic"
@@ -448,6 +464,13 @@
    "required": false
   },
   {
+   "key": "ada:monitoredPropertyRole",
+   "item": "Monitored Property Role",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
+  },
+  {
    "key": "ada:reportedVariablesAndUnits",
    "item": "Reported Variables and Units",
    "jtype": "string",
@@ -714,8 +737,15 @@
    "required": false
   },
   {
-   "key": "ada:primaryCalibrationStandardNameDefault",
-   "item": "Primary Calibration Standard Name",
+   "key": "ada:calibrationStandardDefault",
+   "item": "Calibration Standard",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
+  },
+  {
+   "key": "ada:qualityControlStandardsDefault",
+   "item": "Quality-Control Standards",
    "jtype": "string",
    "cov": 0,
    "required": false
@@ -728,8 +758,15 @@
    "required": false
   },
   {
-   "key": "ada:secondaryReferenceMaterialsDefault",
-   "item": "Secondary Reference Materials",
+   "key": "ada:referenceMaterialsDefault",
+   "item": "Reference Materials",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
+  },
+  {
+   "key": "ada:referenceValueSourceDefault",
+   "item": "Reference Value Source",
    "jtype": "string",
    "cov": 0,
    "required": false

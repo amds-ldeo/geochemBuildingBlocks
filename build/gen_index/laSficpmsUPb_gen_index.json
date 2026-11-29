@@ -32,6 +32,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:ionCounterDeadTimeDefault",
@@ -59,9 +60,11 @@
   "ada:inheritedOrInitialSignalCorrectionDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
+  "ada:referenceValueSourceDefault",
   "ada:detectionLimitMethod",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
@@ -87,8 +90,14 @@
   "laSficpmsUPb_pulseAnalogDetectorNonlinearityCorrectionDefault",
   "laSficpmsUPb_memoryEffectMitigationDefault",
   "laSficpmsUPb_normalizationStandardsBasedCorrectionDefault",
+  "laSficpmsUPb_proceduralBlankLevelDefault",
   "laSficpmsUPb_ageDatumReferenceEpochDefault",
   "laSficpmsUPb_errorCorrelationBetweenReportedQuantitiesDefault",
+  "laSficpmsUPb_referenceMaterialTypeDefault",
+  "laSficpmsUPb_referenceMaterialIdentifierDefault",
+  "laSficpmsUPb_referenceValueDefault",
+  "laSficpmsUPb_referenceValueUncertaintyDefault",
+  "laSficpmsUPb_referenceValueUncertaintyBasisDefault",
   "laSficpmsUPb_detectionLimitDefault",
   "laSficpmsUPb_limitOfQuantificationMethodDefault",
   "laSficpmsUPb_countingStatisticsErrorDefault",
@@ -144,8 +153,15 @@
   "laSficpmsUPb_errorCorrelationBetweenReportedQuantities",
   "laSficpmsUPb_combinationMethod",
   "laSficpmsUPb_constantsAndReferenceValuesUsed",
-  "laSficpmsUPb_primaryCalibrationStandardName",
-  "laSficpmsUPb_secondaryReferenceMaterials",
+  "laSficpmsUPb_calibrationStandard",
+  "laSficpmsUPb_qualityControlStandards",
+  "laSficpmsUPb_referenceMaterials",
+  "laSficpmsUPb_referenceMaterialType",
+  "laSficpmsUPb_referenceMaterialIdentifier",
+  "laSficpmsUPb_referenceValueSource",
+  "laSficpmsUPb_referenceValue",
+  "laSficpmsUPb_referenceValueUncertainty",
+  "laSficpmsUPb_referenceValueUncertaintyBasis",
   "laSficpmsUPb_countingStatisticsError",
   "laSficpmsUPb_internalAnalyticalPrecisionAndAssessmentMethod",
   "laSficpmsUPb_goodnessOfFitOrDispersionStatistic"
@@ -208,6 +224,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:dwellTimePerMassDefault",
@@ -226,9 +243,10 @@
   "ada:reportedDateTypeDefault",
   "ada:inheritedOrInitialSignalCorrectionDefault",
   "ada:combinationMethodDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
   "ada:detectionLimitMethod",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
@@ -460,6 +478,13 @@
    "required": true
   },
   {
+   "key": "ada:monitoredPropertyRole",
+   "item": "Monitored Property Role",
+   "jtype": "string",
+   "cov": 7,
+   "required": true
+  },
+  {
    "key": "ada:reportedVariablesAndUnits",
    "item": "Reported Variables and Units",
    "jtype": "string",
@@ -649,10 +674,17 @@
    "required": false
   },
   {
-   "key": "ada:primaryCalibrationStandardNameDefault",
-   "item": "Primary Calibration Standard Name",
+   "key": "ada:calibrationStandardDefault",
+   "item": "Calibration Standard",
    "jtype": "string",
    "cov": 7,
+   "required": true
+  },
+  {
+   "key": "ada:qualityControlStandardsDefault",
+   "item": "Quality-Control Standards",
+   "jtype": "string",
+   "cov": 2,
    "required": true
   },
   {
@@ -663,11 +695,18 @@
    "required": true
   },
   {
-   "key": "ada:secondaryReferenceMaterialsDefault",
-   "item": "Secondary Reference Materials",
+   "key": "ada:referenceMaterialsDefault",
+   "item": "Reference Materials",
    "jtype": "string",
-   "cov": 2,
+   "cov": 7,
    "required": true
+  },
+  {
+   "key": "ada:referenceValueSourceDefault",
+   "item": "Reference Value Source",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
   },
   {
    "key": "ada:detectionLimitMethod",

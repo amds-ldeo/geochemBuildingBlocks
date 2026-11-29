@@ -32,6 +32,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:signalCollectionMode",
   "ada:ionCounterDeadTimeDefault",
@@ -59,9 +60,11 @@
   "ada:analysisInclusionAndRejectionCriteriaDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
+  "ada:referenceValueSourceDefault",
   "ada:detectionLimitMethod",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
@@ -89,6 +92,12 @@
   "laQicpms_pulseAnalogDetectorNonlinearityCorrectionDefault",
   "laQicpms_memoryEffectMitigationDefault",
   "laQicpms_normalizationStandardsBasedCorrectionDefault",
+  "laQicpms_proceduralBlankLevelDefault",
+  "laQicpms_referenceMaterialTypeDefault",
+  "laQicpms_referenceMaterialIdentifierDefault",
+  "laQicpms_referenceValueDefault",
+  "laQicpms_referenceValueUncertaintyDefault",
+  "laQicpms_referenceValueUncertaintyBasisDefault",
   "laQicpms_detectionLimitDefault",
   "laQicpms_limitOfQuantificationMethodDefault",
   "laQicpms_countingStatisticsErrorDefault",
@@ -145,8 +154,15 @@
   "laQicpms_analysisInclusionAndRejectionCriteria",
   "laQicpms_combinationMethod",
   "laQicpms_constantsAndReferenceValuesUsed",
-  "laQicpms_primaryCalibrationStandardName",
-  "laQicpms_secondaryReferenceMaterials",
+  "laQicpms_calibrationStandard",
+  "laQicpms_qualityControlStandards",
+  "laQicpms_referenceMaterials",
+  "laQicpms_referenceMaterialType",
+  "laQicpms_referenceMaterialIdentifier",
+  "laQicpms_referenceValueSource",
+  "laQicpms_referenceValue",
+  "laQicpms_referenceValueUncertainty",
+  "laQicpms_referenceValueUncertaintyBasis",
   "laQicpms_countingStatisticsError",
   "laQicpms_internalAnalyticalPrecisionAndAssessmentMethod",
   "laQicpms_goodnessOfFitOrDispersionStatistic"
@@ -209,6 +225,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:signalCollectionMode",
   "ada:cellExitDiscriminationVoltageDefault",
@@ -227,9 +244,10 @@
   "ada:analysisInclusionAndRejectionCriteriaDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
   "ada:detectionLimitMethod",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
@@ -461,6 +479,13 @@
    "required": true
   },
   {
+   "key": "ada:monitoredPropertyRole",
+   "item": "Monitored Property Role",
+   "jtype": "string",
+   "cov": 2,
+   "required": true
+  },
+  {
    "key": "ada:reportedVariablesAndUnits",
    "item": "Reported Variables and Units",
    "jtype": "string",
@@ -650,8 +675,15 @@
    "required": true
   },
   {
-   "key": "ada:primaryCalibrationStandardNameDefault",
-   "item": "Primary Calibration Standard Name",
+   "key": "ada:calibrationStandardDefault",
+   "item": "Calibration Standard",
+   "jtype": "string",
+   "cov": 7,
+   "required": true
+  },
+  {
+   "key": "ada:qualityControlStandardsDefault",
+   "item": "Quality-Control Standards",
    "jtype": "string",
    "cov": 7,
    "required": true
@@ -664,11 +696,18 @@
    "required": true
   },
   {
-   "key": "ada:secondaryReferenceMaterialsDefault",
-   "item": "Secondary Reference Materials",
+   "key": "ada:referenceMaterialsDefault",
+   "item": "Reference Materials",
    "jtype": "string",
    "cov": 7,
    "required": true
+  },
+  {
+   "key": "ada:referenceValueSourceDefault",
+   "item": "Reference Value Source",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
   },
   {
    "key": "ada:detectionLimitMethod",

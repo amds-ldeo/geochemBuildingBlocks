@@ -21,6 +21,7 @@
   "ada:edsAcquisitionMode",
   "ada:targetSpeciesDefault",
   "ada:monitoredElements",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:xRayDetectionMethodPerMonitoredElement",
   "ada:xRayLine",
@@ -54,8 +55,10 @@
   "ada:analysisInclusionAndRejectionCriteriaDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
+  "ada:referenceMaterialsDefault",
+  "ada:referenceValueSourceDefault",
   "ada:xRayLineOverlapCorrectionsApplied",
   "ada:detectionLimitMethod",
   "ada:goodnessOfFitOrDispersionStatisticDefault",
@@ -75,6 +78,12 @@
   "sem_blankCorrectionDefault",
   "sem_normalizationStandardsBasedCorrectionDefault",
   "sem_ebsdPatternQualityThresholdDefault",
+  "sem_proceduralBlankLevelDefault",
+  "sem_referenceMaterialTypeDefault",
+  "sem_referenceMaterialIdentifierDefault",
+  "sem_referenceValueDefault",
+  "sem_referenceValueUncertaintyDefault",
+  "sem_referenceValueUncertaintyBasisDefault",
   "sem_detectionLimitDefault",
   "sem_analyticalPrecisionDefault",
   "sem_analyticalAccuracyDefault",
@@ -129,8 +138,15 @@
   "sem_analysisInclusionAndRejectionCriteria",
   "sem_combinationMethod",
   "sem_constantsAndReferenceValuesUsed",
-  "sem_primaryCalibrationStandardName",
-  "sem_secondaryReferenceMaterials",
+  "sem_calibrationStandard",
+  "sem_qualityControlStandards",
+  "sem_referenceMaterials",
+  "sem_referenceMaterialType",
+  "sem_referenceMaterialIdentifier",
+  "sem_referenceValueSource",
+  "sem_referenceValue",
+  "sem_referenceValueUncertainty",
+  "sem_referenceValueUncertaintyBasis",
   "sem_countingStatisticsError",
   "sem_clWavelengthCalibrationReference",
   "sem_goodnessOfFitOrDispersionStatistic"
@@ -185,6 +201,7 @@
   "ada:edsAcquisitionMode",
   "ada:targetSpeciesDefault",
   "ada:monitoredElements",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:xRayDetectionMethodPerMonitoredElement",
   "ada:edsLiveTimePerPointOrPixelDefault",
@@ -207,7 +224,8 @@
   "ada:calibrationFactorAndDeterminationMethodDefault",
   "ada:analysisInclusionAndRejectionCriteriaDefault",
   "ada:combinationMethodDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:referenceMaterialsDefault",
   "ada:goodnessOfFitOrDispersionStatisticDefault"
  ],
  "basic_props": [
@@ -356,6 +374,13 @@
    "item": "Monitored Elements",
    "jtype": "string",
    "cov": 32,
+   "required": true
+  },
+  {
+   "key": "ada:monitoredPropertyRole",
+   "item": "Monitored Property Role",
+   "jtype": "string",
+   "cov": 2,
    "required": true
   },
   {
@@ -590,15 +615,29 @@
    "required": false
   },
   {
-   "key": "ada:primaryCalibrationStandardNameDefault",
-   "item": "Primary Calibration Standard Name",
+   "key": "ada:calibrationStandardDefault",
+   "item": "Calibration Standard",
    "jtype": "string",
    "cov": 1,
    "required": true
   },
   {
-   "key": "ada:secondaryReferenceMaterialsDefault",
-   "item": "Secondary Reference Materials",
+   "key": "ada:qualityControlStandardsDefault",
+   "item": "Quality-Control Standards",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
+  },
+  {
+   "key": "ada:referenceMaterialsDefault",
+   "item": "Reference Materials",
+   "jtype": "string",
+   "cov": 1,
+   "required": true
+  },
+  {
+   "key": "ada:referenceValueSourceDefault",
+   "item": "Reference Value Source",
    "jtype": "string",
    "cov": 0,
    "required": false
