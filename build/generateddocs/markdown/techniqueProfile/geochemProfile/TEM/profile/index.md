@@ -460,28 +460,28 @@ and technique component types on the archive distribution. Mock data for validat
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaTEM"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaTEM"
       }
     ],
     "schema:maintainer": {
@@ -970,28 +970,28 @@ and technique component types on the archive distribution. Mock data for validat
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaTEM"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaTEM"
       }
     ],
     "schema:maintainer": {
@@ -1163,14 +1163,14 @@ ex:adaProduct-file-002 a schema1:DigitalDocument,
     ada:componentType "ada:TEMImage" .
 
 ex:adaProduct-metadata-001 a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/1.1>,
-        <https://w3id.org/cdif/data_description/1.1>,
-        <https://w3id.org/cdif/discovery/1.1>,
-        <https://w3id.org/cdif/manifest/1.1>,
-        <https://w3id.org/cdif/provenance/1.1>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaProduct>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaTEM>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/discovery/2.0>,
+        <https://w3id.org/cdif/manifest/2.0>,
+        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaTEM>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
     schema1:about ex:adaProduct-example-001 ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:dateModified "2026-01-15" ;
@@ -1279,7 +1279,7 @@ allOf:
             type: object
             properties:
               '@id':
-                const: https://w3id.org/geochem/metadata/profiles/1.1/adaTEM
+                const: https://w3id.org/geochem/metadata/profiles/2.0/adaTEM
       title: About This Record
 x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.TEM.profile

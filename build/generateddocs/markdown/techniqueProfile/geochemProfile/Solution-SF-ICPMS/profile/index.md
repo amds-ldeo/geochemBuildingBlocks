@@ -462,28 +462,28 @@ and technique component types on the archive distribution. Mock data for validat
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaSolutionSFICPMS"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaSolutionSFICPMS"
       }
     ],
     "schema:maintainer": {
@@ -991,28 +991,28 @@ and technique component types on the archive distribution. Mock data for validat
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaSolutionSFICPMS"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaSolutionSFICPMS"
       }
     ],
     "schema:maintainer": {
@@ -1152,12 +1152,12 @@ ex:adaSolutionSFICPMS-example-001 a schema1:Dataset,
     schema1:version "1.0" ;
     dqv:hasQualityMeasurement [ dqv:isMeasurementOf "Analytical Accuracy" ;
             dqv:value "no value available: analyticalAccuracyAndAssessmentMethod" ],
-        [ dqv:isMeasurementOf "Within-Session Analytical Precision" ;
-            dqv:value "no value available: withinSessionAnalyticalPrecisionAndAssessmentMethod" ],
-        [ dqv:isMeasurementOf "Between-Session Analytical Precision" ;
-            dqv:value "no value available: betweenSessionAnalyticalPrecisionAndAssessmentMethod" ],
         [ dqv:isMeasurementOf "Oxide production ratio" ;
             dqv:value "no value available: oxideProduction" ],
+        [ dqv:isMeasurementOf "Between-Session Analytical Precision" ;
+            dqv:value "no value available: betweenSessionAnalyticalPrecisionAndAssessmentMethod" ],
+        [ dqv:isMeasurementOf "Within-Session Analytical Precision" ;
+            dqv:value "no value available: withinSessionAnalyticalPrecisionAndAssessmentMethod" ],
         [ dqv:isMeasurementOf "Goodness-of-Fit" ;
             dqv:value "no value available: goodnessOfFitOrDispersionStatistic" ] ;
     prov:wasGeneratedBy [ a schema1:Action,
@@ -1210,14 +1210,14 @@ ex:adaProduct-file-002 a schema1:DigitalDocument,
     ada:componentType "ada:SolutionICPMSTabular" .
 
 ex:adaProduct-metadata-001 a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/1.1>,
-        <https://w3id.org/cdif/data_description/1.1>,
-        <https://w3id.org/cdif/discovery/1.1>,
-        <https://w3id.org/cdif/manifest/1.1>,
-        <https://w3id.org/cdif/provenance/1.1>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaProduct>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaSolutionSFICPMS>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/discovery/2.0>,
+        <https://w3id.org/cdif/manifest/2.0>,
+        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaSolutionSFICPMS>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
     schema1:about ex:adaProduct-example-001 ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:dateModified "2026-01-15" ;
@@ -1327,7 +1327,7 @@ allOf:
             type: object
             properties:
               '@id':
-                const: https://w3id.org/geochem/metadata/profiles/1.1/adaSolutionSFICPMS
+                const: https://w3id.org/geochem/metadata/profiles/2.0/adaSolutionSFICPMS
       title: About This Record
 x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.Solution-SF-ICPMS.profile

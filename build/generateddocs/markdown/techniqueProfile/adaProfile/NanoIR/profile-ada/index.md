@@ -438,28 +438,28 @@ Mock data for validation and testing.
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaNanoIR"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaNanoIR"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       }
     ],
     "schema:maintainer": {
@@ -874,28 +874,28 @@ Mock data for validation and testing.
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaNanoIR"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaNanoIR"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       }
     ],
     "schema:maintainer": {
@@ -1054,14 +1054,14 @@ ex:adaNanoIR-file-002 a schema1:DigitalDocument,
     ada:componentType "ada:methodDescription" .
 
 ex:adaNanoIR-metadata-001 a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/1.1>,
-        <https://w3id.org/cdif/data_description/1.1>,
-        <https://w3id.org/cdif/discovery/1.1>,
-        <https://w3id.org/cdif/manifest/1.1>,
-        <https://w3id.org/cdif/provenance/1.1>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaNanoIR>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaProduct>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/discovery/2.0>,
+        <https://w3id.org/cdif/manifest/2.0>,
+        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaNanoIR>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
     schema1:about ex:adaNanoIR-example-001 ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:dateModified "2026-01-15" ;
@@ -1155,7 +1155,7 @@ allOf:
             additionalProperties: false
             properties:
               '@id':
-                const: https://w3id.org/geochem/metadata/profiles/1.1/adaNanoIR
+                const: https://w3id.org/geochem/metadata/profiles/2.0/adaNanoIR
           x-jsonld-id: http://purl.org/dc/terms/conformsTo
       x-jsonld-id: http://schema.org/subjectOf
 x-jsonld-prefixes:

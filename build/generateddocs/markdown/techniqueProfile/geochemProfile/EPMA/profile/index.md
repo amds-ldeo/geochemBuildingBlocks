@@ -462,28 +462,28 @@ and technique component types on the archive distribution. Mock data for validat
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaEPMA"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA"
       }
     ],
     "schema:maintainer": {
@@ -982,28 +982,28 @@ and technique component types on the archive distribution. Mock data for validat
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/manifest/1.1"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/adaEPMA"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA"
       }
     ],
     "schema:maintainer": {
@@ -1132,12 +1132,12 @@ ex:adaEPMA-example-001 a schema1:Dataset,
         <https://example.org/var/Detection-Limit>,
         <https://example.org/var/Sampling-Unit-Name> ;
     schema1:version "1.0" ;
-    dqv:hasQualityMeasurement [ dqv:isMeasurementOf "Goodness-of-Fit" ;
-            dqv:value "no value available: goodnessOfFitOrDispersionStatistic" ],
+    dqv:hasQualityMeasurement [ dqv:isMeasurementOf "Analytical Precision" ;
+            dqv:value "no value available: analyticalPrecision" ],
         [ dqv:isMeasurementOf "Analytical Accuracy" ;
             dqv:value "no value available: analyticalAccuracy" ],
-        [ dqv:isMeasurementOf "Analytical Precision" ;
-            dqv:value "no value available: analyticalPrecision" ] ;
+        [ dqv:isMeasurementOf "Goodness-of-Fit" ;
+            dqv:value "no value available: goodnessOfFitOrDispersionStatistic" ] ;
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:actionProcess ex:epmaTAPP-P0 ;
@@ -1197,14 +1197,14 @@ ex:adaProduct-file-002 a schema1:DigitalDocument,
     ada:componentType "ada:EPMAImage" .
 
 ex:adaProduct-metadata-001 a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/1.1>,
-        <https://w3id.org/cdif/data_description/1.1>,
-        <https://w3id.org/cdif/discovery/1.1>,
-        <https://w3id.org/cdif/manifest/1.1>,
-        <https://w3id.org/cdif/provenance/1.1>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaEPMA>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/adaProduct>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/discovery/2.0>,
+        <https://w3id.org/cdif/manifest/2.0>,
+        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
     schema1:about ex:adaProduct-example-001 ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:dateModified "2026-01-15" ;
@@ -1305,7 +1305,7 @@ allOf:
             type: object
             properties:
               '@id':
-                const: https://w3id.org/geochem/metadata/profiles/1.1/adaEPMA
+                const: https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA
       title: About This Record
 x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.profile

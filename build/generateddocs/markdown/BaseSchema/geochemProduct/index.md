@@ -35,7 +35,7 @@ It composes the CDIF profiles and adds the generic geochem surface:
   mapping for tabular-text files. File-classification vocabulary (e.g. ADA
   `ada:componentType`) is added by the extending profile.
 
-A record declares conformance to `https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct`
+A record declares conformance to `https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct`
 (alongside the CDIF profile URIs). Extending profiles add their own conformance URI, so
 a record self-declares the full profile chain.
 
@@ -279,22 +279,22 @@ their delivery-packaging vocabulary (see adaProduct).
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/data_structure/1.1"
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       }
     ],
     "schema:maintainer": {
@@ -546,22 +546,22 @@ their delivery-packaging vocabulary (see adaProduct).
     "schema:dateModified": "2026-01-15",
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/core/1.1"
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/1.1"
+        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/1.1"
+        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/1.1"
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/data_structure/1.1"
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
-        "@id": "https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct"
+        "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       }
     ],
     "schema:maintainer": {
@@ -653,12 +653,12 @@ ex:geochemProduct-example-001 a schema1:Dataset,
     schema1:name "Example ICP-MS Instrument" .
 
 ex:geochemProduct-metadata-001 a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/1.1>,
-        <https://w3id.org/cdif/data_description/1.1>,
-        <https://w3id.org/cdif/data_structure/1.1>,
-        <https://w3id.org/cdif/discovery/1.1>,
-        <https://w3id.org/cdif/provenance/1.1>,
-        <https://w3id.org/geochem/metadata/profiles/1.1/geochemProduct> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/data_structure/2.0>,
+        <https://w3id.org/cdif/discovery/2.0>,
+        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
     schema1:about ex:geochemProduct-example-001 ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:dateModified "2026-01-15" ;
@@ -706,7 +706,7 @@ description: 'Generic schema for JSON-LD metadata documenting an analytical prod
   (componentType) scheme, and delivery-packaging rules.'
 type: object
 allOf:
-- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-16b/_sources/profiles/cdifProfile/cdifCore/schema.yaml
+- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifCore/schema.yaml
 - if:
     anyOf:
     - properties:
@@ -745,7 +745,7 @@ allOf:
       required:
       - schema:distribution
   then:
-    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-16b/_sources/profiles/cdifProfile/cdifDataDescription/schema.yaml
+    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataDescription/schema.yaml
 - if:
     properties:
       schema:distribution:
@@ -760,8 +760,8 @@ allOf:
           required:
           - '@type'
   then:
-    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-16b/_sources/profiles/cdifProfile/cdifManifest/schema.yaml
-- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-16b/_sources/profiles/cdifProfile/cdifProvenance/schema.yaml
+    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifManifest/schema.yaml
+- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifProvenance/schema.yaml
 - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemBaseProfile/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
