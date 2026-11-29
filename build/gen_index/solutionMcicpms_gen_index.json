@@ -30,6 +30,7 @@
   "ada:plasmaThermalMode",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:collectorConfiguration",
@@ -66,9 +67,11 @@
   "ada:analysisInclusionAndRejectionCriteriaDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
+  "ada:referenceValueSourceDefault",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
   "ada:detectionLimitMethod",
@@ -90,7 +93,13 @@
   "solutionMcicpms_memoryEffectMitigationDefault",
   "solutionMcicpms_uncertaintyPropagationMethodDefault",
   "solutionMcicpms_normalizationStandardsBasedCorrectionDefault",
+  "solutionMcicpms_proceduralBlankLevelDefault",
   "solutionMcicpms_errorCorrelationBetweenReportedQuantitiesDefault",
+  "solutionMcicpms_referenceMaterialTypeDefault",
+  "solutionMcicpms_referenceMaterialIdentifierDefault",
+  "solutionMcicpms_referenceValueDefault",
+  "solutionMcicpms_referenceValueUncertaintyDefault",
+  "solutionMcicpms_referenceValueUncertaintyBasisDefault",
   "solutionMcicpms_countingStatisticsErrorDefault",
   "solutionMcicpms_internalAnalyticalPrecisionAndAssessmentMethodDefault",
   "solutionMcicpms_betweenSessionAnalyticalPrecisionAndAssessmentMethodDefault",
@@ -139,8 +148,15 @@
   "solutionMcicpms_errorCorrelationBetweenReportedQuantities",
   "solutionMcicpms_combinationMethod",
   "solutionMcicpms_constantsAndReferenceValuesUsed",
-  "solutionMcicpms_primaryCalibrationStandardName",
-  "solutionMcicpms_secondaryReferenceMaterials",
+  "solutionMcicpms_calibrationStandard",
+  "solutionMcicpms_qualityControlStandards",
+  "solutionMcicpms_referenceMaterials",
+  "solutionMcicpms_referenceMaterialType",
+  "solutionMcicpms_referenceMaterialIdentifier",
+  "solutionMcicpms_referenceValueSource",
+  "solutionMcicpms_referenceValue",
+  "solutionMcicpms_referenceValueUncertainty",
+  "solutionMcicpms_referenceValueUncertaintyBasis",
   "solutionMcicpms_countingStatisticsError",
   "solutionMcicpms_internalAnalyticalPrecisionAndAssessmentMethod",
   "solutionMcicpms_goodnessOfFitOrDispersionStatistic"
@@ -200,6 +216,7 @@
   "ada:plasmaThermalMode",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:collectorConfiguration",
@@ -230,9 +247,10 @@
   "ada:analysisInclusionAndRejectionCriteriaDefault",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
   "ada:goodnessOfFitOrDispersionStatisticDefault"
@@ -444,6 +462,13 @@
   {
    "key": "ada:monitoredMasses",
    "item": "Monitored Masses",
+   "jtype": "string",
+   "cov": 14,
+   "required": true
+  },
+  {
+   "key": "ada:monitoredPropertyRole",
+   "item": "Monitored Property Role",
    "jtype": "string",
    "cov": 14,
    "required": true
@@ -701,10 +726,17 @@
    "required": true
   },
   {
-   "key": "ada:primaryCalibrationStandardNameDefault",
-   "item": "Primary Calibration Standard Name",
+   "key": "ada:calibrationStandardDefault",
+   "item": "Calibration Standard",
    "jtype": "string",
    "cov": 14,
+   "required": true
+  },
+  {
+   "key": "ada:qualityControlStandardsDefault",
+   "item": "Quality-Control Standards",
+   "jtype": "string",
+   "cov": 13,
    "required": true
   },
   {
@@ -715,11 +747,18 @@
    "required": true
   },
   {
-   "key": "ada:secondaryReferenceMaterialsDefault",
-   "item": "Secondary Reference Materials",
+   "key": "ada:referenceMaterialsDefault",
+   "item": "Reference Materials",
    "jtype": "string",
-   "cov": 13,
+   "cov": 14,
    "required": true
+  },
+  {
+   "key": "ada:referenceValueSourceDefault",
+   "item": "Reference Value Source",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
   },
   {
    "key": "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",

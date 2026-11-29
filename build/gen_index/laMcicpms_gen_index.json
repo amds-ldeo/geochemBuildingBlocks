@@ -34,6 +34,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:ionCounterDeadTimeDefault",
@@ -69,9 +70,11 @@
   "ada:doubleSpikeInversionAlgorithm",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
   "ada:calibrationStandardMeasurementFrequency",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:referenceMaterialsDefault",
+  "ada:referenceValueSourceDefault",
   "ada:detectionLimitMethod",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
@@ -98,7 +101,13 @@
   "laMcicpms_spikeOutlierFilteringApproachDefault",
   "laMcicpms_memoryEffectMitigationDefault",
   "laMcicpms_normalizationStandardsBasedCorrectionDefault",
+  "laMcicpms_proceduralBlankLevelDefault",
   "laMcicpms_doubleSpikeMixingRatioDefault",
+  "laMcicpms_referenceMaterialTypeDefault",
+  "laMcicpms_referenceMaterialIdentifierDefault",
+  "laMcicpms_referenceValueDefault",
+  "laMcicpms_referenceValueUncertaintyDefault",
+  "laMcicpms_referenceValueUncertaintyBasisDefault",
   "laMcicpms_detectionLimitDefault",
   "laMcicpms_limitOfQuantificationMethodDefault",
   "laMcicpms_countingStatisticsErrorDefault",
@@ -156,8 +165,15 @@
   "laMcicpms_doubleSpikeMixingRatio",
   "laMcicpms_combinationMethod",
   "laMcicpms_constantsAndReferenceValuesUsed",
-  "laMcicpms_primaryCalibrationStandardName",
-  "laMcicpms_secondaryReferenceMaterials",
+  "laMcicpms_calibrationStandard",
+  "laMcicpms_qualityControlStandards",
+  "laMcicpms_referenceMaterials",
+  "laMcicpms_referenceMaterialType",
+  "laMcicpms_referenceMaterialIdentifier",
+  "laMcicpms_referenceValueSource",
+  "laMcicpms_referenceValue",
+  "laMcicpms_referenceValueUncertainty",
+  "laMcicpms_referenceValueUncertaintyBasis",
   "laMcicpms_countingStatisticsError",
   "laMcicpms_internalAnalyticalPrecisionAndAssessmentMethod",
   "laMcicpms_goodnessOfFitOrDispersionStatistic"
@@ -221,6 +237,7 @@
   "ada:analysisSequenceDefault",
   "ada:targetSpeciesDefault",
   "ada:monitoredMasses",
+  "ada:monitoredPropertyRole",
   "ada:reportedVariablesAndUnits",
   "ada:massResolutionAssignment",
   "ada:backgroundCountTimeDefault",
@@ -249,8 +266,9 @@
   "ada:internalNormalizationElementAndIsotopeRatio",
   "ada:combinationMethodDefault",
   "ada:constantsAndReferenceValuesUsedDefault",
-  "ada:primaryCalibrationStandardNameDefault",
-  "ada:secondaryReferenceMaterialsDefault",
+  "ada:calibrationStandardDefault",
+  "ada:qualityControlStandardsDefault",
+  "ada:referenceMaterialsDefault",
   "ada:withinSessionAnalyticalPrecisionAndAssessmentMethod",
   "ada:analyticalAccuracyAndAssessmentMethod",
   "ada:goodnessOfFitOrDispersionStatisticDefault"
@@ -490,6 +508,13 @@
   {
    "key": "ada:monitoredMasses",
    "item": "Monitored Masses",
+   "jtype": "string",
+   "cov": 1,
+   "required": true
+  },
+  {
+   "key": "ada:monitoredPropertyRole",
+   "item": "Monitored Property Role",
    "jtype": "string",
    "cov": 1,
    "required": true
@@ -740,8 +765,15 @@
    "required": true
   },
   {
-   "key": "ada:primaryCalibrationStandardNameDefault",
-   "item": "Primary Calibration Standard Name",
+   "key": "ada:calibrationStandardDefault",
+   "item": "Calibration Standard",
+   "jtype": "string",
+   "cov": 1,
+   "required": true
+  },
+  {
+   "key": "ada:qualityControlStandardsDefault",
+   "item": "Quality-Control Standards",
    "jtype": "string",
    "cov": 1,
    "required": true
@@ -754,11 +786,18 @@
    "required": false
   },
   {
-   "key": "ada:secondaryReferenceMaterialsDefault",
-   "item": "Secondary Reference Materials",
+   "key": "ada:referenceMaterialsDefault",
+   "item": "Reference Materials",
    "jtype": "string",
    "cov": 1,
    "required": true
+  },
+  {
+   "key": "ada:referenceValueSourceDefault",
+   "item": "Reference Value Source",
+   "jtype": "string",
+   "cov": 0,
+   "required": false
   },
   {
    "key": "ada:detectionLimitMethod",

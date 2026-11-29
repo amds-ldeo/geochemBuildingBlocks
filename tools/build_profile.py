@@ -247,7 +247,7 @@ PROFILES = {
         title="ADA TIMS Product Profile"),                    # Thermal ionization mass spectrometry | TIMSProcessedTabular, TIMSRawCollection
 }
 
-CID_BASE = "https://w3id.org/geochem/metadata/profiles/1.1/"
+CID_BASE = "https://w3id.org/geochem/metadata/profiles/2.0/"
 
 #: Profiles that mean "any <technique>" and so form a family with their directory-prefixed
 #: siblings. CANONICAL HERE because two consumers need it and a second copy would drift:
@@ -645,9 +645,9 @@ def _example_monolithic(ex, cfg, component_types):
         so["@id"] = f"ex:{cfg['cid']}-monolithic-metadata-001"
         so["schema:about"] = {"@id": m["@id"]}
         ct = [x for x in so.get("dcterms:conformsTo", [])
-              if not (isinstance(x, dict) and x.get("@id") == "https://w3id.org/cdif/manifest/1.1")]
-        if not any(isinstance(x, dict) and x.get("@id") == "https://w3id.org/cdif/data_structure/1.1" for x in ct):
-            ct.append({"@id": "https://w3id.org/cdif/data_structure/1.1"})
+              if not (isinstance(x, dict) and x.get("@id") == "https://w3id.org/cdif/manifest/2.0")]
+        if not any(isinstance(x, dict) and x.get("@id") == "https://w3id.org/cdif/data_structure/2.0" for x in ct):
+            ct.append({"@id": "https://w3id.org/cdif/data_structure/2.0"})
         so["dcterms:conformsTo"] = ct
         m["schema:subjectOf"] = so
     return m

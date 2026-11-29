@@ -2,7 +2,7 @@
 
 Every ADA record declares its profiles at `schema:subjectOf.dcterms:conformsTo` -- 7,447 of
 7,447, 36 distinct cids. A *cid* is the conformance-class identifier, the last segment of a
-profile URI: a record asserting `https://w3id.org/geochem/metadata/profiles/1.1/adaSEM` declares the
+profile URI: a record asserting `https://w3id.org/geochem/metadata/profiles/2.0/adaSEM` declares the
 cid `adaSEM`. It is the same string a block pins in its `contains` const and the same one
 `build_profile.PROFILES` carries as `cid=`, so one cid is meant to name exactly one schema.
 
