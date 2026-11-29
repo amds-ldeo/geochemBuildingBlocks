@@ -91,7 +91,7 @@ allOf:
                 - schema:value
               - &id004
                 title: Beam Raster Dimensions
-                description: Dimensions of the small area over which the beam is rastered at a single analysis point, reported as width × height in µm. Applicable when Beam Mode = Rastered; defines the effective spatial footprint of the measurement. Not applicable when mapping.
+                description: Dimensions of the small area over which the beam is rastered at a single analysis point, reported as width × height in µm, X (along a scan line) first. Applicable when Beam Mode = Rastered; defines the effective spatial footprint of the measurement. Not applicable when mapping.
                 type: object
                 properties:
                   '@id':
@@ -382,7 +382,7 @@ allOf:
                 - schema:unitText
               - &id015
                 title: Step Size / Pixel Size
-                description: Centre-to-centre distance between adjacent measurement points (WDS mapping) or pixels (EDS mapping) in µm.
+                description: 'Centre-to-centre distance between adjacent measurement points (WDS mapping) or pixels (EDS mapping) in µm, given as X × Y: X is the step along a scan line, Y the step between lines. A square grid is recorded with both values equal (e.g., 2.5 x 2.5).'
                 type: object
                 properties:
                   '@id':
@@ -1066,7 +1066,7 @@ allOf:
           - dqv:isMeasurementOf
       title: Quality Measurements
     ada:mapDimensions:
-      description: Number of pixels in the EDS map in the X and Y directions. Based on the area of interest and selected pixel size.
+      description: 'Number of pixels in the X-ray map (EDS or WDS), given as X × Y: X is the number of pixels along a scan line, Y the number of lines. Based on the area of interest and selected pixel size.'
       anyOf:
       - type: number
       - type: array
@@ -1079,7 +1079,7 @@ allOf:
       type: array
       items: &id027
         title: Map Area
-        description: Physical extent of the mapped region, given either as width × height in µm or as a total area in µm² or mm², and equal to (map width in pixels × step size) × (map height in pixels × step size). Complements the map's pixel-grid dimensions by recording the physical scale of the mapped region.
+        description: 'Physical extent of the mapped region, given as width × height in µm, X (along a scan line) first, and equal to (map width in pixels × X step) × (map height in pixels × Y step). Complements the map''s pixel-grid dimensions by recording the physical scale of the mapped region. A total area in µm² or mm² is not recorded: it is the product of the two values.'
         type: object
         properties:
           '@id':

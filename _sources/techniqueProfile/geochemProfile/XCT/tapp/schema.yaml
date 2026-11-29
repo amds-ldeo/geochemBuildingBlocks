@@ -1,6 +1,6 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Lab-XCT Technique-Aligned Protocol Profile (labxctTAPP)
-description: 'Laboratory X-ray computed tomography (polychromatic cone-beam) extension of the base TAPP definition. Basic protocol-tier fields are required top-level ada: properties; Advanced protocol-tier fields are schema:additionalProperty[] PropertyValueSpecification entries. XCT has no per-element analyte axis, so no ada:targetSpeciesTemplate is defined. Generated from tapp/Current TAPPs/Lab-XCT_TAPP_v49.csv by tools/build_tapp.py.'
+description: 'Laboratory X-ray computed tomography (polychromatic cone-beam) extension of the base TAPP definition. Basic protocol-tier fields are required top-level ada: properties; Advanced protocol-tier fields are schema:additionalProperty[] PropertyValueSpecification entries. XCT has no per-element analyte axis, so no ada:targetSpeciesTemplate is defined. Generated from tapp/Current TAPPs/Lab-XCT_TAPP_v50.csv by tools/build_tapp.py.'
 allOf:
 - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml
 - $ref: ../../../../BaseSchema/modules/core/schema.yaml#/$defs/ProcedureIdentification
@@ -997,6 +997,41 @@ allOf:
           - schema:name
           - ada:dataType
           - ada:fieldScope
+        - &id024
+          title: Detector Gain
+          description: 'Gain setting of the X-ray detector during acquisition, recorded with its unit as the acquisition software reports it. The unit depends on the detector: flat-panel and CCD detectors usually report a gain in dB or as a factor, integrating detectors a capacitance setting in pF, and some software only a named preset.'
+          type: object
+          properties:
+            '@id':
+              const: ada:parameter/labxctTAPP/detectorGainDefault
+            '@type':
+              const:
+              - schema:PropertyValueSpecification
+            schema:valueName:
+              const: detectorGainDefault
+            schema:name:
+              const: Detector Gain
+            ada:dataType:
+              const: number
+            ada:fieldScope:
+              const: session
+            schema:readonlyValue:
+              const: false
+            ada:tier:
+              const: R
+            schema:defaultValue:
+              anyOf:
+              - type: number
+              - type: string
+            schema:unitText:
+              type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:valueName
+          - schema:name
+          - ada:dataType
+          - ada:fieldScope
       allOf:
       - contains: *id002
         minContains: 0
@@ -1176,6 +1211,9 @@ allOf:
       - contains: *id023
         minContains: 0
         maxContains: 1
+      - contains: *id024
+        minContains: 0
+        maxContains: 1
     ada:xRaySourceConfiguration:
       description: Focal spot geometry and scale of the X-ray tube.
       anyOf:
@@ -1344,7 +1382,7 @@ allOf:
                     type: array
                     items:
                       anyOf:
-                      - &id024
+                      - &id025
                         title: Flat Field Correction
                         description: Whether dark-field (detector read with X-ray source off; electronic noise baseline) and bright-field (source on, no sample; gain calibration) reference images are acquired and applied to normalize detector response before reconstruction.
                         type: object
@@ -1386,7 +1424,7 @@ allOf:
                         - schema:name
                         - ada:dataType
                         - ada:fieldScope
-                      - &id025
+                      - &id026
                         title: Sub-volume Stitching and Registration Method
                         description: Method used to register adjacent sub-volume datasets to each other and stitch them into a single continuous 3D volume. Report the alignment strategy (manual, automated, fiducial-based), the software used, and any correction steps applied. Where rotational mismatch has been corrected via raw projection re-alignment, document it here.
                         type: object
@@ -1419,10 +1457,10 @@ allOf:
                         - ada:fieldScope
                       - $ref: ../../../../BaseSchema/modules/core/schema.yaml#/$defs/Param_Procedure_constantsReferenceValues
                     allOf:
-                    - contains: *id024
+                    - contains: *id025
                       minContains: 0
                       maxContains: 1
-                    - contains: *id025
+                    - contains: *id026
                       minContains: 0
                       maxContains: 1
                     - contains:
