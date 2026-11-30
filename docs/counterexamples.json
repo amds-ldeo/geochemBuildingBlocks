@@ -586,6 +586,21 @@
       },
       "expect": "string",
       "why": "The array admitted for a multi-valued cell holds STRINGS: the column's ada:dataType names the ITEM type, and multiplicity is carried by the row value's shape. Admitting objects there would reintroduce nesting inside a row, which is the shape keyed tables exist to flatten."
+    },
+    {
+      "id": "pair-value-accepts-a-two-number-array",
+      "example": "_sources/techniqueProfile/geochemProfile/EPMA/detail/exampledetailEPMA-P0.json",
+      "mutate": {
+        "op": "set",
+        "pointer": "/schema:additionalProperty/1/schema:value",
+        "value": [
+          1024,
+          768,
+          512
+        ]
+      },
+      "expect": "maxItems",
+      "why": "EPMA's *Map Dimensions* is a `Numeric pair (pixels x pixels)` placed on $Dataset only, so the record side is its ONLY home, and pair_leaf's array branch is what lets a record write the pair as [1024, 768] rather than as prose. This case pins that branch by the one thing only it can produce: `maxItems`. A three-element array is rejected either way -- the point is WHY. With the array branch present the rejection is maxItems; if the value side reverts to anyOf[number, string] (which is what #328 left it as, while the template side already accepted the array) the rejection becomes a type error and this case reports failing-for-the-wrong-reason. That is how a must-fail manifest pins an ACCEPTANCE: no positive example can, because every generated example emits a scalar here, which exercises neither branch -- the gap itself was invisible to 658/658 for exactly that reason."
     }
   ]
 }

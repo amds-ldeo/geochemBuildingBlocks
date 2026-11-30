@@ -1827,7 +1827,23 @@ def param_value_def(b, existing):
         "schema:propertyID": {"const": [{"@id": PARAM_BASE + "/" + bare}]},
         "schema:name": {"const": b["item"]},
     }
-    props["schema:value"] = ({"anyOf": [{"type": "number"}, {"type": "string"}]}
+    # is_pair BEFORE the jtype fallback, for the reason param_template_def gives: a pair cell
+    # names a scalar type too ("Numeric pair"), so the numeric branch would otherwise swallow it.
+    #
+    # Wired HERE as well as on the template side because the two sides describe the SAME logical
+    # quantity and have to agree about its shape. #328 wired pair_leaf into param_template_def
+    # alone, which left the plan accepting `schema:defaultValue: [1024, 768]` while a record had
+    # to write the pair as a string -- an array-form value FAILED on the record side, so the
+    # splittable form the consumer asked for was available only to the procedure that declares
+    # the parameter, never to the analysis that reports it. No gate saw it: every generated
+    # example emits a scalar here, so neither branch of the old anyOf was exercised.
+    #
+    # ADDITIVE, like pair_leaf itself. The slot already accepted anyOf[number, string], so this
+    # adds the array branch and relaxes nothing the workbook stated; `ada:dataType` stays
+    # "number", which is still wrong about arity and whose fix is the multiplicity slot for
+    # amds-ldeo/tapp#23 (docs/UNIT_CONST_DEFECTS.md, Arity).
+    props["schema:value"] = (pair_leaf() if is_pair(b.get("dt"))
+                             else {"anyOf": [{"type": "number"}, {"type": "string"}]}
                              if b["jtype"] in ("number", "integer") else {"type": "string"})
     req = ["@id", "@type", "schema:propertyID", "schema:name", "schema:value"]
     if has_unit:

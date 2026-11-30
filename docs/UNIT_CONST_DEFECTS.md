@@ -62,6 +62,37 @@ and putting arity in `unitText` is the defect this file documents.
 Until that lands the fact is **not lost, only unstated** — the workbook still carries it, and the
 seven rows are listed above so the multiplicity work can find them without re-deriving the set.
 
+**The array FORM is now symmetric (2026-11-30).** `pair_leaf()` -- one number, a 2-element array
+of numbers, or a string -- arrived with #328 on the TEMPLATE side only, wired at the single
+`param_template_def` call site. That left the plan accepting `schema:defaultValue: [1024, 768]`
+while the record side still emitted `anyOf[number, string]`, so for the same logical quantity an
+array-form value FAILED on the record side: the splittable form was available to the procedure
+that declares the parameter and never to the analysis that reports it. Measured over the pinned
+delivery `b6af32d`, **0 of 23** `schema:value` nodes carried the array branch against **7 of 10**
+`schema:defaultValue` nodes.
+
+The three plan-side nodes that also lacked it are EPMA's *Beam Raster Dimensions* as an
+`ada:targetMaterialColumns` entry, whose leaf comes from `schema_path_emitter.analyte_column_def`
+-- a SECOND site typing from `jtype` alone, where `Numeric pair` has already collapsed to
+`number`. So one quantity accepted the array in `parameterTemplates` and refused it in
+`targetMaterialColumns`. Both sites are wired now, and `analyte_column_def` takes the RAW Data
+Type alongside the derived jtype for that reason; its one valtype serves both the column's
+`schema:defaultValue` and its `schema:value`, so those two cannot disagree.
+
+Additive, like `pair_leaf` itself -- the slot already accepted `anyOf[number, string]`, so nothing
+the workbook stated is relaxed: +231 lines, 0 deletions, and the census records gains in 11 blocks
+and losses in none. **None of this makes the ARITY sayable.** `ada:dataType` is still `number` and
+nothing records that the value has two components; both still wait on tapp#23, as above.
+
+**No positive example can pin the new branch**, because every generated example emits a SCALAR for
+these rows -- which is why the gap survived 658/658 unseen in the first place, exactly as the
+original asymmetry did. The gate is `docs/counterexamples.json`'s
+`pair-value-accepts-a-two-number-array`, which pins the branch by the one thing only it can
+produce: a three-element array must be rejected for `maxItems`. Reverting the value side to
+`anyOf[number, string]` still rejects that array -- but as a TYPE error, so the case reports
+failing-for-the-wrong-reason and the run goes red. That is how a must-fail manifest pins an
+ACCEPTANCE.
+
 ## Still wrong, and deliberately not fixed here
 
 `Integer (QuantitativeValue)` on stemTAPP's *Image Width* and *Image Height* makes `unit()` return
