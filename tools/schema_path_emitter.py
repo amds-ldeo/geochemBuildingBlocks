@@ -979,7 +979,7 @@ def _is_addl_param(p: spp.ParsedPath) -> bool:
             and s[-2].selector is not None)
 
 
-def analyte_column_def(name, item, desc, jtype, read_only, ptier="", atier="", prefix="ada:targetSpeciesColumn", as_value=False, scheme=None):
+def analyte_column_def(name, item, desc, jtype, read_only, ptier="", atier="", prefix="ada:targetSpeciesColumn", as_value=False, scheme=None, dtype=""):
     """One generated TargetSpeciesColumn $def, mirroring build_tapp.param_template_def.
 
     `scheme` is the ada:vocab ConceptScheme this column's values are drawn from, or None. It is
@@ -1000,7 +1000,18 @@ def analyte_column_def(name, item, desc, jtype, read_only, ptier="", atier="", p
     # which marked every column mandatory regardless of what the workbook said. Only the base's
     # analyte-identifier column is unconditionally M, and that one lives in tappDefinition.
     tier = {"Basic": "M", "Advanced": "R"}.get(ptier, "O")
-    valtype = ({"anyOf": [{"type": "number"}, {"type": "string"}]}
+    # `dtype` is the RAW Data Type cell, carried alongside the derived `jtype` for one reason:
+    # jtype() collapses "Numeric pair (um x um)" to "number", so a two-component column is
+    # indistinguishable from a plain numeric one once derived. b.is_pair reads the word.
+    #
+    # One valtype serves both this column's schema:defaultValue (specification form) and its
+    # schema:value (the $Dataset form), so the two cannot disagree about the value space. Wiring
+    # it here is the other half of the same gap as param_value_def's: EPMA's *Beam Raster
+    # Dimensions* is placed BOTH as an additionalProperty parameter and as a targetMaterialColumn,
+    # and #328 reached only the first -- so one plan-side home of that one quantity accepted
+    # [100, 100] and the other did not.
+    valtype = (b.pair_leaf() if b.is_pair(dtype)
+               else {"anyOf": [{"type": "number"}, {"type": "string"}]}
                if jtype in ("number", "integer") else {"type": "string"})
     if "monitoredPropertyColumn" in prefix or "channelColumn" in prefix:
         # A monitored-property value may be a delimited list (e.g. Interfering Species reports
@@ -1264,7 +1275,10 @@ def build(tapp):
                     # is left unannotated rather than given a reference that resolves nowhere.
                     # `bare` is the property name, which is what the consolidated scheme is keyed
                     # on; m["dt"] is the Data Type column, which is what says "controlled".
-                    scheme=_vocab_scheme(bare, m.get("dt", "")))
+                    scheme=_vocab_scheme(bare, m.get("dt", "")),
+                    # RAW Data Type as well as the derived jtype above: the arity of a
+                    # "Numeric pair" cell does not survive jtype().
+                    dtype=m.get("dt", ""))
                 ref = {"$ref": f"{_REG_PREFIX[parsed.root]}/{cfg['registry']}/schema.yaml"
                                 f"#/$defs/{name}"}
                 insert(roots[parsed.root], parsed, element=Leaf(ref), branch_key=name, require=require,
