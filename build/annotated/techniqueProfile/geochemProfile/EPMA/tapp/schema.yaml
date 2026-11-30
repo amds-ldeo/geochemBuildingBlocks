@@ -1621,6 +1621,11 @@ allOf:
                 schema:defaultValue:
                   anyOf:
                   - type: number
+                  - type: array
+                    items:
+                      type: number
+                    minItems: 2
+                    maxItems: 2
                   - type: string
               required:
               - '@id'
@@ -1897,6 +1902,11 @@ allOf:
                 schema:defaultValue:
                   anyOf:
                   - type: number
+                  - type: array
+                    items:
+                      type: number
+                    minItems: 2
+                    maxItems: 2
                   - type: string
               required:
               - '@id'
@@ -2783,4 +2793,4 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-11-30'

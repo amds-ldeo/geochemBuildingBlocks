@@ -212,6 +212,11 @@ $defs:
       schema:defaultValue:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
     required:
     - '@id'
@@ -815,7 +820,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.registry.targetMaterialColumns
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
