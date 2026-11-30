@@ -2673,6 +2673,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -23546,6 +23551,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -26307,6 +26317,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -35991,6 +36006,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -38356,7 +38376,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.registry.parameterValues
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
