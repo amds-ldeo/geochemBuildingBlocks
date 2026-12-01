@@ -31,7 +31,7 @@ Passages that used to live here and record measurements, decisions and history r
 
 ## Commands
 
-All tooling is `python tools/<name>.py`. There is no build system and no pytest suite — the validation tools *are* the test suite. Dependencies ARE pinned, in `requirements.txt` (`pip install -r requirements.txt`), with the database driver split into `requirements-db.txt` so CI and anyone regenerating schemas does not need psycopg2, and **the SHACL layer split into `requirements-shacl.txt`** (`rdflib`, `pyshacl`). That third split is load-bearing, not tidiness: `validate_examples.load_shapes()` returns `None` on ImportError and the run prints a NOTE to stderr and carries on, so `check-examples.yml` — which installs `requirements.txt` alone — **has never run the SHACL pass at all**, and the 38 violations from the retired `prov:used` spelling were invisible to CI for as long as they existed. `validate_examples` also returns 1 on any violation, so installing that file there turns the check RED until the corpus is clean: clear the violations first, then wire it. `check-schema-drift.yml` already installs it, for `check_shacl_targets.py --execute`. The pins are exact, not bounded, because the output of these tools is committed and diffed: PyYAML's line-wrapping changed between versions and reflowed 2764 lines of `registry/parameterTemplates` and `registry/parameterValues` with no semantic change, twice. Do not "fix" a pin to a newer release without regenerating and confirming an empty diff. `openpyxl==3.2.0b1` is deliberately a PRE-RELEASE — it is what the committed artifacts were built with.
+All tooling is `python tools/<name>.py`. There is no build system and no pytest suite — the validation tools *are* the test suite. Dependencies ARE pinned, in `requirements.txt` (`pip install -r requirements.txt`), with the database driver split into `requirements-db.txt` so CI and anyone regenerating schemas does not need psycopg2, and **the SHACL layer split into `requirements-shacl.txt`** (`rdflib`, `pyshacl`), so a job that does not need SHACL need not install it. **That split is WIRED AND GATING as of #305 (2026-11-23)**, and this paragraph asserted the opposite until 2026-11-30 — the plan it set out was carried out, not abandoned, and a reader was being told a finished job still needed doing. The hazard it described was real while it lasted: `load_shapes()` returned `None` on ImportError and the run printed a NOTE to stderr and carried on, so `check-examples.yml`, which installed `requirements.txt` alone, never ran the SHACL pass at all, and the 38 violations from the retired `prov:used` spelling were invisible to CI for as long as they existed. #305 closed it at both ends: the corpus was cleared, a `None` from `load_shapes()` is now a REFUSAL (`return 1`, naming the install command) rather than a NOTE, and `check-examples.yml` installs `requirements-shacl.txt`. A third step, **`Assert the SHACL pass actually ran`**, fails the job unless the output carries a `SHACL:` line reporting at least 40 local shape files — because a pass whose SHACL section is simply ABSENT reads exactly like a pass with no violations, which is the failure mode this repo keeps meeting. `--no-shacl` is the deliberate opt-out. `check-schema-drift.yml` installs it too, for `check_shacl_targets.py --execute`. The pins are exact, not bounded, because the output of these tools is committed and diffed: PyYAML's line-wrapping changed between versions and reflowed 2764 lines of `registry/parameterTemplates` and `registry/parameterValues` with no semantic change, twice. Do not "fix" a pin to a newer release without regenerating and confirming an empty diff. `openpyxl==3.2.0b1` is deliberately a PRE-RELEASE — it is what the committed artifacts were built with.
 
 Regenerate after any `_sources/**/schema.yaml` edit:
 
@@ -62,12 +62,23 @@ python tools/validate_counterexamples.py           # do instances that MUST fail
 ```
 
 **The audit is baselined, and it gates.** It exits 1 on any issue not recorded in
-`docs/audit_baseline.json`, and runs as a step of `check-schema-drift.yml`. The baseline is
-EMPTY: its only 5 accepted failures were the legacy `geochemProfile/<TECH>/profile-ada` blocks for
-QRIS, RAMAN, VNMIR, XANES and XRD (no examples), retired 2026-10-26, so any audit issue now fails.
-A deliberate change is two steps: fix or accept, then `--write` and commit the baseline in the
-same PR. A vocabulary `@id` collision is fatal and NOT baselineable. Details, including which
-`--checks` CI runs and why: `docs/VALIDATION_GATES.md`.
+`docs/audit_baseline.json`, and runs as a step of `check-schema-drift.yml`. The baseline carries
+**ONE** accepted failure, `BaseSchema/modules/aggregation` — `rules.shacl has no sh:NodeShape
+definitions` — since #252 (2026-10-30). This said the baseline was EMPTY until 2026-11-30, which
+held only between #225 and #252: the 5 earlier entries were the legacy
+`geochemProfile/<TECH>/profile-ada` blocks for QRIS, RAMAN, VNMIR, XANES and XRD (no examples),
+retired 2026-10-26.
+
+That one entry is **correct by construction, not debt to clear.** A `rules.shacl` restates the
+module's REQUIRED SETS in RDF, and `aggregation` declares none at its root — both its fields are
+`if`/`then` conditionals keyed on a name `const`, so its two `required` keys are selectors inside
+the guards, not root requirements. It is alone in that, 1 of the 14 modules carrying a
+`rules.shacl`. The file is GENERATED by `build_module_bb`, so clearing the entry would mean
+changing what the module requires; never hand-edit the shapes file or the baseline.
+Every other audit issue fails. A deliberate change is two steps: fix or accept, then `--write`
+and commit the baseline in the same PR. A vocabulary `@id` collision is fatal and NOT
+baselineable. Details, including which `--checks` CI runs and why:
+`docs/VALIDATION_GATES.md`.
 
 `resolve_schema.py` REFUSES to write a schema whose refs did not resolve, and exits 1 naming each
 one and its JSON path. `--allow-unresolved` writes anyway, leaving placeholders where the content

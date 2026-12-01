@@ -7,7 +7,15 @@ Moved out of `CLAUDE.md` on 2026-10-25, text unchanged except where noted; `CLAU
 could act on (`docs/SILENT_SUCCESS.md` #9). It now exits 1 on any issue not recorded in
 `docs/audit_baseline.json`, and runs as a step of `check-schema-drift.yml`.
 
-The baseline is EMPTY as of 2026-10-26. It held 5 accepted failures — the legacy
+The baseline holds ONE accepted failure as of #252 (2026-10-30):
+`BaseSchema/modules/aggregation`, on `rules.shacl has no sh:NodeShape definitions`. That is
+correct by construction — a generated `rules.shacl` restates the module's root REQUIRED SETS, and
+`aggregation` has none, both its fields being `if`/`then` conditionals whose `required` keys are
+selectors inside the guards. It is 1 of the 14 modules with a `rules.shacl` and the only one at
+zero shapes.
+
+It was EMPTY between 2026-10-26 and that change. Before 2026-10-26 it held 5 accepted
+failures — the legacy
 `geochemProfile/<TECH>/profile-ada` blocks for QRIS, RAMAN, VNMIR, XANES and XRD, each on
 `No example files found` — and those blocks were retired rather than given examples: no record
 derived to their `ada<TECH>Full` cids (measured over all 7,447) and each lost every detection
@@ -143,8 +151,8 @@ is the rot Rule B of `check_additionaltype_policy.py` already guards against for
 
 ### The term label floor that held 2 findings, and why it was an upstream fix
 
-The baseline is EMPTY, and the last two entries are worth recording because the diagnosis took
-two wrong measurements to get right.
+Neither of these two is in the baseline any more, and both are worth recording because the
+diagnosis took two wrong measurements to get right.
 
 Both were `A Term must have a name (label) or an identifier` on
 `tappDefinition/exampletappDefinition-nmnh-spinel-oxybar-v1.json`, and the message was
