@@ -807,6 +807,37 @@ allOf:
                 - schema:propertyID
                 - schema:name
                 - schema:value
+              - title: Detector Gain
+                description: 'Gain setting of the X-ray detector during acquisition,
+                  recorded with its unit as the acquisition software reports it. The
+                  unit depends on the detector: flat-panel and CCD detectors usually
+                  report a gain in dB or as a factor, integrating detectors a capacitance
+                  setting in pF, and some software only a named preset.'
+                type: object
+                properties:
+                  '@id':
+                    const: ada:parameter/labxctTAPP/detectorGain
+                  '@type':
+                    const:
+                    - schema:PropertyValue
+                  schema:propertyID:
+                    const:
+                    - '@id': ada:parameter/labxctTAPP/detectorGain
+                  schema:name:
+                    const: Detector Gain
+                  schema:value:
+                    anyOf:
+                    - type: number
+                    - type: string
+                  schema:unitText:
+                    type: string
+                required:
+                - '@id'
+                - '@type'
+                - schema:propertyID
+                - schema:name
+                - schema:value
+                - schema:unitText
             allOf:
             - contains:
                 title: Sample Mounting Method
@@ -1513,6 +1544,40 @@ allOf:
                 - schema:value
               minContains: 0
               maxContains: 1
+            - contains:
+                title: Detector Gain
+                description: 'Gain setting of the X-ray detector during acquisition,
+                  recorded with its unit as the acquisition software reports it. The
+                  unit depends on the detector: flat-panel and CCD detectors usually
+                  report a gain in dB or as a factor, integrating detectors a capacitance
+                  setting in pF, and some software only a named preset.'
+                type: object
+                properties:
+                  '@id':
+                    const: ada:parameter/labxctTAPP/detectorGain
+                  '@type':
+                    const:
+                    - schema:PropertyValue
+                  schema:propertyID:
+                    const:
+                    - '@id': ada:parameter/labxctTAPP/detectorGain
+                  schema:name:
+                    const: Detector Gain
+                  schema:value:
+                    anyOf:
+                    - type: number
+                    - type: string
+                  schema:unitText:
+                    type: string
+                required:
+                - '@id'
+                - '@type'
+                - schema:propertyID
+                - schema:name
+                - schema:value
+                - schema:unitText
+              minContains: 0
+              maxContains: 1
           schema:instrument:
             type: array
             items:
@@ -2145,6 +2210,31 @@ allOf:
           - schema:propertyID
           - schema:name
           - schema:value
+        - title: Reconstructed Volume Dimensions
+          description: "Size of the reconstructed volume in voxels, given as X \xD7
+            Y \xD7 number of slices, the slices running along the rotation axis. For
+            a stitched multi-volume scan, the size of the stitched volume. Its physical
+            extent is these dimensions times the Voxel Size."
+          type: object
+          properties:
+            '@id':
+              const: ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            '@type':
+              const:
+              - schema:PropertyValue
+            schema:propertyID:
+              const:
+              - '@id': ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            schema:name:
+              const: Reconstructed Volume Dimensions
+            schema:value:
+              type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:propertyID
+          - schema:name
+          - schema:value
       allOf:
       - contains:
           title: Effective Spatial Resolution (PSF/MTF)
@@ -2258,6 +2348,34 @@ allOf:
               anyOf:
               - type: number
               - type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:propertyID
+          - schema:name
+          - schema:value
+        minContains: 0
+        maxContains: 1
+      - contains:
+          title: Reconstructed Volume Dimensions
+          description: "Size of the reconstructed volume in voxels, given as X \xD7
+            Y \xD7 number of slices, the slices running along the rotation axis. For
+            a stitched multi-volume scan, the size of the stitched volume. Its physical
+            extent is these dimensions times the Voxel Size."
+          type: object
+          properties:
+            '@id':
+              const: ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            '@type':
+              const:
+              - schema:PropertyValue
+            schema:propertyID:
+              const:
+              - '@id': ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            schema:name:
+              const: Reconstructed Volume Dimensions
+            schema:value:
+              type: string
           required:
           - '@id'
           - '@type'
@@ -2398,4 +2516,4 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.XCT.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'

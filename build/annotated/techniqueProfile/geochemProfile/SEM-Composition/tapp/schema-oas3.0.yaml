@@ -9216,7 +9216,7 @@ x-defs:
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: SEM Composition (EDS/WDS) Technique-Aligned Protocol Profile (semCompositionTAPP)
 description: Scanning electron microscopy compositional microanalysis (EDS/WDS) extension
-  of the base TAPP definition, generated from tapp/Current TAPPs/SEM_Composition_TAPP_v90.csv
+  of the base TAPP definition, generated from tapp/Current TAPPs/SEM_Composition_TAPP_v91.csv
   via the path-driven pipeline (bootstrap_schemapaths.py + build_pathdriven.py).
 allOf:
 - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/SEM-Composition/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition
@@ -10555,9 +10555,10 @@ allOf:
         anyOf:
         - title: Beam Raster Dimensions
           description: "Dimensions of the small area over which the beam is rastered
-            at a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-            when Beam Mode = Rastered; defines the effective spatial footprint of
-            the measurement. Not applicable when mapping."
+            at a single analysis point, reported as width \xD7 height in \xB5m, X
+            (along a scan line) first. Applicable when Beam Mode = Rastered; defines
+            the effective spatial footprint of the measurement. Not applicable when
+            mapping."
           type: object
           properties:
             '@id':
@@ -10792,7 +10793,9 @@ allOf:
           - ada:fieldScope
         - title: Step Size / Pixel Size
           description: "Centre-to-centre distance between adjacent measurement points
-            (WDS mapping) or pixels (EDS mapping) in \xB5m."
+            (WDS mapping) or pixels (EDS mapping) in \xB5m, given as X \xD7 Y: X is
+            the step along a scan line, Y the step between lines. A square grid is
+            recorded with both values equal (e.g., 2.5 x 2.5)."
           type: object
           properties:
             '@id':
@@ -10820,6 +10823,11 @@ allOf:
             schema:defaultValue:
               anyOf:
               - type: number
+              - type: array
+                items:
+                  type: number
+                minItems: 2
+                maxItems: 2
               - type: string
             schema:unitText:
               enum:
@@ -10915,9 +10923,10 @@ allOf:
       - contains:
           title: Beam Raster Dimensions
           description: "Dimensions of the small area over which the beam is rastered
-            at a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-            when Beam Mode = Rastered; defines the effective spatial footprint of
-            the measurement. Not applicable when mapping."
+            at a single analysis point, reported as width \xD7 height in \xB5m, X
+            (along a scan line) first. Applicable when Beam Mode = Rastered; defines
+            the effective spatial footprint of the measurement. Not applicable when
+            mapping."
           type: object
           properties:
             '@id':
@@ -11170,7 +11179,9 @@ allOf:
       - contains:
           title: Step Size / Pixel Size
           description: "Centre-to-centre distance between adjacent measurement points
-            (WDS mapping) or pixels (EDS mapping) in \xB5m."
+            (WDS mapping) or pixels (EDS mapping) in \xB5m, given as X \xD7 Y: X is
+            the step along a scan line, Y the step between lines. A square grid is
+            recorded with both values equal (e.g., 2.5 x 2.5)."
           type: object
           properties:
             '@id':
@@ -11198,6 +11209,11 @@ allOf:
             schema:defaultValue:
               anyOf:
               - type: number
+              - type: array
+                items:
+                  type: number
+                minItems: 2
+                maxItems: 2
               - type: string
             schema:unitText:
               enum:
@@ -12282,5 +12298,5 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.SEM-Composition.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

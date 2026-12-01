@@ -1678,13 +1678,13 @@ ex:semCompositionTAPP-detail-Pascucci2026 a schema1:Dataset,
             schema1:target [ schema1:name "BSE Imaging (Zeiss Supra 40 FE-SEM); SE Imaging (Zeiss Supra 40 FE-SEM); EMPA-WDS (JEOL JXA-8230, separate instrument); VIS-IR spectroscopy (SPIM)" ] ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Embedded in epoxy, polished to ¼ µm level, sputtered with 30-nm-thick carbon film" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Embedded in epoxy, polished to ¼ µm level, sputtered with 30-nm-thick carbon film" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/semCompositionTAPP/beamDamageMinimization>,
                 <https://ada.astromat.org/metadata/parameter/semCompositionTAPP/chamberPressure>,
                 <https://ada.astromat.org/metadata/parameter/semCompositionTAPP/edsLiveTimePerPointOrPixel> ;
@@ -2294,13 +2294,13 @@ ex:semCompositionTAPP-detail-Pascucci2026-2 a schema1:Dataset,
             schema1:target [ schema1:name "BSE Imaging (Zeiss Supra 40 FE-SEM); SE Imaging (Zeiss Supra 40 FE-SEM); EMPA-WDS (JEOL JXA-8230, separate instrument); VIS-IR spectroscopy (SPIM)" ] ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ],
-                        [ a schema1:Action,
-                                schema1:HowToStep ;
                             schema1:description "Embedded in epoxy, polished to ¼ µm level, sputtered with 30-nm-thick carbon film" ;
                             schema1:name "Sample preparation" ;
-                            schema1:position 1 ] ] ;
+                            schema1:position 1 ],
+                        [ a schema1:Action,
+                                schema1:HowToStep ;
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/semCompositionTAPP/chamberPressure>,
                 <https://ada.astromat.org/metadata/parameter/semCompositionTAPP/edsLiveTimePerPointOrPixel>,
                 <https://ada.astromat.org/metadata/parameter/semCompositionTAPP/stepSizePixelSize> ;
@@ -3236,13 +3236,13 @@ ex:semCompositionTAPP-detail-Zega2025-2 a schema1:Dataset,
             schema1:target [ schema1:name "SE/BSE Imaging (Hitachi S-4800, U Arizona); FIB-SEM TEM prep (Helios G3, U Arizona); EMPA (Cameca SX-100 Ultra, out of scope)" ] ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Polished sections; coated with 0.1 nm carbon for charge mitigation" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Polished sections; coated with 0.1 nm carbon for charge mitigation" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:description "Compositional heterogeneity assessed through EDS mapping; no specific kV, current, dwell time stated for S-4800 EDS" ;
             schema1:endTime "no value available: schema:endTime" ;
             schema1:identifier "no value available: schema:identifier" ;
@@ -3564,8 +3564,9 @@ allOf:
               - title: Beam Raster Dimensions
                 description: "Dimensions of the small area over which the beam is
                   rastered at a single analysis point, reported as width \xD7 height
-                  in \xB5m. Applicable when Beam Mode = Rastered; defines the effective
-                  spatial footprint of the measurement. Not applicable when mapping."
+                  in \xB5m, X (along a scan line) first. Applicable when Beam Mode
+                  = Rastered; defines the effective spatial footprint of the measurement.
+                  Not applicable when mapping."
                 type: object
                 properties:
                   '@id':
@@ -3708,7 +3709,9 @@ allOf:
                 - schema:unitText
               - title: Step Size / Pixel Size
                 description: "Centre-to-centre distance between adjacent measurement
-                  points (WDS mapping) or pixels (EDS mapping) in \xB5m."
+                  points (WDS mapping) or pixels (EDS mapping) in \xB5m, given as
+                  X \xD7 Y: X is the step along a scan line, Y the step between lines.
+                  A square grid is recorded with both values equal (e.g., 2.5 x 2.5)."
                 type: object
                 properties:
                   '@id':
@@ -3724,6 +3727,11 @@ allOf:
                   schema:value:
                     anyOf:
                     - type: number
+                    - type: array
+                      items:
+                        type: number
+                      minItems: 2
+                      maxItems: 2
                     - type: string
                   schema:unitText:
                     type: string
@@ -3771,8 +3779,9 @@ allOf:
                 title: Beam Raster Dimensions
                 description: "Dimensions of the small area over which the beam is
                   rastered at a single analysis point, reported as width \xD7 height
-                  in \xB5m. Applicable when Beam Mode = Rastered; defines the effective
-                  spatial footprint of the measurement. Not applicable when mapping."
+                  in \xB5m, X (along a scan line) first. Applicable when Beam Mode
+                  = Rastered; defines the effective spatial footprint of the measurement.
+                  Not applicable when mapping."
                 type: object
                 properties:
                   '@id':
@@ -3930,7 +3939,9 @@ allOf:
             - contains:
                 title: Step Size / Pixel Size
                 description: "Centre-to-centre distance between adjacent measurement
-                  points (WDS mapping) or pixels (EDS mapping) in \xB5m."
+                  points (WDS mapping) or pixels (EDS mapping) in \xB5m, given as
+                  X \xD7 Y: X is the step along a scan line, Y the step between lines.
+                  A square grid is recorded with both values equal (e.g., 2.5 x 2.5)."
                 type: object
                 properties:
                   '@id':
@@ -3946,6 +3957,11 @@ allOf:
                   schema:value:
                     anyOf:
                     - type: number
+                    - type: array
+                      items:
+                        type: number
+                      minItems: 2
+                      maxItems: 2
                     - type: string
                   schema:unitText:
                     type: string
@@ -4413,8 +4429,9 @@ allOf:
         - ada:proceduralBlankLevel
       title: Analysis Events
     ada:mapDimensions:
-      description: Number of pixels in the EDS map in the X and Y directions. Based
-        on the area of interest and selected pixel size.
+      description: "Number of pixels in the X-ray map (EDS or WDS), given as X \xD7
+        Y: X is the number of pixels along a scan line, Y the number of lines. Based
+        on the area of interest and selected pixel size."
       anyOf:
       - type: number
       - type: array
@@ -4427,11 +4444,12 @@ allOf:
       type: array
       items:
         title: Map Area
-        description: "Physical extent of the mapped region, given either as width
-          \xD7 height in \xB5m or as a total area in \xB5m\xB2 or mm\xB2, and equal
-          to (map width in pixels \xD7 step size) \xD7 (map height in pixels \xD7
-          step size). Complements the map's pixel-grid dimensions by recording the
-          physical scale of the mapped region."
+        description: "Physical extent of the mapped region, given as width \xD7 height
+          in \xB5m, X (along a scan line) first, and equal to (map width in pixels
+          \xD7 X step) \xD7 (map height in pixels \xD7 Y step). Complements the map's
+          pixel-grid dimensions by recording the physical scale of the mapped region.
+          A total area in \xB5m\xB2 or mm\xB2 is not recorded: it is the product of
+          the two values."
         type: object
         properties:
           '@id':
@@ -4447,6 +4465,11 @@ allOf:
           schema:value:
             anyOf:
             - type: number
+            - type: array
+              items:
+                type: number
+              minItems: 2
+              maxItems: 2
             - type: string
           schema:unitText:
             type: string
@@ -4460,11 +4483,12 @@ allOf:
       allOf:
       - contains:
           title: Map Area
-          description: "Physical extent of the mapped region, given either as width
-            \xD7 height in \xB5m or as a total area in \xB5m\xB2 or mm\xB2, and equal
-            to (map width in pixels \xD7 step size) \xD7 (map height in pixels \xD7
-            step size). Complements the map's pixel-grid dimensions by recording the
-            physical scale of the mapped region."
+          description: "Physical extent of the mapped region, given as width \xD7
+            height in \xB5m, X (along a scan line) first, and equal to (map width
+            in pixels \xD7 X step) \xD7 (map height in pixels \xD7 Y step). Complements
+            the map's pixel-grid dimensions by recording the physical scale of the
+            mapped region. A total area in \xB5m\xB2 or mm\xB2 is not recorded: it
+            is the product of the two values."
           type: object
           properties:
             '@id':
@@ -4480,6 +4504,11 @@ allOf:
             schema:value:
               anyOf:
               - type: number
+              - type: array
+                items:
+                  type: number
+                minItems: 2
+                maxItems: 2
               - type: string
             schema:unitText:
               type: string
@@ -4645,7 +4674,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.SEM-Composition.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

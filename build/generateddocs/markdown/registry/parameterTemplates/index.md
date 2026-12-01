@@ -491,9 +491,9 @@ $defs:
   epma_beamRasterDimensionsDefault:
     title: Beam Raster Dimensions
     description: "Dimensions of the small area over which the beam is rastered at
-      a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-      when Beam Mode = Rastered; defines the effective spatial footprint of the measurement.
-      Not applicable when mapping."
+      a single analysis point, reported as width \xD7 height in \xB5m, X (along a
+      scan line) first. Applicable when Beam Mode = Rastered; defines the effective
+      spatial footprint of the measurement. Not applicable when mapping."
     type: object
     properties:
       '@id':
@@ -8177,6 +8177,45 @@ $defs:
     - schema:name
     - ada:dataType
     - ada:fieldScope
+  labxct_detectorGainDefault:
+    title: Detector Gain
+    description: 'Gain setting of the X-ray detector during acquisition, recorded
+      with its unit as the acquisition software reports it. The unit depends on the
+      detector: flat-panel and CCD detectors usually report a gain in dB or as a factor,
+      integrating detectors a capacitance setting in pF, and some software only a
+      named preset.'
+    type: object
+    properties:
+      '@id':
+        const: ada:parameter/labxctTAPP/detectorGainDefault
+      '@type':
+        const:
+        - schema:PropertyValueSpecification
+      schema:valueName:
+        const: detectorGainDefault
+      schema:name:
+        const: Detector Gain
+      ada:dataType:
+        const: number
+      ada:fieldScope:
+        const: session
+      schema:readonlyValue:
+        const: false
+      ada:tier:
+        const: R
+      schema:defaultValue:
+        anyOf:
+        - type: number
+        - type: string
+      schema:unitText:
+        type: string
+    required:
+    - '@id'
+    - '@type'
+    - schema:valueName
+    - schema:name
+    - ada:dataType
+    - ada:fieldScope
   labxct_framesAveragedPerProjectionDefault:
     title: Frames Averaged per Projection
     description: "Number of individual detector frames acquired and averaged to produce
@@ -9363,9 +9402,9 @@ $defs:
   semComposition_beamRasterDimensionsDefault:
     title: Beam Raster Dimensions
     description: "Dimensions of the small area over which the beam is rastered at
-      a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-      when Beam Mode = Rastered; defines the effective spatial footprint of the measurement.
-      Not applicable when mapping."
+      a single analysis point, reported as width \xD7 height in \xB5m, X (along a
+      scan line) first. Applicable when Beam Mode = Rastered; defines the effective
+      spatial footprint of the measurement. Not applicable when mapping."
     type: object
     properties:
       '@id':
@@ -10334,9 +10373,9 @@ $defs:
   sem_beamRasterDimensionsDefault:
     title: Beam Raster Dimensions
     description: "Dimensions of the small area over which the beam is rastered at
-      a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-      when Beam Mode = Rastered; defines the effective spatial footprint of the measurement.
-      Not applicable when mapping."
+      a single analysis point, reported as width \xD7 height in \xB5m, X (along a
+      scan line) first. Applicable when Beam Mode = Rastered; defines the effective
+      spatial footprint of the measurement. Not applicable when mapping."
     type: object
     properties:
       '@id':
@@ -14871,8 +14910,9 @@ $defs:
     - ada:fieldScope
   tem_stemScanDimensionsDefault:
     title: STEM Scan Dimensions
-    description: "Number of pixels in the STEM scan frame (X \xD7 Y pixels). Also
-      governs STEM-EDS and STEM-EELS acquisition where those detectors are used."
+    description: "Number of pixels in the STEM scan frame, given as X \xD7 Y: X is
+      the number of pixels along a scan line, Y the number of lines. Also governs
+      STEM-EDS and STEM-EELS acquisition where those detectors are used."
     type: object
     properties:
       '@id':
@@ -15304,7 +15344,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.registry.parameterTemplates
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-27'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

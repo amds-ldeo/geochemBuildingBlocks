@@ -2655,9 +2655,9 @@ $defs:
   epma_beamRasterDimensions:
     title: Beam Raster Dimensions
     description: "Dimensions of the small area over which the beam is rastered at
-      a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-      when Beam Mode = Rastered; defines the effective spatial footprint of the measurement.
-      Not applicable when mapping."
+      a single analysis point, reported as width \xD7 height in \xB5m, X (along a
+      scan line) first. Applicable when Beam Mode = Rastered; defines the effective
+      spatial footprint of the measurement. Not applicable when mapping."
     type: object
     properties:
       '@id':
@@ -3745,9 +3745,10 @@ $defs:
     - schema:value
   epma_stepSizePixelSize:
     title: Step Size / Pixel Size
-    description: Distance between adjacent measurement points in the X-ray map in
-      micrometers, defining the spatial resolution. Report both X and Y step if they
-      differ.
+    description: "Distance between adjacent measurement points in the X-ray map in
+      micrometers, defining the spatial resolution, given as X \xD7 Y: X is the step
+      along a scan line, Y the step between lines. A square grid is recorded with
+      both values equal (e.g., 2 x 2)."
     type: object
     properties:
       '@id':
@@ -3763,6 +3764,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -18606,6 +18612,38 @@ $defs:
     - schema:propertyID
     - schema:name
     - schema:value
+  labxct_detectorGain:
+    title: Detector Gain
+    description: 'Gain setting of the X-ray detector during acquisition, recorded
+      with its unit as the acquisition software reports it. The unit depends on the
+      detector: flat-panel and CCD detectors usually report a gain in dB or as a factor,
+      integrating detectors a capacitance setting in pF, and some software only a
+      named preset.'
+    type: object
+    properties:
+      '@id':
+        const: ada:parameter/labxctTAPP/detectorGain
+      '@type':
+        const:
+        - schema:PropertyValue
+      schema:propertyID:
+        const:
+        - '@id': ada:parameter/labxctTAPP/detectorGain
+      schema:name:
+        const: Detector Gain
+      schema:value:
+        anyOf:
+        - type: number
+        - type: string
+      schema:unitText:
+        type: string
+    required:
+    - '@id'
+    - '@type'
+    - schema:propertyID
+    - schema:name
+    - schema:value
+    - schema:unitText
   labxct_detectorPixelSize:
     title: Detector Pixel Size
     description: Physical size of a single pixel on the detector in micrometres. This
@@ -18998,6 +19036,32 @@ $defs:
         - '@id': ada:parameter/labxctTAPP/preAnalysisImagingAndScreening
       schema:name:
         const: Pre-Analysis Imaging and Screening
+      schema:value:
+        type: string
+    required:
+    - '@id'
+    - '@type'
+    - schema:propertyID
+    - schema:name
+    - schema:value
+  labxct_reconstructedVolumeDimensions:
+    title: Reconstructed Volume Dimensions
+    description: "Size of the reconstructed volume in voxels, given as X \xD7 Y \xD7
+      number of slices, the slices running along the rotation axis. For a stitched
+      multi-volume scan, the size of the stitched volume. Its physical extent is these
+      dimensions times the Voxel Size."
+    type: object
+    properties:
+      '@id':
+        const: ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+      '@type':
+        const:
+        - schema:PropertyValue
+      schema:propertyID:
+        const:
+        - '@id': ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+      schema:name:
+        const: Reconstructed Volume Dimensions
       schema:value:
         type: string
     required:
@@ -23533,9 +23597,9 @@ $defs:
   semComposition_beamRasterDimensions:
     title: Beam Raster Dimensions
     description: "Dimensions of the small area over which the beam is rastered at
-      a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-      when Beam Mode = Rastered; defines the effective spatial footprint of the measurement.
-      Not applicable when mapping."
+      a single analysis point, reported as width \xD7 height in \xB5m, X (along a
+      scan line) first. Applicable when Beam Mode = Rastered; defines the effective
+      spatial footprint of the measurement. Not applicable when mapping."
     type: object
     properties:
       '@id':
@@ -24655,7 +24719,9 @@ $defs:
   semComposition_stepSizePixelSize:
     title: Step Size / Pixel Size
     description: "Centre-to-centre distance between adjacent measurement points (WDS
-      mapping) or pixels (EDS mapping) in \xB5m."
+      mapping) or pixels (EDS mapping) in \xB5m, given as X \xD7 Y: X is the step
+      along a scan line, Y the step between lines. A square grid is recorded with
+      both values equal (e.g., 2.5 x 2.5)."
     type: object
     properties:
       '@id':
@@ -24671,6 +24737,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -26299,9 +26370,9 @@ $defs:
   sem_beamRasterDimensions:
     title: Beam Raster Dimensions
     description: "Dimensions of the small area over which the beam is rastered at
-      a single analysis point, reported as width \xD7 height in \xB5m. Applicable
-      when Beam Mode = Rastered; defines the effective spatial footprint of the measurement.
-      Not applicable when mapping."
+      a single analysis point, reported as width \xD7 height in \xB5m, X (along a
+      scan line) first. Applicable when Beam Mode = Rastered; defines the effective
+      spatial footprint of the measurement. Not applicable when mapping."
     type: object
     properties:
       '@id':
@@ -27869,7 +27940,9 @@ $defs:
   sem_stepSizePixelSize:
     title: Step Size / Pixel Size
     description: "Centre-to-centre distance between adjacent measurement points (WDS
-      mapping) or pixels (EDS mapping) in \xB5m."
+      mapping) or pixels (EDS mapping) in \xB5m, given as X \xD7 Y: X is the step
+      along a scan line, Y the step between lines. A square grid is recorded with
+      both values equal (e.g., 2.5 x 2.5)."
     type: object
     properties:
       '@id':
@@ -27885,6 +27958,11 @@ $defs:
       schema:value:
         anyOf:
         - type: number
+        - type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
         - type: string
       schema:unitText:
         type: string
@@ -35989,8 +36067,9 @@ $defs:
     - schema:unitText
   tem_stemScanDimensions:
     title: STEM Scan Dimensions
-    description: "Number of pixels in the STEM scan frame (X \xD7 Y pixels). Also
-      governs STEM-EDS and STEM-EELS acquisition where those detectors are used."
+    description: "Number of pixels in the STEM scan frame, given as X \xD7 Y: X is
+      the number of pixels along a scan line, Y the number of lines. Also governs
+      STEM-EDS and STEM-EELS acquisition where those detectors are used."
     type: object
     properties:
       '@id':
@@ -38376,7 +38455,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.registry.parameterValues
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

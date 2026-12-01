@@ -27,7 +27,7 @@
     "schema:HowTo"
   ],
   "schema:name": "labxct protocol \u2014 Eckley2024",
-  "schema:description": "labxctTAPP instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single-volume Nikon XTH 320 NASA JSC X-FaCT (publication column of Lab-XCT_TAPP_v49.csv). Reported detail: ada:xRaySourceConfiguration = 180 kV transmission source; ada:beamHardeningCorrectionMethod = Hardware filter (0.25 mm Al) + software BHC preset; ada:outputDataFormatDefault = TIFF (16-bit, 928 slices).",
+  "schema:description": "labxctTAPP instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single-volume Nikon XTH 320 NASA JSC X-FaCT (publication column of Lab-XCT_TAPP_v50.csv). Reported detail: ada:xRaySourceConfiguration = 180 kV transmission source; ada:beamHardeningCorrectionMethod = Hardware filter (0.25 mm Al) + software BHC preset; ada:outputDataFormatDefault = TIFF (16-bit, 928 slices).",
   "ada:targetMaterialTemplate": {
     "ada:targetMaterialDeclaration": "C-type asteroid particle (Bennu, OSIRIS-REx)",
     "ada:targetMaterialColumns": [
@@ -173,6 +173,18 @@
       "ada:dataType": "string",
       "ada:fieldScope": "session",
       "schema:defaultValue": "N/A"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/detectorGainDefault",
+      "@type": [
+        "schema:PropertyValueSpecification"
+      ],
+      "schema:valueName": "detectorGainDefault",
+      "schema:name": "Detector Gain",
+      "ada:dataType": "number",
+      "ada:fieldScope": "session",
+      "schema:defaultValue": 12.0,
+      "schema:description": "12.0 dB \u2014 scan record, 'Gain (dB): 12.0'"
     }
   ],
   "schema:instrument": [
