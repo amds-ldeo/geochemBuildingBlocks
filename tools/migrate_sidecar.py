@@ -293,8 +293,22 @@ ALIASES = {
     # stale sidecar row. Their authored paths are discarded deliberately. The structural half of
     # the same change shows up in `Key by`: `combined result` disappears as a keying dimension
     # across 34 rows.
-}
+    # --- 2026-11-25 delivery (amds-ldeo/tapp @ 8d3f8de), issues #13/#15: "map grids one shape,
+    # X first". The only rename in it, in SEM v92->v93 and SEM_Composition v90->v91. ---
 
+    # Confirmed against both new tables' own Description, which is the old one GENERALISED and
+    # then given the axis convention: old "Number of pixels in the EDS map in the X and Y
+    # directions. Based on the area of interest and selected pixel size." -> new "Number of
+    # pixels in the X-ray map (EDS or WDS), given as X x Y: X is the number of pixels along a
+    # scan line, Y the number of lines. Based on the area of interest and selected pixel size."
+    # The second sentence is word-for-word identical, and Data Type (`Numeric pair (pixels x
+    # pixels)`), Example, Analysis-Level Tier (Basic) and Procedure Value (Not carried over) are
+    # all unchanged -- so this is one item widened from EDS-only to EDS-or-WDS, not a deletion
+    # plus an addition. epmaTAPP already carries `Map Dimensions` and has no `EDS Map
+    # Dimensions`, so the alias cannot collide there: migrate() applies an alias only when the
+    # old item is present in the sidecar AND the new one in the table.
+    "EDS Map Dimensions": "Map Dimensions",
+}
 # Items that DROP in the 2026-09 deliveries and are deliberately not aliased. Recorded
 # because a drop looks like an oversight, and the next migration would otherwise re-open
 # each one. The bar this table sets is that the new row describes the SAME THING; these

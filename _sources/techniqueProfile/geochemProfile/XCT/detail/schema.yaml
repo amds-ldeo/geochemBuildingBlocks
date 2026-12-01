@@ -700,6 +700,34 @@ allOf:
                 - schema:propertyID
                 - schema:name
                 - schema:value
+              - &id026
+                title: Detector Gain
+                description: 'Gain setting of the X-ray detector during acquisition, recorded with its unit as the acquisition software reports it. The unit depends on the detector: flat-panel and CCD detectors usually report a gain in dB or as a factor, integrating detectors a capacitance setting in pF, and some software only a named preset.'
+                type: object
+                properties:
+                  '@id':
+                    const: ada:parameter/labxctTAPP/detectorGain
+                  '@type':
+                    const:
+                    - schema:PropertyValue
+                  schema:propertyID:
+                    const:
+                    - '@id': ada:parameter/labxctTAPP/detectorGain
+                  schema:name:
+                    const: Detector Gain
+                  schema:value:
+                    anyOf:
+                    - type: number
+                    - type: string
+                  schema:unitText:
+                    type: string
+                required:
+                - '@id'
+                - '@type'
+                - schema:propertyID
+                - schema:name
+                - schema:value
+                - schema:unitText
             allOf:
             - contains: *id003
               minContains: 0
@@ -774,6 +802,9 @@ allOf:
             - contains: *id025
               minContains: 0
               maxContains: 1
+            - contains: *id026
+              minContains: 0
+              maxContains: 1
           schema:instrument:
             type: array
             items:
@@ -822,7 +853,7 @@ allOf:
                       type: array
                       items:
                         anyOf:
-                        - &id026
+                        - &id027
                           title: Accelerating Voltage
                           description: 'X-ray tube accelerating voltage in kilovolts (kV). If the voltage was varied across samples within the same procedure or session, report the full range applied (e.g., 90–115 kV). Note: some sources report this parameter as ''X keV'' (maximum Bremsstrahlung photon energy) rather than ''X kV'' (tube voltage). For polychromatic lab XCT, these are numerically equivalent: E_max [keV] = V [kV]. Record the value as originally reported, and add a parenthetical note if the unit used is keV.'
                           type: object
@@ -850,7 +881,7 @@ allOf:
                           - schema:name
                           - schema:value
                           - schema:unitText
-                        - &id027
+                        - &id028
                           title: Tube Current
                           description: X-ray tube current in microamperes (µA). If the current was varied across samples within the same procedure or session, report the full range applied (e.g., 65–115 µA).
                           type: object
@@ -878,7 +909,7 @@ allOf:
                           - schema:name
                           - schema:value
                           - schema:unitText
-                        - &id028
+                        - &id029
                           title: X-ray Pre-filter
                           description: Material and thickness of the beam-hardening filter placed between the X-ray source and the sample. Both filter material and thickness must be reported. Instrument-proprietary filter codes should be decoded where possible.
                           type: object
@@ -901,7 +932,7 @@ allOf:
                           - schema:propertyID
                           - schema:name
                           - schema:value
-                        - &id029
+                        - &id030
                           title: Voxel Size
                           description: Isotropic voxel edge length of the reconstructed 3D volume in micrometres. The target voxel size is set based on the smallest feature to be resolved (target voxel size ≤ ~1/3 of that feature size; see the criterion recorded under Partial Volume Effect Criteria). Record the achieved voxel size as reported by the reconstruction software, which may differ slightly from the target due to final geometric calibration.
                           type: object
@@ -930,9 +961,6 @@ allOf:
                           - schema:value
                           - schema:unitText
                       allOf:
-                      - contains: *id026
-                        minContains: 0
-                        maxContains: 1
                       - contains: *id027
                         minContains: 0
                         maxContains: 1
@@ -940,6 +968,9 @@ allOf:
                         minContains: 0
                         maxContains: 1
                       - contains: *id029
+                        minContains: 0
+                        maxContains: 1
+                      - contains: *id030
                         minContains: 0
                         maxContains: 1
               - if:
@@ -991,7 +1022,7 @@ allOf:
                           type: array
                           items:
                             anyOf:
-                            - &id030
+                            - &id031
                               title: Flat Field Correction
                               description: Whether dark-field (detector read with X-ray source off; electronic noise baseline) and bright-field (source on, no sample; gain calibration) reference images are acquired and applied to normalize detector response before reconstruction.
                               type: object
@@ -1017,7 +1048,7 @@ allOf:
                               - schema:propertyID
                               - schema:name
                               - schema:value
-                            - &id031
+                            - &id032
                               title: Sub-volume Stitching and Registration Method
                               description: Method used to register adjacent sub-volume datasets to each other and stitch them into a single continuous 3D volume. Report the alignment strategy (manual, automated, fiducial-based), the software used, and any correction steps applied. Where rotational mismatch has been corrected via raw projection re-alignment, document it here.
                               type: object
@@ -1042,10 +1073,10 @@ allOf:
                               - schema:value
                             - $ref: ../../../../BaseSchema/modules/core/schema.yaml#/$defs/Param_Analysis_constantsReferenceValues
                           allOf:
-                          - contains: *id030
+                          - contains: *id031
                             minContains: 0
                             maxContains: 1
-                          - contains: *id031
+                          - contains: *id032
                             minContains: 0
                             maxContains: 1
                           - contains:
@@ -1089,7 +1120,7 @@ allOf:
       type: array
       items:
         anyOf:
-        - &id032
+        - &id033
           title: Effective Spatial Resolution (PSF/MTF)
           description: Effective spatial resolution of the reconstructed CT volume, which typically differs from (and is coarser than) the voxel size due to the detector point spread function (PSF), geometric unsharpness, and the reconstruction filter. Formal measurement uses the PSF method described in Ketcham & Hildebrandt (2014) or the modulation transfer function (MTF); resolution can also be reported per ASTM E1441-11. When formal measurement is unavailable, an estimate based on acquisition geometry (e.g., the Brenner-Weiss formula) or a stated multiple of the voxel size may be recorded. Report the value in µm along with the method used to determine or estimate it. Note that most XCT papers use the bare phrase "spatial resolution" for the voxel size; record that under Voxel Size, and leave this field as not reported unless an effective resolution was actually determined.
           type: object
@@ -1112,7 +1143,7 @@ allOf:
           - schema:propertyID
           - schema:name
           - schema:value
-        - &id033
+        - &id034
           title: Number of Sub-volumes
           description: Total number of overlapping sub-volume scans acquired to cover the full sample length. Applies only to Mode B (multi-volume stitching).
           type: object
@@ -1137,7 +1168,7 @@ allOf:
           - schema:propertyID
           - schema:name
           - schema:value
-        - &id034
+        - &id035
           title: VOI Applied
           description: Actual Volume of Interest used, including dimensions or defining criteria. Companion to VOI Selection Criteria.
           type: object
@@ -1160,7 +1191,7 @@ allOf:
           - schema:propertyID
           - schema:name
           - schema:value
-        - &id035
+        - &id036
           title: Sub-volume Overlap
           description: Actual number of reconstructed slices overlapping between adjacent sub-volumes. May differ from the minimum the procedure specifies in Minimum Sub-volume Overlap, in Measurement Information (Group 4), if sample geometry or operator decisions resulted in greater or lesser overlap.
           type: object
@@ -1185,10 +1216,30 @@ allOf:
           - schema:propertyID
           - schema:name
           - schema:value
+        - &id037
+          title: Reconstructed Volume Dimensions
+          description: Size of the reconstructed volume in voxels, given as X × Y × number of slices, the slices running along the rotation axis. For a stitched multi-volume scan, the size of the stitched volume. Its physical extent is these dimensions times the Voxel Size.
+          type: object
+          properties:
+            '@id':
+              const: ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            '@type':
+              const:
+              - schema:PropertyValue
+            schema:propertyID:
+              const:
+              - '@id': ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            schema:name:
+              const: Reconstructed Volume Dimensions
+            schema:value:
+              type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:propertyID
+          - schema:name
+          - schema:value
       allOf:
-      - contains: *id032
-        minContains: 0
-        maxContains: 1
       - contains: *id033
         minContains: 0
         maxContains: 1
@@ -1196,6 +1247,12 @@ allOf:
         minContains: 0
         maxContains: 1
       - contains: *id035
+        minContains: 0
+        maxContains: 1
+      - contains: *id036
+        minContains: 0
+        maxContains: 1
+      - contains: *id037
         minContains: 0
         maxContains: 1
       title: Additional Properties
