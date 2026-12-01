@@ -8794,7 +8794,7 @@ description: 'Laboratory X-ray computed tomography (polychromatic cone-beam) ext
   of the base TAPP definition. Basic protocol-tier fields are required top-level ada:
   properties; Advanced protocol-tier fields are schema:additionalProperty[] PropertyValueSpecification
   entries. XCT has no per-element analyte axis, so no ada:targetSpeciesTemplate is
-  defined. Generated from tapp/Current TAPPs/Lab-XCT_TAPP_v49.csv by tools/build_tapp.py.'
+  defined. Generated from tapp/Current TAPPs/Lab-XCT_TAPP_v50.csv by tools/build_tapp.py.'
 allOf:
 - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/XCT/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition
 - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/XCT/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.modules.core/$defs/ProcedureIdentification
@@ -10021,6 +10021,49 @@ allOf:
           - schema:name
           - ada:dataType
           - ada:fieldScope
+        - title: Detector Gain
+          description: 'Gain setting of the X-ray detector during acquisition, recorded
+            with its unit as the acquisition software reports it. The unit depends
+            on the detector: flat-panel and CCD detectors usually report a gain in
+            dB or as a factor, integrating detectors a capacitance setting in pF,
+            and some software only a named preset.'
+          type: object
+          properties:
+            '@id':
+              enum:
+              - ada:parameter/labxctTAPP/detectorGainDefault
+            '@type':
+              enum:
+              - - schema:PropertyValueSpecification
+            schema:valueName:
+              enum:
+              - detectorGainDefault
+            schema:name:
+              enum:
+              - Detector Gain
+            ada:dataType:
+              enum:
+              - number
+            ada:fieldScope:
+              enum:
+              - session
+            schema:readonlyValue: {}
+            ada:tier:
+              enum:
+              - R
+            schema:defaultValue:
+              anyOf:
+              - type: number
+              - type: string
+            schema:unitText:
+              type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:valueName
+          - schema:name
+          - ada:dataType
+          - ada:fieldScope
       allOf:
       - contains:
           title: Sample Mounting Method
@@ -11156,6 +11199,52 @@ allOf:
           - ada:fieldScope
         minContains: 0
         maxContains: 1
+      - contains:
+          title: Detector Gain
+          description: 'Gain setting of the X-ray detector during acquisition, recorded
+            with its unit as the acquisition software reports it. The unit depends
+            on the detector: flat-panel and CCD detectors usually report a gain in
+            dB or as a factor, integrating detectors a capacitance setting in pF,
+            and some software only a named preset.'
+          type: object
+          properties:
+            '@id':
+              enum:
+              - ada:parameter/labxctTAPP/detectorGainDefault
+            '@type':
+              enum:
+              - - schema:PropertyValueSpecification
+            schema:valueName:
+              enum:
+              - detectorGainDefault
+            schema:name:
+              enum:
+              - Detector Gain
+            ada:dataType:
+              enum:
+              - number
+            ada:fieldScope:
+              enum:
+              - session
+            schema:readonlyValue: {}
+            ada:tier:
+              enum:
+              - R
+            schema:defaultValue:
+              anyOf:
+              - type: number
+              - type: string
+            schema:unitText:
+              type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:valueName
+          - schema:name
+          - ada:dataType
+          - ada:fieldScope
+        minContains: 0
+        maxContains: 1
     ada:xRaySourceConfiguration:
       description: Focal spot geometry and scale of the X-ray tube.
       anyOf:
@@ -11644,5 +11733,5 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.XCT.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

@@ -256,6 +256,21 @@ detail instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single
           ],
           "schema:name": "Output Bit Depth",
           "schema:value": "16-bit (full grayscale range)"
+        },
+        {
+          "@id": "ada:parameter/labxctTAPP/detectorGain",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": [
+            {
+              "@id": "ada:parameter/labxctTAPP/detectorGain"
+            }
+          ],
+          "schema:name": "Detector Gain",
+          "schema:value": 12.0,
+          "schema:unitText": "no value available: unnamed property",
+          "schema:description": "12.0 dB — scan record, 'Gain (dB): 12.0'"
         }
       ],
       "schema:actionProcess": {
@@ -314,6 +329,21 @@ detail instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single
       "schema:encodingFormat": [
         "TIFF (16-bit, 928 slices)"
       ]
+    }
+  ],
+  "schema:additionalProperty": [
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "N — slices only: 'Total slices: 928'; X × Y not stated"
     }
   ],
   "schema:contributor": [
@@ -592,6 +622,21 @@ detail instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single
           ],
           "schema:name": "Output Bit Depth",
           "schema:value": "16-bit (full grayscale range)"
+        },
+        {
+          "@id": "ada:parameter/labxctTAPP/detectorGain",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": [
+            {
+              "@id": "ada:parameter/labxctTAPP/detectorGain"
+            }
+          ],
+          "schema:name": "Detector Gain",
+          "schema:value": 12.0,
+          "schema:unitText": "no value available: unnamed property",
+          "schema:description": "12.0 dB \u2014 scan record, 'Gain (dB): 12.0'"
         }
       ],
       "schema:actionProcess": {
@@ -652,6 +697,21 @@ detail instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single
       ]
     }
   ],
+  "schema:additionalProperty": [
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "N \u2014 slices only: 'Total slices: 928'; X \u00d7 Y not stated"
+    }
+  ],
   "schema:contributor": [
     {
       "schema:roleName": "analyst",
@@ -685,6 +745,7 @@ detail instance derived from Eckley 2024 (JSC Scan Record) Bennu particle Single
 
 ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
         schema1:Product ;
+    schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
     schema1:contributor [ schema1:contributor [ schema1:name "Scott Eckley" ] ;
             schema1:roleName "analyst" ] ;
     schema1:distribution [ schema1:encodingFormat "TIFF (16-bit, 928 slices)" ] ;
@@ -695,6 +756,7 @@ ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
                             schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/beamHardeningCorrectionParameter>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorBinning>,
+                <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorGain>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/framesAveragedPerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
@@ -754,6 +816,13 @@ ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorBinning> ;
     schema1:value "1×1 (no binning)" .
 
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorGain> a schema1:PropertyValue ;
+    schema1:description "12.0 dB — scan record, 'Gain (dB): 12.0'" ;
+    schema1:name "Detector Gain" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorGain> ;
+    schema1:unitText "no value available: unnamed property" ;
+    schema1:value 1.2e+01 .
+
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection> a schema1:PropertyValue ;
     schema1:description "4.00 s" ;
     schema1:name "Exposure Time per Projection" ;
@@ -781,6 +850,11 @@ ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
     schema1:name "Output Bit Depth" ;
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/outputBitDepth> ;
     schema1:value "16-bit (full grayscale range)" .
+
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> a schema1:PropertyValue ;
+    schema1:name "Reconstructed Volume Dimensions" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
+    schema1:value "N — slices only: 'Total slices: 928'; X × Y not stated" .
 
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/rotationMode> a schema1:PropertyValue ;
     schema1:name "Rotation Mode" ;
@@ -1577,13 +1651,13 @@ ex:labxctTAPP-detail-Genge2025 a schema1:Dataset,
             dqv:value "61 SSOs by polished SEM sections vs. 108 by XCT; discrepancy attributed to disruption by polishing; XCT detects more SSOs" ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Bulk specimen or fragment — \"The sample was decanted for Nano-XCT. During the mounting process the sample split into two along fractures (parts A and B)\" (p.7); resin embedding and polishing followed XCT (\"After nano-XCT analysis the sample was embedded in a Specifix resin\", p.7)" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Bulk specimen or fragment — \"The sample was decanted for Nano-XCT. During the mounting process the sample split into two along fractures (parts A and B)\" (p.7); resin embedding and polishing followed XCT (\"After nano-XCT analysis the sample was embedded in a Specifix resin\", p.7)" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorBinning>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
@@ -2867,12 +2941,12 @@ ex:labxctTAPP-detail-Neuman2025-2 a schema1:Dataset,
         schema1:Product ;
     schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfSubVolumes>,
         <https://ada.astromat.org/metadata/parameter/labxctTAPP/voiApplied> ;
-    dqv:hasQualityMeasurement [ dqv:isMeasurementOf "Beam Hardening Artifact Assessment" ;
-            dqv:value "BH artifact from steel sleeve: uneven brightness and scattering; asymmetric + symmetric corrections applied" ],
+    dqv:hasQualityMeasurement [ dqv:isMeasurementOf "Ring Artifact Severity and Correction Outcome" ;
+            dqv:value "Post-reconstruction ring corrections applied; severity not documented" ],
         [ dqv:isMeasurementOf "Metal Streak Artifact Assessment" ;
             dqv:value "Steel outer sleeve caused secondary BH and scattering artifact resulting in uneven brightness; corrected with asymmetric + symmetric corrections" ],
-        [ dqv:isMeasurementOf "Ring Artifact Severity and Correction Outcome" ;
-            dqv:value "Post-reconstruction ring corrections applied; severity not documented" ] ;
+        [ dqv:isMeasurementOf "Beam Hardening Artifact Assessment" ;
+            dqv:value "BH artifact from steel sleeve: uneven brightness and scattering; asymmetric + symmetric corrections applied" ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
                             schema1:description "Bulk specimen or fragment — drive tube scanned unopened; \"It was thus decided to leave the core in its stainless steel outer sleeve for scanning\" (pp.4–5)" ;
@@ -3793,13 +3867,13 @@ ex:labxctTAPP-detail-Shearer2024-2 a schema1:Dataset,
     schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/effectiveSpatialResolution> ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Bulk specimen or fragment (as received) — extracted particles >4 mm \"are individually bagged and XCT scanned for classification and characterization without destructive chipping, sectioning, or dust removal\" (p.26)" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Bulk specimen or fragment (as received) — extracted particles >4 mm \"are individually bagged and XCT scanned for classification and characterization without destructive chipping, sectioning, or dust removal\" (p.26)" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/sampleMountingMethod>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/xRayPower> ;
             schema1:endTime "no value available: schema:endTime" ;
@@ -4493,13 +4567,13 @@ ex:labxctTAPP-detail-Tomkinson2015 a schema1:Dataset,
             dqv:value "BSE contrast differences between phases comparable to XCT attenuation contrast; XCT lower spatial resolution" ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Bulk specimen or fragment — \"a single 2.7 g chip\" (p.3), characterised \"Prior to destructive sampling\" (p.3); \"The entire 2.7 g chip was scanned by XCT\" (p.6)" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Bulk specimen or fragment — \"a single 2.7 g chip\" (p.3), characterised \"Prior to destructive sampling\" (p.3); \"The entire 2.7 g chip was scanned by XCT\" (p.6)" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/partialVolumeEffectCriteria>,
@@ -4943,6 +5017,19 @@ detail instance derived from Glavin et al. 2023 (MAPS) Murchison CM2 Single-volu
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full vial volume (2000 × 2000 × 2000 voxels)"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "2000 × 2000 × 2000 voxels — 'reconstructed into a 2000 × 2000 × 2000 voxel 3-D volume'"
     }
   ],
   "schema:contributor": [
@@ -5306,6 +5393,19 @@ detail instance derived from Glavin et al. 2023 (MAPS) Murchison CM2 Single-volu
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full vial volume (2000 \u00d7 2000 \u00d7 2000 voxels)"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "2000 \u00d7 2000 \u00d7 2000 voxels \u2014 'reconstructed into a 2000 \u00d7 2000 \u00d7 2000 voxel 3-D volume'"
     }
   ],
   "schema:contributor": [
@@ -5341,6 +5441,7 @@ detail instance derived from Glavin et al. 2023 (MAPS) Murchison CM2 Single-volu
 ex:labxctTAPP-detail-Glavin2023 a schema1:Dataset,
         schema1:Product ;
     schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/effectiveSpatialResolution>,
+        <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions>,
         <https://ada.astromat.org/metadata/parameter/labxctTAPP/voiApplied> ;
     schema1:contributor [ schema1:contributor [ schema1:name "Scott A. Eckley" ] ;
             schema1:roleName "analyst" ] ;
@@ -5426,6 +5527,11 @@ ex:labxctTAPP-detail-Glavin2023 a schema1:Dataset,
     schema1:name "Number of Projections" ;
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections> ;
     schema1:value 3141 .
+
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> a schema1:PropertyValue ;
+    schema1:name "Reconstructed Volume Dimensions" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
+    schema1:value "2000 × 2000 × 2000 voxels — 'reconstructed into a 2000 × 2000 × 2000 voxel 3-D volume'" .
 
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/rotationMode> a schema1:PropertyValue ;
     schema1:name "Rotation Mode" ;
@@ -6529,6 +6635,19 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Olivine (melt inc
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full scan volume"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "885 × 885 × 999 voxels — 'elementary image volume'"
     }
   ],
   "ada:analyticalMode": [
@@ -6812,6 +6931,19 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Olivine (melt inc
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full scan volume"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "885 \u00d7 885 \u00d7 999 voxels \u2014 'elementary image volume'"
     }
   ],
   "ada:analyticalMode": [
@@ -6838,6 +6970,7 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Olivine (melt inc
 ex:labxctTAPP-detail-Richard2019 a schema1:Dataset,
         schema1:Product ;
     schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/effectiveSpatialResolution>,
+        <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions>,
         <https://ada.astromat.org/metadata/parameter/labxctTAPP/voiApplied> ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
@@ -6925,6 +7058,11 @@ ex:labxctTAPP-detail-Richard2019 a schema1:Dataset,
     schema1:name "Phase Identification Method" ;
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/phaseIdentificationMethod> ;
     schema1:value "Phase identified by grayscale contrast (vapor vs. silicate/mineral)" .
+
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> a schema1:PropertyValue ;
+    schema1:name "Reconstructed Volume Dimensions" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
+    schema1:value "885 × 885 × 999 voxels — 'elementary image volume'" .
 
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/sampleDimensions> a schema1:PropertyValue ;
     schema1:name "Sample Dimensions (L × W × H)" ;
@@ -7275,6 +7413,19 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Synthetic quartz 
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full scan volume"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "2000 × 2000 × 2000 voxels — stated once for the Strathclyde setup, both Sample B scans"
     }
   ],
   "ada:analyticalMode": [
@@ -7614,6 +7765,19 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Synthetic quartz 
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full scan volume"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "2000 \u00d7 2000 \u00d7 2000 voxels \u2014 stated once for the Strathclyde setup, both Sample B scans"
     }
   ],
   "ada:analyticalMode": [
@@ -7640,16 +7804,17 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Synthetic quartz 
 ex:labxctTAPP-detail-Richard2019-2 a schema1:Dataset,
         schema1:Product ;
     schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/effectiveSpatialResolution>,
+        <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions>,
         <https://ada.astromat.org/metadata/parameter/labxctTAPP/voiApplied> ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Bulk specimen or fragment (as received) — Sample B, a 3 × 5 × 2 cm synthetic quartz monocrystal: \"No sectioning was carried out prior to HRXCT scanning\" (p.2)" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Bulk specimen or fragment (as received) — Sample B, a 3 × 5 × 2 cm synthetic quartz monocrystal: \"No sectioning was carried out prior to HRXCT scanning\" (p.2)" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/framesAveragedPerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
@@ -7726,6 +7891,11 @@ ex:labxctTAPP-detail-Richard2019-2 a schema1:Dataset,
     schema1:name "Phase Identification Method" ;
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/phaseIdentificationMethod> ;
     schema1:value "Phase identified by grayscale contrast (vapor darker, liquid brighter)" .
+
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> a schema1:PropertyValue ;
+    schema1:name "Reconstructed Volume Dimensions" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
+    schema1:value "2000 × 2000 × 2000 voxels — stated once for the Strathclyde setup, both Sample B scans" .
 
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/sampleDimensions> a schema1:PropertyValue ;
     schema1:name "Sample Dimensions (L × W × H)" ;
@@ -8105,6 +8275,19 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Synthetic quartz 
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full scan volume"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "2000 × 2000 × 2000 voxels — stated once for the Strathclyde setup, both Sample B scans"
     }
   ],
   "ada:analyticalMode": [
@@ -8444,6 +8627,19 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Synthetic quartz 
       ],
       "schema:name": "VOI Applied",
       "schema:value": "Full scan volume"
+    },
+    {
+      "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions",
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": [
+        {
+          "@id": "ada:parameter/labxctTAPP/reconstructedVolumeDimensions"
+        }
+      ],
+      "schema:name": "Reconstructed Volume Dimensions",
+      "schema:value": "2000 \u00d7 2000 \u00d7 2000 voxels \u2014 stated once for the Strathclyde setup, both Sample B scans"
     }
   ],
   "ada:analyticalMode": [
@@ -8470,16 +8666,17 @@ detail instance derived from Richard et al. 2019 (Chem. Geol.) Synthetic quartz 
 ex:labxctTAPP-detail-Richard2019-3 a schema1:Dataset,
         schema1:Product ;
     schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/effectiveSpatialResolution>,
+        <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions>,
         <https://ada.astromat.org/metadata/parameter/labxctTAPP/voiApplied> ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ],
-                        [ a schema1:Action,
-                                schema1:HowToStep ;
                             schema1:description "Bulk specimen or fragment (as received) — Sample B, a 3 × 5 × 2 cm synthetic quartz monocrystal: \"No sectioning was carried out prior to HRXCT scanning\" (p.2)" ;
                             schema1:name "Sample preparation" ;
-                            schema1:position 1 ] ] ;
+                            schema1:position 1 ],
+                        [ a schema1:Action,
+                                schema1:HowToStep ;
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/framesAveragedPerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
@@ -8556,6 +8753,11 @@ ex:labxctTAPP-detail-Richard2019-3 a schema1:Dataset,
     schema1:name "Phase Identification Method" ;
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/phaseIdentificationMethod> ;
     schema1:value "Phase identified by grayscale contrast (vapor darker, liquid brighter)" .
+
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> a schema1:PropertyValue ;
+    schema1:name "Reconstructed Volume Dimensions" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
+    schema1:value "2000 × 2000 × 2000 voxels — stated once for the Strathclyde setup, both Sample B scans" .
 
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/sampleDimensions> a schema1:PropertyValue ;
     schema1:name "Sample Dimensions (L × W × H)" ;
@@ -10080,13 +10282,13 @@ ex:labxctTAPP-detail-Tait2014 a schema1:Dataset,
             dqv:value "XCT qualitatively compared with thin sections and EBSD; cm-scale plagioclase confirmed" ] ;
     prov:wasGeneratedBy [ schema1:actionProcess [ schema1:step [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:description "Core or trimmed billet — \"An 8 mm diameter core was drilled from the Watson 012 sample and then scanned\" (p.9)" ;
-                            schema1:name "Sample preparation" ;
-                            schema1:position 1 ],
+                            schema1:name "Data processing" ;
+                            schema1:position 2 ],
                         [ a schema1:Action,
                                 schema1:HowToStep ;
-                            schema1:name "Data processing" ;
-                            schema1:position 2 ] ] ;
+                            schema1:description "Core or trimmed billet — \"An 8 mm diameter core was drilled from the Watson 012 sample and then scanned\" (p.9)" ;
+                            schema1:name "Sample preparation" ;
+                            schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/phaseIdentificationMethod>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/rotationRange>,
@@ -11010,6 +11212,37 @@ allOf:
                 - schema:propertyID
                 - schema:name
                 - schema:value
+              - title: Detector Gain
+                description: 'Gain setting of the X-ray detector during acquisition,
+                  recorded with its unit as the acquisition software reports it. The
+                  unit depends on the detector: flat-panel and CCD detectors usually
+                  report a gain in dB or as a factor, integrating detectors a capacitance
+                  setting in pF, and some software only a named preset.'
+                type: object
+                properties:
+                  '@id':
+                    const: ada:parameter/labxctTAPP/detectorGain
+                  '@type':
+                    const:
+                    - schema:PropertyValue
+                  schema:propertyID:
+                    const:
+                    - '@id': ada:parameter/labxctTAPP/detectorGain
+                  schema:name:
+                    const: Detector Gain
+                  schema:value:
+                    anyOf:
+                    - type: number
+                    - type: string
+                  schema:unitText:
+                    type: string
+                required:
+                - '@id'
+                - '@type'
+                - schema:propertyID
+                - schema:name
+                - schema:value
+                - schema:unitText
             allOf:
             - contains:
                 title: Sample Mounting Method
@@ -11716,6 +11949,40 @@ allOf:
                 - schema:value
               minContains: 0
               maxContains: 1
+            - contains:
+                title: Detector Gain
+                description: 'Gain setting of the X-ray detector during acquisition,
+                  recorded with its unit as the acquisition software reports it. The
+                  unit depends on the detector: flat-panel and CCD detectors usually
+                  report a gain in dB or as a factor, integrating detectors a capacitance
+                  setting in pF, and some software only a named preset.'
+                type: object
+                properties:
+                  '@id':
+                    const: ada:parameter/labxctTAPP/detectorGain
+                  '@type':
+                    const:
+                    - schema:PropertyValue
+                  schema:propertyID:
+                    const:
+                    - '@id': ada:parameter/labxctTAPP/detectorGain
+                  schema:name:
+                    const: Detector Gain
+                  schema:value:
+                    anyOf:
+                    - type: number
+                    - type: string
+                  schema:unitText:
+                    type: string
+                required:
+                - '@id'
+                - '@type'
+                - schema:propertyID
+                - schema:name
+                - schema:value
+                - schema:unitText
+              minContains: 0
+              maxContains: 1
           schema:instrument:
             type: array
             items:
@@ -12348,6 +12615,31 @@ allOf:
           - schema:propertyID
           - schema:name
           - schema:value
+        - title: Reconstructed Volume Dimensions
+          description: "Size of the reconstructed volume in voxels, given as X \xD7
+            Y \xD7 number of slices, the slices running along the rotation axis. For
+            a stitched multi-volume scan, the size of the stitched volume. Its physical
+            extent is these dimensions times the Voxel Size."
+          type: object
+          properties:
+            '@id':
+              const: ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            '@type':
+              const:
+              - schema:PropertyValue
+            schema:propertyID:
+              const:
+              - '@id': ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            schema:name:
+              const: Reconstructed Volume Dimensions
+            schema:value:
+              type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:propertyID
+          - schema:name
+          - schema:value
       allOf:
       - contains:
           title: Effective Spatial Resolution (PSF/MTF)
@@ -12461,6 +12753,34 @@ allOf:
               anyOf:
               - type: number
               - type: string
+          required:
+          - '@id'
+          - '@type'
+          - schema:propertyID
+          - schema:name
+          - schema:value
+        minContains: 0
+        maxContains: 1
+      - contains:
+          title: Reconstructed Volume Dimensions
+          description: "Size of the reconstructed volume in voxels, given as X \xD7
+            Y \xD7 number of slices, the slices running along the rotation axis. For
+            a stitched multi-volume scan, the size of the stitched volume. Its physical
+            extent is these dimensions times the Voxel Size."
+          type: object
+          properties:
+            '@id':
+              const: ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            '@type':
+              const:
+              - schema:PropertyValue
+            schema:propertyID:
+              const:
+              - '@id': ada:parameter/labxctTAPP/reconstructedVolumeDimensions
+            schema:name:
+              const: Reconstructed Volume Dimensions
+            schema:value:
+              type: string
           required:
           - '@id'
           - '@type'
@@ -12601,7 +12921,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.XCT.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

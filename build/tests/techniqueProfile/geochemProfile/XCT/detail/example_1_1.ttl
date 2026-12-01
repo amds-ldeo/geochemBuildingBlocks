@@ -6,6 +6,7 @@
 
 ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
         schema1:Product ;
+    schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
     schema1:contributor [ schema1:contributor [ schema1:name "Scott Eckley" ] ;
             schema1:roleName "analyst" ] ;
     schema1:distribution [ schema1:encodingFormat "TIFF (16-bit, 928 slices)" ] ;
@@ -16,6 +17,7 @@ ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
                             schema1:position 1 ] ] ;
             schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/labxctTAPP/beamHardeningCorrectionParameter>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorBinning>,
+                <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorGain>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/framesAveragedPerProjection>,
                 <https://ada.astromat.org/metadata/parameter/labxctTAPP/numberOfProjections>,
@@ -75,6 +77,13 @@ ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorBinning> ;
     schema1:value "1×1 (no binning)" .
 
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorGain> a schema1:PropertyValue ;
+    schema1:description "12.0 dB — scan record, 'Gain (dB): 12.0'" ;
+    schema1:name "Detector Gain" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/detectorGain> ;
+    schema1:unitText "no value available: unnamed property" ;
+    schema1:value 1.2e+01 .
+
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/exposureTimePerProjection> a schema1:PropertyValue ;
     schema1:description "4.00 s" ;
     schema1:name "Exposure Time per Projection" ;
@@ -102,6 +111,11 @@ ex:labxctTAPP-detail-Eckley2024 a schema1:Dataset,
     schema1:name "Output Bit Depth" ;
     schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/outputBitDepth> ;
     schema1:value "16-bit (full grayscale range)" .
+
+<https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> a schema1:PropertyValue ;
+    schema1:name "Reconstructed Volume Dimensions" ;
+    schema1:propertyID <https://ada.astromat.org/metadata/parameter/labxctTAPP/reconstructedVolumeDimensions> ;
+    schema1:value "N — slices only: 'Total slices: 928'; X × Y not stated" .
 
 <https://ada.astromat.org/metadata/parameter/labxctTAPP/rotationMode> a schema1:PropertyValue ;
     schema1:name "Rotation Mode" ;
