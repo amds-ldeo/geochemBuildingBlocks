@@ -6,17 +6,17 @@
 <ex:file-map-cube-001> a cdi:PhysicalDataSet,
         schema1:MediaObject,
         ada:structuredData ;
-    cdi:isStructuredBy <ex:struct-map-cube-001> ;
     schema1:encodingFormat "application/x-hdf5" ;
     schema1:name "elemental_map_cube.h5" ;
-    ada:componentType "ada:other" .
+    ada:componentType "ada:other" ;
+    cdif:isStructuredBy <ex:struct-map-cube-001> .
 
 <ex:struct-map-cube-001> a cdi:DimensionalDataStructure ;
-    cdi:has_DataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedBy_Variable <ex:struct-map-cube-001-var-x> ],
+    schema1:name "Elemental map cube structure" ;
+    cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
+            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-x> ],
         [ a cdi:DimensionComponent ;
-            cdif:isDefinedBy_Variable <ex:struct-map-cube-001-var-y> ],
+            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-y> ],
         [ a cdi:MeasureComponent ;
-            cdif:name "intensity" ] ;
-    schema1:name "Elemental map cube structure" .
+            cdif:name "intensity" ] .
 

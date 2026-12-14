@@ -261,9 +261,9 @@ and technique component types on the archive distribution. Mock data for validat
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -283,9 +283,9 @@ and technique component types on the archive distribution. Mock data for validat
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     },
     {
@@ -302,9 +302,9 @@ and technique component types on the archive distribution. Mock data for validat
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -433,10 +433,13 @@ and technique component types on the archive distribution. Mock data for validat
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
@@ -463,27 +466,45 @@ and technique component types on the archive distribution. Mock data for validat
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Beam Hardening Artifact Assessment",
-      "dqv:value": "no value available: beamHardeningArtifactAssessment"
+      "dqv:value": "no value available: beamHardeningArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Ring Artifact Severity and Correction Outcome",
-      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome"
+      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Metal Streak Artifact Assessment",
-      "dqv:value": "no value available: metalStreakArtifactAssessment"
+      "dqv:value": "no value available: metalStreakArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Partial Volume Effect Assessment",
-      "dqv:value": "no value available: partialVolumeEffectAssessment"
+      "dqv:value": "no value available: partialVolumeEffectAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Signal-to-Noise Ratio",
-      "dqv:value": "no value available: signalToNoiseRatio"
+      "dqv:value": "no value available: signalToNoiseRatio",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Cross-Validation Outcome",
-      "dqv:value": "no value available: crossValidationOutcome"
+      "dqv:value": "no value available: crossValidationOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     }
   ],
   "ada:analyticalMode": [
@@ -752,9 +773,9 @@ and technique component types on the archive distribution. Mock data for validat
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -774,9 +795,9 @@ and technique component types on the archive distribution. Mock data for validat
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     },
     {
@@ -793,9 +814,9 @@ and technique component types on the archive distribution. Mock data for validat
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -924,10 +945,13 @@ and technique component types on the archive distribution. Mock data for validat
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
@@ -954,27 +978,45 @@ and technique component types on the archive distribution. Mock data for validat
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Beam Hardening Artifact Assessment",
-      "dqv:value": "no value available: beamHardeningArtifactAssessment"
+      "dqv:value": "no value available: beamHardeningArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Ring Artifact Severity and Correction Outcome",
-      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome"
+      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Metal Streak Artifact Assessment",
-      "dqv:value": "no value available: metalStreakArtifactAssessment"
+      "dqv:value": "no value available: metalStreakArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Partial Volume Effect Assessment",
-      "dqv:value": "no value available: partialVolumeEffectAssessment"
+      "dqv:value": "no value available: partialVolumeEffectAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Signal-to-Noise Ratio",
-      "dqv:value": "no value available: signalToNoiseRatio"
+      "dqv:value": "no value available: signalToNoiseRatio",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Cross-Validation Outcome",
-      "dqv:value": "no value available: crossValidationOutcome"
+      "dqv:value": "no value available: crossValidationOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     }
   ],
   "ada:analyticalMode": [
@@ -1072,18 +1114,24 @@ ex:adaLabXCT-example-001 a schema1:Dataset,
         ex:adaProduct-var-002,
         <https://example.org/var/Sampling-Unit-Name> ;
     schema1:version "1.0" ;
-    dqv:hasQualityMeasurement [ dqv:isMeasurementOf "Cross-Validation Outcome" ;
-            dqv:value "no value available: crossValidationOutcome" ],
-        [ dqv:isMeasurementOf "Ring Artifact Severity and Correction Outcome" ;
-            dqv:value "no value available: ringArtifactSeverityAndCorrectionOutcome" ],
-        [ dqv:isMeasurementOf "Beam Hardening Artifact Assessment" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Beam Hardening Artifact Assessment" ;
             dqv:value "no value available: beamHardeningArtifactAssessment" ],
-        [ dqv:isMeasurementOf "Signal-to-Noise Ratio" ;
-            dqv:value "no value available: signalToNoiseRatio" ],
-        [ dqv:isMeasurementOf "Partial Volume Effect Assessment" ;
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Cross-Validation Outcome" ;
+            dqv:value "no value available: crossValidationOutcome" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Metal Streak Artifact Assessment" ;
+            dqv:value "no value available: metalStreakArtifactAssessment" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Partial Volume Effect Assessment" ;
             dqv:value "no value available: partialVolumeEffectAssessment" ],
-        [ dqv:isMeasurementOf "Metal Streak Artifact Assessment" ;
-            dqv:value "no value available: metalStreakArtifactAssessment" ] ;
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Ring Artifact Severity and Correction Outcome" ;
+            dqv:value "no value available: ringArtifactSeverityAndCorrectionOutcome" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Signal-to-Noise Ratio" ;
+            dqv:value "no value available: signalToNoiseRatio" ] ;
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:actionProcess ex:labxctTAPP-P0 ;
@@ -1143,9 +1191,10 @@ ex:adaProduct-file-002 a schema1:DigitalDocument,
 ex:adaProduct-metadata-001 a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
         <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/data_structure/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
         <https://w3id.org/cdif/manifest/2.0>,
-        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/cdif/provenance/1.0>,
         <https://w3id.org/geochem/metadata/profiles/2.0/adaLabXCT>,
         <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
         <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
@@ -1161,38 +1210,38 @@ ex:adaProduct-metadata-001 a schema1:Dataset ;
 
 ex:adaProduct-var-001 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "MeasureComponent" ;
-    cdi:simpleUnitOfMeasure "counts" ;
     schema1:alternateName "ADA primary measurement" ;
     schema1:description "Primary measured quantity from Astromat Data Archive (ADA) analysis. This is example mock data for testing." ;
     schema1:name "measurement_value" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/ada_primary> ;
     schema1:unitText "counts" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" ;
+    cdif:role "Measure" ;
+    cdif:simpleUnitOfMeasure "counts" .
 
 ex:adaProduct-var-002 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "DimensionComponent" ;
-    cdi:simpleUnitOfMeasure "um" ;
     schema1:alternateName "X coordinate" ;
     schema1:description "Horizontal position coordinate on sample surface." ;
     schema1:name "position_x" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/position_x> ;
     schema1:unitText "um" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#float" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdif:role "Dimension" ;
+    cdif:simpleUnitOfMeasure "um" .
 
 <https://example.org/var/Sampling-Unit-Name> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "MeasureComponent" ;
-    cdi:simpleUnitOfMeasure "counts" ;
     schema1:description "Sampling Unit Name reported for this dataset. Example value." ;
     schema1:name "Sampling Unit Name" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/ada_primary> ;
     schema1:unitText "counts" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" ;
+    cdif:role "Measure" ;
+    cdif:simpleUnitOfMeasure "counts" .
 
 
 ```
@@ -1231,7 +1280,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.XCT.profile
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-01'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

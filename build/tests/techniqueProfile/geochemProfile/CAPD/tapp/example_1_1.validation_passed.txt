@@ -1,5 +1,4 @@
 Validation report for ogch.techniqueProfile.geochemProfile.CAPD.tapp - Capacitance Dilatometry Technique-Aligned Procedure Profile (capdTAPP)
-Generated 2026-12-01T05:08:35.498194+00:00
 === Files ===
 Using examplecapdTAPP-P0.json from examples
 JSON-LD context is present - uplifting
@@ -20,6 +19,13 @@ Validation result for _sources/BaseSchema/modules/core/rules.shacl: 3 warnings
 
 ** Validation warning **
 Warning (sh:MinCountConstraintComponent):
+  Source shape: cdifd:coreProcedureIdentificationShape/sh:property (path schema1:instrument)
+  Focus node: ex:capdTAPP-P0
+  Result path: schema1:instrument
+  Message: Core requires schema:instrument on the procedure.
+
+** Validation warning **
+Warning (sh:MinCountConstraintComponent):
   Source shape: cdifd:coreProcedureIdentificationShape/sh:property (path ada:analyticalMode)
   Focus node: ex:capdTAPP-P0
   Result path: ada:analyticalMode
@@ -31,13 +37,6 @@ Warning (sh:MinCountConstraintComponent):
   Focus node: ex:capdTAPP-P0
   Result path: schema1:creator
   Message: Core requires schema:creator on the procedure.
-
-** Validation warning **
-Warning (sh:MinCountConstraintComponent):
-  Source shape: cdifd:coreProcedureIdentificationShape/sh:property (path schema1:instrument)
-  Focus node: ex:capdTAPP-P0
-  Result path: schema1:instrument
-  Message: Core requires schema:instrument on the procedure.
 Focus nodes for _sources/BaseSchema/modules/core/rules.shacl:
  - Shape cdifd:coreAnalysisIdentificationShape: *none*
  - Shape cdifd:coreProcedureIdentificationShape: *none*
@@ -48,9 +47,9 @@ Focus nodes for _sources/BaseSchema/creativeWork/rules.shacl:
 
 Validation result for _sources/BaseSchema/instrument/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/instrument/rules.shacl:
- - Shape cdifd:tappInstrumentParamSpecShape: *none*
- - Shape cdifd:analysisInstrumentParamValueShape: *none*
  - Shape cdifd:adaInstrumentShape: *none*
+ - Shape cdifd:analysisInstrumentParamValueShape: *none*
+ - Shape cdifd:tappInstrumentParamSpecShape: *none*
 
 Validation result for _sources/BaseSchema/laboratory/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/laboratory/rules.shacl:
@@ -66,8 +65,8 @@ Focus nodes for _sources/BaseSchema/tabularData/rules.shacl:
 
 Validation result for _sources/BaseSchema/tappDefinition/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/tappDefinition/rules.shacl:
- - Shape cdifd:tappDefinitionShape: *none*
  - Shape cdifd:WorkflowStepUniqueNamesShape: *none*
+ - Shape cdifd:tappDefinitionShape: *none*
 
 Validation result for _sources/BaseSchema/modules/samplingUnitSelection/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/modules/samplingUnitSelection/rules.shacl:

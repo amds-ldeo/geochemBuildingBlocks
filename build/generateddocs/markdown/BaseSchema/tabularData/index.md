@@ -22,7 +22,7 @@ A tabular data file containing MC-ICP-MS isotope ratio results.
 {
   "@type": ["cdi:TabularTextDataSet", "ada:tabularData"],
   "ada:componentType": "ada:MCICPMSTabular",
-  "cdi:isDelimited": true,
+  "cdif:isDelimited": true,
   "ada:xCoordCol": "X_um",
   "ada:yCoordCol": "Y_um",
   "ada:coordUnits": "micrometer",
@@ -52,7 +52,7 @@ A tabular data file containing MC-ICP-MS isotope ratio results.
     "ada:tabularData"
   ],
   "ada:componentType": "ada:MCICPMSTabular",
-  "cdi:isDelimited": true,
+  "cdif:isDelimited": true,
   "ada:xCoordCol": "X_um",
   "ada:yCoordCol": "Y_um",
   "ada:coordUnits": "micrometer",
@@ -94,7 +94,7 @@ A tabular data file containing MC-ICP-MS isotope ratio results.
         [ a ns1:TextMapping ;
             ns1:formats_InstanceVariable <ex:tabularData-var-y> ;
             ns1:index 2 ] ;
-    cdi:isDelimited true ;
+    ns1:isDelimited true ;
     ada:componentType "ada:MCICPMSTabular" ;
     ada:coordUnits "micrometer" ;
     ada:xCoordCol "X_um" ;
@@ -249,7 +249,7 @@ allOf:
   required:
   - '@type'
   - ada:componentType
-- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifTabularData/schema.yaml
+- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifTabularData/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
@@ -258,7 +258,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.tabularData
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
