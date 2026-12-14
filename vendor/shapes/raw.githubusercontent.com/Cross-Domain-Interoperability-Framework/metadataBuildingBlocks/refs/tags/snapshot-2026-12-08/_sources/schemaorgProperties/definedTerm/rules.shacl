@@ -1,0 +1,123 @@
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:          <http://www.w3.org/ns/shacl#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:      <http://schema.org/>.
+@prefix cdifd:       <https://cdif.org/validation/0.1/shacl#> .
+
+
+cdifd:CDIFDefinedTermShape
+    a sh:NodeShape ;
+    sh:target [
+	  a sh:SPARQLTarget ;
+#do not appy when defined term is example, apply when is object of other predicates
+#  that don't already handle a defined term (variableMeasured, propertyID, additionalProperty)
+#  add to the Value list if other uses are found
+      sh:select  """
+      PREFIX schema: <http://schema.org/>
+      SELECT DISTINCT ?this
+        WHERE {
+        ?this a schema:DefinedTerm .
+        {
+          ?this schema:name "example defined term" .
+          FILTER NOT EXISTS { ?s ?p ?this . }
+        }
+        Union
+        {
+         VALUES ?p {
+            schema:linkRelationship
+            schema:measurementTechnique
+            schema:keywords
+            schema:name
+          }
+         ?s ?p ?this .
+        }
+      }""";
+	] ;
+	sh:or (
+		[sh:property [
+			sh:path schema:identifier;
+			sh:minCount 1 ;
+			sh:or (
+			 [sh:datatype xsd:string ]
+			 [
+			     sh:and (
+			      [sh:class schema:PropertyValue ]
+	    		  [sh:or (
+	                    [sh:property [
+	                        sh:path schema:value ;
+	                        sh:minCount 1 ;
+	                        sh:datatype xsd:string ;
+	                        sh:message "a value for the identifier should be provided; can provide either full URI or identifier token part of URI if a url is provided."
+	                    ] ]
+	                    [sh:property [
+	                        sh:path schema:url ;
+	                        sh:minCount 1 ;
+	                        sh:datatype xsd:string ;
+	                        sh:pattern "^https?:\\/\\/[^\\s]+$" ;
+	                        sh:message "value expected to be a resolvable http URI, but we aren't testing to see if the URL resolves..."]
+	                        ]
+	                    );
+	            ]
+			     )
+			  ]
+			);
+			sh:message "a defined term should have an identifier that is a resolvable URI" ;
+			];
+		]
+		[sh:property cdifd:termLabelProperty ;]
+		[sh:property [
+			sh:path schema:termCode;
+			sh:minCount 1 ;
+			sh:datatype xsd:string;
+			sh:message "a termCode (short code or notation) for the term within its vocabulary" ;
+			];
+		]
+	);
+	sh:property [
+		sh:path schema:inDefinedTermSet;
+		sh:or (
+			[sh:nodeKind sh:IRI]
+			[sh:datatype xsd:string]
+		);
+		sh:severity sh:Info;
+		sh:message "inDefinedTermSet identifies the controlled vocabulary from which this term comes; should be a URI or string identifier"
+	];
+	sh:property [
+		sh:path schema:termCode;
+		sh:datatype xsd:string;
+		# Warning, not Info: the JSON Schema rejects a non-string outright.
+		sh:severity sh:Warning;
+		sh:message "schema:termCode (a short code or notation for the term within its vocabulary, analogous to skos:notation), if given, must be a string."
+	];
+	# Value checks OUTSIDE the sh:or above: inside it, a value rule ran only on
+	# the branch that decided the or, so a term with a valid termCode passed with
+	# `schema:name: 42` or an identifier of an unrelated type. No minCount --
+	# presence is the or's business. (termCode's own value check is the Info
+	# shape above.)
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:message "schema:name (label) of a DefinedTerm, if given, must be a string."
+	];
+	sh:property [
+		sh:path schema:identifier ;
+		sh:or (
+			[sh:datatype xsd:string]
+			[sh:class schema:PropertyValue]
+		);
+		sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue."
+	];
+	sh:message "A DefinedTerm must have a name (label), an identifier, OR a termCode. All three are recommended."
+	.
+	
+cdifd:termLabelProperty
+# names must be a literal, .
+    a sh:PropertyShape ;
+    sh:path schema:name;
+	sh:minCount 1 ;
+    sh:datatype xsd:string ;
+	sh:minLength 1 ;
+	# sh:severity sh:Warning ;
+    sh:message "a label (schema:name) for the term must be provided, and must not be empty" 
+    .

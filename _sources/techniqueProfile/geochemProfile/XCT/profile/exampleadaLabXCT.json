@@ -245,9 +245,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -267,9 +267,9 @@
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     },
     {
@@ -286,9 +286,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -417,10 +417,13 @@
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
@@ -447,27 +450,45 @@
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Beam Hardening Artifact Assessment",
-      "dqv:value": "no value available: beamHardeningArtifactAssessment"
+      "dqv:value": "no value available: beamHardeningArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Ring Artifact Severity and Correction Outcome",
-      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome"
+      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Metal Streak Artifact Assessment",
-      "dqv:value": "no value available: metalStreakArtifactAssessment"
+      "dqv:value": "no value available: metalStreakArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Partial Volume Effect Assessment",
-      "dqv:value": "no value available: partialVolumeEffectAssessment"
+      "dqv:value": "no value available: partialVolumeEffectAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Signal-to-Noise Ratio",
-      "dqv:value": "no value available: signalToNoiseRatio"
+      "dqv:value": "no value available: signalToNoiseRatio",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Cross-Validation Outcome",
-      "dqv:value": "no value available: crossValidationOutcome"
+      "dqv:value": "no value available: crossValidationOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     }
   ],
   "ada:analyticalMode": [

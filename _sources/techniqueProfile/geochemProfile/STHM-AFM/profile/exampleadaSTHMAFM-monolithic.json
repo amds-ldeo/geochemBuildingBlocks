@@ -19,7 +19,7 @@
     "schema:Product"
   ],
   "schema:name": "ADA STHM-AFM Example Product (single-file dataset)",
-  "schema:description": "Monolithic single-file STHMAFM dataset: one schema:DataDownload that is the dataset, with ada:componentType and cdi:isStructuredBy on the distribution and no schema:hasPart. Mock data.",
+  "schema:description": "Monolithic single-file STHMAFM dataset: one schema:DataDownload that is the dataset, with ada:componentType and cdif:isStructuredBy on the distribution and no schema:hasPart. Mock data.",
   "schema:additionalType": [
     "Scanning Thermal Microscopy with AFM",
     {
@@ -244,9 +244,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -266,9 +266,9 @@
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     },
     {
@@ -285,9 +285,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -318,13 +318,13 @@
         "schema:unitText": "byte"
       },
       "ada:componentType": "ada:SThMCollection",
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:adaSTHMAFM-struct-001",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "STHMAFM single-file data structure",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:MeasureComponent"
@@ -332,7 +332,7 @@
             "cdif:name": [
               "measurement_value"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:adaProduct-var-001"
             }
           },
@@ -343,7 +343,7 @@
             "cdif:name": [
               "position_x"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:adaProduct-var-002"
             }
           }
@@ -379,16 +379,19 @@
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaSTHMAFM"
-      },
-      {
-        "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
     "schema:maintainer": {

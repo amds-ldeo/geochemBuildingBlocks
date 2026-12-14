@@ -19,7 +19,7 @@
     "schema:Product"
   ],
   "schema:name": "ADA single CSV dataset (monolithic tabular)",
-  "schema:description": "Example of a MONOLITHIC single-file ADA dataset: one schema:DataDownload that IS the dataset, carrying its own ada:componentType and cdi:isStructuredBy, with no schema:hasPart. Contrast with the bundle form in exampleadaProduct.json.",
+  "schema:description": "Example of a MONOLITHIC single-file ADA dataset: one schema:DataDownload that IS the dataset, carrying its own ada:componentType and cdif:isStructuredBy, with no schema:hasPart. Contrast with the bundle form in exampleadaProduct.json.",
   "schema:additionalType": [
     "Electron Microprobe Analysis Image (EPMA)",
     {
@@ -240,9 +240,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -262,9 +262,9 @@
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     }
   ],
@@ -296,8 +296,8 @@
         "schema:unitText": "byte"
       },
       "ada:componentType": "ada:EPMAQEATabular",
-      "cdi:isDelimited": true,
-      "cdi:isFixedWidth": false,
+      "cdif:isDelimited": true,
+      "cdif:isFixedWidth": false,
       "csvw:header": true,
       "cdif:hasPhysicalMapping": [
         {
@@ -340,13 +340,19 @@
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
     "schema:maintainer": {

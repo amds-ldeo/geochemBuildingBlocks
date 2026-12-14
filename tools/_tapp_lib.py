@@ -644,7 +644,7 @@ def slugify_term_code(t: str) -> str:
 # Pinned to the mBB release tag; see the note on CODELIST_SCHEMA in
 # build_instrument_codelist.py and agents.md.
 CODELIST_SCHEMA_URI = ("https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/"
-                       "metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/"
+                       "metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/"
                        "_sources/profiles/cdifProfile/cdifCodelist/schema.yaml")
 CODELIST_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 CODELIST_DATE_MODIFIED = "2026-07-31"
@@ -2180,10 +2180,10 @@ def variable_measured_from_default_analytes(pub_label: str, default_analytes: li
             ("schema:description", desc),
             ("schema:propertyID", [{"@id": f"https://ada.astromat.org/vocabulary/analytes/{analyte}"}]),
             ("schema:unitText", unit_text),
-            ("cdi:intendedDataType", "https://www.w3.org/TR/xmlschema-2/#decimal"),
+            ("cdif:hasIntendedDataType", "https://www.w3.org/TR/xmlschema-2/#decimal"),
             ("cdif:physicalDataType", "https://www.w3.org/TR/xmlschema-2/#double"),
-            ("cdi:role", "MeasureComponent"),
-            ("cdi:simpleUnitOfMeasure", unit_text),
+            ("cdif:role", "Measure"),
+            ("cdif:simpleUnitOfMeasure", unit_text),
         ]))
     return out
 
@@ -2270,8 +2270,9 @@ _REQUIRED_CONFORMS_TO = [
     "https://w3id.org/cdif/core/2.0",
     "https://w3id.org/cdif/discovery/2.0",
     "https://w3id.org/cdif/data_description/2.0",
-    "https://w3id.org/cdif/provenance/2.0",
+    "https://w3id.org/cdif/provenance/1.0",
     "https://w3id.org/cdif/manifest/2.0",
+    "https://w3id.org/cdif/data_structure/2.0",
     "https://w3id.org/geochem/metadata/profiles/2.0/adaEPMA",
     "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct",
 ]
@@ -2312,12 +2313,12 @@ def profile_example_for_pub(pub_label: str, pub_citation: str,
         ("schema:description", f"Per-point quantitative EPMA analyses ({pub_citation})."),
         ("schema:additionalType", ["ada:EPMAQEATabular"]),
         ("schema:encodingFormat", ["text/csv"]),
-        ("cdi:isDelimited", True),
-        ("cdi:isFixedWidth", False),
+        ("cdif:isDelimited", True),
+        ("cdif:isFixedWidth", False),
         ("csvw:delimiter", ","),
         ("csvw:header", True),
         ("cdif:hasPhysicalMapping", [
-            {"cdif:index": 0, "cdif:physicalDataType": "String", "cdi:nullSequence": "NA"},
+            {"cdif:index": 0, "cdif:physicalDataType": "String", "cdif:nullSequence": "NA"},
         ]),
         ("ada:componentType", detail_componenttype),
         ("ada:spectrometersUsed", detail_spectrometers),

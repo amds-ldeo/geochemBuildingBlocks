@@ -19,7 +19,7 @@
     "schema:Product"
   ],
   "schema:name": "ADA Lab-XCT Example Product (single-file dataset)",
-  "schema:description": "Monolithic single-file LABXCT dataset: one schema:DataDownload that is the dataset, with ada:componentType and cdi:isStructuredBy on the distribution and no schema:hasPart. Mock data.",
+  "schema:description": "Monolithic single-file LABXCT dataset: one schema:DataDownload that is the dataset, with ada:componentType and cdif:isStructuredBy on the distribution and no schema:hasPart. Mock data.",
   "schema:additionalType": [
     "X-ray Computed Tomography (XCT) Image Collection",
     {
@@ -245,9 +245,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -267,9 +267,9 @@
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     },
     {
@@ -286,9 +286,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -319,13 +319,13 @@
         "schema:unitText": "byte"
       },
       "ada:componentType": "ada:XCTVolume",
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:adaLabXCT-struct-001",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "LABXCT single-file data structure",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:MeasureComponent"
@@ -333,7 +333,7 @@
             "cdif:name": [
               "measurement_value"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:adaProduct-var-001"
             }
           },
@@ -344,7 +344,7 @@
             "cdif:name": [
               "position_x"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:adaProduct-var-002"
             }
           }
@@ -380,16 +380,19 @@
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaLabXCT"
-      },
-      {
-        "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
     "schema:maintainer": {
@@ -410,27 +413,45 @@
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Beam Hardening Artifact Assessment",
-      "dqv:value": "no value available: beamHardeningArtifactAssessment"
+      "dqv:value": "no value available: beamHardeningArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Ring Artifact Severity and Correction Outcome",
-      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome"
+      "dqv:value": "no value available: ringArtifactSeverityAndCorrectionOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Metal Streak Artifact Assessment",
-      "dqv:value": "no value available: metalStreakArtifactAssessment"
+      "dqv:value": "no value available: metalStreakArtifactAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Partial Volume Effect Assessment",
-      "dqv:value": "no value available: partialVolumeEffectAssessment"
+      "dqv:value": "no value available: partialVolumeEffectAssessment",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Signal-to-Noise Ratio",
-      "dqv:value": "no value available: signalToNoiseRatio"
+      "dqv:value": "no value available: signalToNoiseRatio",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Cross-Validation Outcome",
-      "dqv:value": "no value available: crossValidationOutcome"
+      "dqv:value": "no value available: crossValidationOutcome",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     }
   ],
   "ada:analyticalMode": [

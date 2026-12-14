@@ -18,13 +18,24 @@ was cut.** Read the declared version, never the name:
     snapshot-2026-11-23                 2026-11-21   core/2.0
     snapshot-2026-11-23b                2026-11-23   core/2.0
     snapshot-2026-11-24                 2026-11-24   core/2.0
-    origin/main                         2026-11-28   core/2.0
+    snapshot-2026-12-08                 2026-12-08   core/2.0   <- gBB main's pin
+    origin/main                         2026-12-08   core/2.0
 
 So the `-16*` series is mBB's 1.1 maintenance line and the `-23*`/`-24` series is its 2.0
 line, and the two interleave by date: `snapshot-2026-11-23` was cut on the 21st, BEFORE
 `-16a` and `-16b`. Picking a pin by sorting names, or by `creatordate`, selects the wrong
 conformance version. Grep the version out of the candidate:
 `git grep -hoE 'w3id\.org/cdif/core/[0-9.]+' <tag> -- '_sources/**/schema.yaml' | sort -u`.
+
+**READ THE DECLARED VERSION PER PROFILE, not just `core`.** `core/2.0` held across
+`snapshot-2026-11-24` -> `snapshot-2026-12-08`, which made the bump look like maintenance, and it
+was not: `cdifProvenance` moved its conformance `const` from `provenance/2.0` to `provenance/1.0`
+and `cdifAccess` did the same (both deliberate -- a profile new at this release starts at 1.0
+rather than mirroring core), while `cdifDataStructure` kept declaring `data_structure/2.0` and
+still removed `$defs/DataStructure` and renamed its whole property set. So an UNCHANGED declared
+version is not evidence a bump is safe; it only means the version carries no signal. Diff the
+content. The grep that answers it per profile:
+`git grep -hoE 'w3id\.org/cdif/[a-z_]+/[0-9.]+' <tag> -- '_sources/**/schema.yaml' | sort -u`.
 
 **`snapshot-2026-11-16b` is therefore the NEWEST 1.1-conformance snapshot**, which is what
 makes it the right pin for gBB's 1.1 line. The compromise this file documents is narrow —

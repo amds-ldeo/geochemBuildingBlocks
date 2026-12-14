@@ -948,6 +948,97 @@ CALL the function:
 that correlates with it -- and a patch that adds a name is verified by exercising the code path
 that uses the name, never by importing its module.
 
+## 19. The backgrounding reported success, and two orphans were rewriting the registries
+
+Regenerating under the mBB pin bump, I launched a pass as
+
+```sh
+nohup python tools/regenerate.py > regen.log 2>&1 &
+```
+
+inside a tool call that was ALREADY backgrounded by the harness. Two consequences, and I
+diagnosed both wrongly before measuring either.
+
+**The exit status stopped being the tool's.** A backgrounded command's status is the shell's
+own, reported the moment the job is spawned:
+
+```sh
+$ (nohup false > /dev/null 2>&1 &) ; echo $?
+0
+```
+
+`false` cannot succeed. The completion notification said exit 0 anyway. So when the run hit
+`OSError: [Errno 22]` writing `LA-MC-ICPMS/tapp/resolvedSchema.json` and ended with
+
+```
+FAILURES:
+   resolve
+```
+
+I recorded it as "`regenerate.py` printed FAILURES and exited 0" and carried that into a
+commit message and a PR body as a silent-success defect in the orchestrator. **It is not one.**
+`regenerate.py` appends every stage failure to `fail` and ends `if fail: ... return 1`, under
+`sys.exit(main())`. The orchestrator was correct and the status I read was never its status.
+
+**I also filed `resolve` not retrying Errno 22 as a second defect.** It is deliberate, and the
+code says so in eleven lines: the stage is the better part of an hour, a retry costs another
+full pass from the start (that is what killed a run at its two-hour limit on 2026-10-02 with
+three stages never reached), and `resolve_schema` writes only files whose bytes changed and
+refuses to write one whose refs did not resolve -- so the next ordinary run repairs whatever a
+lock cost. `run()` asserts the trade-off outright: *a streamed stage cannot be retried: capture
+is what finds Errno 22*. Streaming an hour-long stage and retrying inside it are mutually
+exclusive by construction. Re-run the stage; do not retry within it.
+
+**And the orphans outlived the notification.** `nohup` detaches, so the child kept running after
+the harness said the task was complete. The next pass started on top of it: two `regenerate.py`
+processes writing the shared registries at once tore
+`_sources/registry/parameterValues/schema.yaml` into invalid YAML (`mapping values are not
+allowed here`), producing four FAILED stages and ten differing hashes. Four live `python.exe`
+were still resident when I finally looked. The repair was to stop them, restore both shared
+registries from `HEAD`, confirm they parse, and re-run single-process.
+
+**The rule.** Never stack your own `nohup ... &` inside a harness that already backgrounds the
+call: you lose the exit status to the shell and gain a process that outlives its own completion
+notice. And before filing an orchestrator defect from a reported status, read the orchestrator's
+exit path -- here two separate "defects" were one mistake of mine, and both reached a published
+PR body before any of this was measured.
+
+## 20. Every gate in the list was green, and a gate that gates had never run
+
+Having cleared the mBB pin bump, I reported six gates green -- examples, audit, vendor-sync,
+componentType, counterexamples, census -- and committed. `Regenerate and diff` went red on
+`tools/check_vocab_references.py`, which I had not run, because **it is a step of
+`check-schema-drift.yml` and is absent from the list of validation tools in `CLAUDE.md`.**
+I had worked from that list and treated it as the set.
+
+Its CHECK B asserts that `schema:inDefinedTermSet` counts have not dropped, against
+`docs/vocab_reference_census.json` -- a SECOND committed baseline beside
+`docs/constraint_census.json`. I had updated the constraint census, in the same change, for the
+same reason, and never asked whether another baseline existed. The check reported
+**11127 -> 10329 over 203 files**, and it reproduced locally the moment I ran it.
+
+The drop turned out to be legitimate, and establishing that took a measurement the per-file
+counts cannot give. gBB's own references were unchanged to the occurrence:
+
+    ada:vocab/componentType             364 -> 364
+    ada:vocab/instrumentType            208 -> 208
+    ada:vocab/instrumentComponentType   227 -> 227
+    all ada:vocab/                     1623 -> 1623
+
+Every vanished site sat at `.../cdifConceptOrTermOrString/anyOf/1/anyOf/1/properties`, carrying
+CDIF's generic "the controlled vocabulary responsible for this definition" annotation.
+`snapshot-2026-12-08` restructured that shape and resolution inlines it in hundreds of places,
+so each copy lost nodes. CHECK A (every reference resolves) and CHECK C (each points at a scheme
+its own technique uses) stayed green throughout, which is what separates a restructured
+annotation from a dropped reference -- a count alone cannot tell those apart, in either
+direction.
+
+**The rule.** The authority on what gates is the WORKFLOW, never a tool list in prose: read the
+`run:` steps of every required workflow and run those, because a list in documentation is a
+snapshot and this one was already stale. And when a change moves one committed baseline, ask
+what OTHER baselines exist -- `git grep -l census docs/` costs nothing, and a second baseline
+that nobody updated fails exactly like a real regression.
+
 ## The common thread
 
 In all of them, the failure was invisible from the outside because the signal said "success". What
@@ -973,6 +1064,8 @@ exposed each one:
 | 16 | running the stage tool alone and reading what it prints, rather than the orchestrator's log |
 | 17 | diffing the emitted inventory per JSON path against a pre-change snapshot, and asking which sites DISAPPEARED rather than how many there are |
 | 18 | calling the function that uses the new name, instead of importing the module that contains it |
+| 19 | running the tool in the FOREGROUND and reading `$?`, then reading the orchestrator's own exit path before blaming it |
+| 20 | reading the required workflow's `run:` steps instead of a prose list of gates, and asking which OTHER committed baseline the change moves |
 
 None of these needed cleverness. They needed looking at the thing itself instead of the badge on
 top of it.

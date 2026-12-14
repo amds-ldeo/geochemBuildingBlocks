@@ -19,7 +19,7 @@
     "schema:Product"
   ],
   "schema:name": "ADA LA-SF-ICP-MS U-Pb Geochronology Example Product (single-file dataset)",
-  "schema:description": "Monolithic single-file LASFICPMSUPB dataset: one schema:DataDownload that is the dataset, with ada:componentType and cdi:isStructuredBy on the distribution and no schema:hasPart. Mock data.",
+  "schema:description": "Monolithic single-file LASFICPMSUPB dataset: one schema:DataDownload that is the dataset, with ada:componentType and cdif:isStructuredBy on the distribution and no schema:hasPart. Mock data.",
   "schema:additionalType": [
     "Laser Ablation Inductively coupled plasma mass spectrometry",
     {
@@ -247,9 +247,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -269,9 +269,9 @@
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     },
     {
@@ -288,9 +288,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -307,9 +307,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double",
       "schema:value": "no value available: schema:value"
     },
@@ -327,9 +327,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double",
       "schema:value": "no value available: schema:value"
     },
@@ -347,9 +347,9 @@
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double",
       "schema:value": -9999
     }
@@ -381,13 +381,13 @@
         "schema:unitText": "byte"
       },
       "ada:componentType": "ada:LAICPMSGeochronTabular",
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:adaLASFICPMSUPb-struct-001",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "LASFICPMSUPB single-file data structure",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:MeasureComponent"
@@ -395,7 +395,7 @@
             "cdif:name": [
               "measurement_value"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:adaProduct-var-001"
             }
           },
@@ -406,7 +406,7 @@
             "cdif:name": [
               "position_x"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:adaProduct-var-002"
             }
           }
@@ -442,16 +442,19 @@
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaLASFICPMSUPb"
-      },
-      {
-        "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
     "schema:maintainer": {
@@ -472,23 +475,38 @@
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Within-Session Analytical Precision",
-      "dqv:value": "no value available: withinSessionAnalyticalPrecisionAndAssessmentMethod"
+      "dqv:value": "no value available: withinSessionAnalyticalPrecisionAndAssessmentMethod",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Between-Session Analytical Precision",
-      "dqv:value": "no value available: betweenSessionAnalyticalPrecisionAndAssessmentMethod"
+      "dqv:value": "no value available: betweenSessionAnalyticalPrecisionAndAssessmentMethod",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Analytical Accuracy",
-      "dqv:value": "no value available: analyticalAccuracyAndAssessmentMethod"
+      "dqv:value": "no value available: analyticalAccuracyAndAssessmentMethod",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Goodness-of-Fit",
-      "dqv:value": "no value available: goodnessOfFitOrDispersionStatistic"
+      "dqv:value": "no value available: goodnessOfFitOrDispersionStatistic",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     },
     {
       "dqv:isMeasurementOf": "Oxide production ratio",
-      "dqv:value": "no value available: oxideProduction"
+      "dqv:value": "no value available: oxideProduction",
+      "@type": [
+        "dqv:QualityMeasurement"
+      ]
     }
   ],
   "ada:analyticalMode": [
