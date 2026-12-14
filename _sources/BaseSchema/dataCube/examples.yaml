@@ -5,11 +5,19 @@
     schema: http://schema.org/
     ada: https://ada.astromat.org/metadata/
     cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+    cdif: https://w3id.org/cdif/
   snippets:
     - language: json
       code: |
         {
           "@type": ["ada:dataCube", "cdi:StructuredDataSet"],
           "ada:componentType": "ada:dataCube",
-          "ada:dataComponentResource": "cube_SEMEDS_001.hdf5"
+          "ada:dataComponentResource": "cube_SEMEDS_001.hdf5",
+          "cdif:hasPhysicalMapping": [
+            {
+              "@type": ["cdif:LocatorMapping"],
+              "cdif:locator": "/map/intensity",
+              "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
+            }
+          ]
         }

@@ -59,7 +59,33 @@ python tools/audit_building_blocks.py --write     # accept its current failures 
 python tools/check_componentType.py               # componentType vocab/enum drift (annotation-only base layer, so JSON Schema alone misses it)
 python tools/constraint_census.py                 # did a regeneration LOSE a constraint? (validate_examples cannot see that)
 python tools/validate_counterexamples.py           # do instances that MUST fail still fail? (the other half)
+python tools/validate_inline_examples.py          # the examples.yaml SNIPPETS -- a separate corpus
+python tools/check_vocab_references.py            # schema:inDefinedTermSet coverage, vs its OWN baseline
+python tools/check_additionaltype_policy.py       # schema:additionalType shapes
+python tools/check_data_type_agreement.py --self-test
+python tools/check_data_type_agreement.py --emitters --strict
+python tools/check_shacl_targets.py --execute     # needs requirements-shacl.txt
 ```
+
+**THIS LIST IS NOT THE GATE SET, AND TREATING IT AS ONE HAS COST A RED PR.** The authority on
+what gates is the WORKFLOW. Re-derive it, never quote it:
+
+```
+grep -hoE "python tools/[a-z_]+\.py" .github/workflows/check-schema-drift.yml \
+  .github/workflows/check-examples.yml .github/workflows/check-determinism.yml \
+  .github/workflows/validate-branch.yml | sort -u
+```
+
+That returns **12** tools. This section named 7 of them until 2026-12-14, and the five it
+omitted included `check_vocab_references.py`, which carries its OWN committed baseline
+(`docs/vocab_reference_census.json`) beside `docs/constraint_census.json` -- so a change that
+moves one baseline moves the other, and a local run of every gate named here still came back
+green while a gating gate had never run. `check_componentType.py` is the reverse case: named
+here, run by no workflow. `docs/SILENT_SUCCESS.md` #20.
+
+**Two committed baselines, not one.** `git grep -l census docs/` before believing either is
+current; both are accepted the same way -- regenerate, `--write`, commit the manifest in the
+same PR.
 
 **The audit is baselined, and it gates.** It exits 1 on any issue not recorded in
 `docs/audit_baseline.json`, and runs as a step of `check-schema-drift.yml`. The baseline carries
