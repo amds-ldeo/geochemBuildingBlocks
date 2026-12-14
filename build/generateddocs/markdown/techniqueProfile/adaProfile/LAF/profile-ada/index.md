@@ -295,9 +295,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -317,9 +317,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     }
   ],
@@ -389,12 +389,12 @@ Mock data for validation and testing.
             "spdx:checksumValue": "d41d8cd98f00b204e9800998ecf8427e"
           },
           "ada:componentType": "ada:LAFProcessed",
-          "cdi:isDelimited": true,
+          "cdif:isDelimited": true,
           "cdif:hasPhysicalMapping": [
             {
               "cdif:index": 0,
               "cdif:physicalDataType": "String",
-              "cdi:nullSequence": "NA"
+              "cdif:nullSequence": "NA"
             }
           ]
         },
@@ -455,10 +455,13 @@ Mock data for validation and testing.
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
@@ -740,9 +743,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -762,9 +765,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     }
   ],
@@ -834,12 +837,12 @@ Mock data for validation and testing.
             "spdx:checksumValue": "d41d8cd98f00b204e9800998ecf8427e"
           },
           "ada:componentType": "ada:LAFProcessed",
-          "cdi:isDelimited": true,
+          "cdif:isDelimited": true,
           "cdif:hasPhysicalMapping": [
             {
               "cdif:index": 0,
               "cdif:physicalDataType": "String",
-              "cdi:nullSequence": "NA"
+              "cdif:nullSequence": "NA"
             }
           ]
         },
@@ -900,10 +903,13 @@ Mock data for validation and testing.
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/adaProduct"
@@ -1044,7 +1050,6 @@ ex:adaLAF-example-001 a schema1:Dataset,
 ex:adaLAF-file-001 a cdi:TabularTextDataSet,
         schema1:MediaObject,
         ada:tabularData ;
-    cdi:isDelimited true ;
     schema1:additionalType ada:LAFProcessed ;
     schema1:description "LAF data file for ALH 84001 thin section" ;
     schema1:encodingFormat "image/tiff" ;
@@ -1056,9 +1061,10 @@ ex:adaLAF-file-001 a cdi:TabularTextDataSet,
             spdx:algorithm "MD5" ;
             spdx:checksumValue "d41d8cd98f00b204e9800998ecf8427e" ] ;
     ada:componentType "ada:LAFProcessed" ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "NA" ;
-            cdif:index 0 ;
-            cdif:physicalDataType "String" ] .
+    cdif:hasPhysicalMapping [ cdif:index 0 ;
+            cdif:nullSequence "NA" ;
+            cdif:physicalDataType "String" ] ;
+    cdif:isDelimited true .
 
 ex:adaLAF-file-002 a schema1:DigitalDocument,
         schema1:MediaObject,
@@ -1075,9 +1081,10 @@ ex:adaLAF-file-002 a schema1:DigitalDocument,
 ex:adaLAF-metadata-001 a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
         <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/data_structure/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
         <https://w3id.org/cdif/manifest/2.0>,
-        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/cdif/provenance/1.0>,
         <https://w3id.org/geochem/metadata/profiles/2.0/adaLAF>,
         <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
         <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
@@ -1093,27 +1100,27 @@ ex:adaLAF-metadata-001 a schema1:Dataset ;
 
 ex:adaLAF-var-001 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "MeasureComponent" ;
-    cdi:simpleUnitOfMeasure "counts" ;
     schema1:alternateName "LAF primary measurement" ;
     schema1:description "Primary measured quantity from Laser-Assisted Fluorination (LAF) analysis. This is example mock data for testing." ;
     schema1:name "measurement_value" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/laf_primary> ;
     schema1:unitText "counts" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" ;
+    cdif:role "Measure" ;
+    cdif:simpleUnitOfMeasure "counts" .
 
 ex:adaLAF-var-002 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "DimensionComponent" ;
-    cdi:simpleUnitOfMeasure "um" ;
     schema1:alternateName "X coordinate" ;
     schema1:description "Horizontal position coordinate on sample surface." ;
     schema1:name "position_x" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/position_x> ;
     schema1:unitText "um" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#float" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdif:role "Dimension" ;
+    cdif:simpleUnitOfMeasure "um" .
 
 
 ```
@@ -1181,7 +1188,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.adaProfile.LAF.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

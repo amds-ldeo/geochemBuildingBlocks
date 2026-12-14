@@ -33,7 +33,7 @@ and shared across several parts of the same layout.
 
 ### Structured Data File Type Example
 An HDF5 container part in an ADA bundle whose layout is described by a CDIF
-DimensionalDataStructure via cdi:isStructuredBy (chosen because the file is a
+DimensionalDataStructure via cdif:isStructuredBy (chosen because the file is a
 container, not tabular text).
 #### json
 ```json
@@ -43,14 +43,14 @@ container, not tabular text).
   "schema:name": "elemental_map_cube.h5",
   "schema:encodingFormat": ["application/x-hdf5"],
   "ada:componentType": "ada:other",
-  "cdi:isStructuredBy": {
+  "cdif:isStructuredBy": {
     "@id": "ex:struct-map-cube-001",
     "@type": ["cdi:DimensionalDataStructure"],
     "schema:name": "Elemental map cube structure",
-    "cdi:has_DataStructureComponent": [
+    "cdif:hasDataStructureComponent": [
       {"@type": ["cdi:MeasureComponent"], "cdif:name": ["intensity"]},
-      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedBy_Variable": {"@id": "ex:struct-map-cube-001-var-x"}},
-      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedBy_Variable": {"@id": "ex:struct-map-cube-001-var-y"}}
+      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByVariable": {"@id": "ex:struct-map-cube-001-var-x"}},
+      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByVariable": {"@id": "ex:struct-map-cube-001-var-y"}}
     ]
   }
 }
@@ -80,13 +80,13 @@ container, not tabular text).
     "application/x-hdf5"
   ],
   "ada:componentType": "ada:other",
-  "cdi:isStructuredBy": {
+  "cdif:isStructuredBy": {
     "@id": "ex:struct-map-cube-001",
     "@type": [
       "cdi:DimensionalDataStructure"
     ],
     "schema:name": "Elemental map cube structure",
-    "cdi:has_DataStructureComponent": [
+    "cdif:hasDataStructureComponent": [
       {
         "@type": [
           "cdi:MeasureComponent"
@@ -99,7 +99,7 @@ container, not tabular text).
         "@type": [
           "cdi:DimensionComponent"
         ],
-        "cdif:isDefinedBy_Variable": {
+        "cdif:isDefinedByVariable": {
           "@id": "ex:struct-map-cube-001-var-x"
         }
       },
@@ -107,7 +107,7 @@ container, not tabular text).
         "@type": [
           "cdi:DimensionComponent"
         ],
-        "cdif:isDefinedBy_Variable": {
+        "cdif:isDefinedByVariable": {
           "@id": "ex:struct-map-cube-001-var-y"
         }
       }
@@ -126,19 +126,19 @@ container, not tabular text).
 <ex:file-map-cube-001> a cdi:PhysicalDataSet,
         schema1:MediaObject,
         ada:structuredData ;
-    cdi:isStructuredBy <ex:struct-map-cube-001> ;
     schema1:encodingFormat "application/x-hdf5" ;
     schema1:name "elemental_map_cube.h5" ;
-    ada:componentType "ada:other" .
+    ada:componentType "ada:other" ;
+    cdif:isStructuredBy <ex:struct-map-cube-001> .
 
 <ex:struct-map-cube-001> a cdi:DimensionalDataStructure ;
-    cdi:has_DataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedBy_Variable <ex:struct-map-cube-001-var-x> ],
+    schema1:name "Elemental map cube structure" ;
+    cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
+            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-x> ],
         [ a cdi:DimensionComponent ;
-            cdif:isDefinedBy_Variable <ex:struct-map-cube-001-var-y> ],
+            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-y> ],
         [ a cdi:MeasureComponent ;
-            cdif:name "intensity" ] ;
-    schema1:name "Elemental map cube structure" .
+            cdif:name "intensity" ] .
 
 
 ```
@@ -149,10 +149,10 @@ container, not tabular text).
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Structured Data File Type
 description: 'A container/array data file (e.g. HDF5, NeXus) within an ADA bundle
-  whose layout is described by a CDIF DataStructure via cdi:isStructuredBy, rather
+  whose layout is described by a CDIF DataStructure via cdif:isStructuredBy, rather
   than the flat CSVW layout + per-column cdif:hasPhysicalMapping of a tabular text
   file (tabularData) or the locator mappings of a dataCube. This is the bundle-part
-  analog of the monolithic single-file cdi:isStructuredBy pattern: the pattern is
+  analog of the monolithic single-file cdif:isStructuredBy pattern: the pattern is
   chosen by the file''s encoding, not its position. Typed as ada:structuredData and
   cdi:PhysicalDataSet.'
 type: object
@@ -172,22 +172,21 @@ properties:
     description: ADA componentType for a structured container file, as a single string.
       Allowed values are constrained at the technique-profile level.
     x-jsonld-id: https://ada.astromat.org/metadata/componentType
-  cdi:isStructuredBy:
-    description: "The data structure of this container file \u2014 one of the four
-      CDIF DataStructure variants (DataStructure, Dimensional, Long, Wide) inline,
-      or an @id reference to a structure declared elsewhere in the document (e.g.
-      shared across parts)."
+  cdif:isStructuredBy:
+    description: "The data structure of this container file \u2014 one of the three
+      CDIF data-structure layouts (Dimensional, Long, Wide) inline, or an @id reference
+      to a structure declared elsewhere in the document (e.g. shared across parts).
+      The abstract cdi:DataStructure was dropped upstream at snapshot-2026-12-08."
     anyOf:
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/objectReference/schema.yaml
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/objectReference/schema.yaml
+    x-jsonld-id: https://w3id.org/cdif/isStructuredBy
 required:
 - '@type'
 - ada:componentType
-- cdi:isStructuredBy
+- cdif:isStructuredBy
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
@@ -197,7 +196,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.structuredData
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

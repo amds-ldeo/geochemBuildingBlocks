@@ -291,9 +291,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -313,9 +313,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     }
   ],
@@ -443,7 +443,7 @@ Mock data for validation and testing.
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
@@ -453,6 +453,9 @@ Mock data for validation and testing.
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
     "schema:maintainer": {
@@ -726,9 +729,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "counts",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "counts",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "counts",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     },
     {
@@ -748,9 +751,9 @@ Mock data for validation and testing.
         }
       ],
       "schema:unitText": "um",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "DimensionComponent",
-      "cdi:simpleUnitOfMeasure": "um",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Dimension",
+      "cdif:simpleUnitOfMeasure": "um",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#float"
     }
   ],
@@ -878,7 +881,7 @@ Mock data for validation and testing.
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
@@ -888,6 +891,9 @@ Mock data for validation and testing.
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
     "schema:maintainer": {
@@ -1049,9 +1055,10 @@ ex:adaXCT-file-002 a schema1:DigitalDocument,
 ex:adaXCT-metadata-001 a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
         <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/data_structure/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
         <https://w3id.org/cdif/manifest/2.0>,
-        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/cdif/provenance/1.0>,
         <https://w3id.org/geochem/metadata/profiles/2.0/adaProduct>,
         <https://w3id.org/geochem/metadata/profiles/2.0/adaXCT>,
         <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
@@ -1067,27 +1074,27 @@ ex:adaXCT-metadata-001 a schema1:Dataset ;
 
 ex:adaXCT-var-001 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "MeasureComponent" ;
-    cdi:simpleUnitOfMeasure "counts" ;
     schema1:alternateName "XCT primary measurement" ;
     schema1:description "Primary measured quantity from X-ray Computed Tomography (XCT) analysis. This is example mock data for testing." ;
     schema1:name "measurement_value" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/xct_primary> ;
     schema1:unitText "counts" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" ;
+    cdif:role "Measure" ;
+    cdif:simpleUnitOfMeasure "counts" .
 
 ex:adaXCT-var-002 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "DimensionComponent" ;
-    cdi:simpleUnitOfMeasure "um" ;
     schema1:alternateName "X coordinate" ;
     schema1:description "Horizontal position coordinate on sample surface." ;
     schema1:name "position_x" ;
     schema1:propertyID <https://ada.astromat.org/vocabulary/variables/position_x> ;
     schema1:unitText "um" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#float" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdif:role "Dimension" ;
+    cdif:simpleUnitOfMeasure "um" .
 
 
 ```
@@ -1153,7 +1160,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.XCT.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

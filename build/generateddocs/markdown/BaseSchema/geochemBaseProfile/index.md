@@ -496,9 +496,9 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
         }
       ],
       "schema:unitText": "ppm",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "ppm",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "ppm",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -528,14 +528,14 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
         "schema:value": 1048576,
         "schema:unitText": "byte"
       },
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:struct-geochem-001",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "Analysis result data structure",
-        "schema:description": "Dimensional structure: one measure over the analysis.",
-        "cdi:has_DataStructureComponent": [
+        "schema:description": "Dimensional structure: one measure addressed by the analysis it was made in.",
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:MeasureComponent"
@@ -543,8 +543,19 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
             "cdif:name": [
               "concentration"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:geochemProduct-var-001"
+            }
+          },
+          {
+            "@type": [
+              "cdi:DimensionComponent"
+            ],
+            "cdif:name": [
+              "analysis_id"
+            ],
+            "cdif:isDefinedByVariable": {
+              "@id": "ex:geochemBaseProfile-var-001"
             }
           }
         ]
@@ -576,13 +587,16 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       }
     ],
     "schema:maintainer": {
@@ -1037,9 +1051,9 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
         }
       ],
       "schema:unitText": "ppm",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
-      "cdi:role": "MeasureComponent",
-      "cdi:simpleUnitOfMeasure": "ppm",
+      "cdif:hasIntendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:role": "Measure",
+      "cdif:simpleUnitOfMeasure": "ppm",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#double"
     }
   ],
@@ -1069,14 +1083,14 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
         "schema:value": 1048576,
         "schema:unitText": "byte"
       },
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:struct-geochem-001",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "Analysis result data structure",
-        "schema:description": "Dimensional structure: one measure over the analysis.",
-        "cdi:has_DataStructureComponent": [
+        "schema:description": "Dimensional structure: one measure addressed by the analysis it was made in.",
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:MeasureComponent"
@@ -1084,8 +1098,19 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
             "cdif:name": [
               "concentration"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:geochemProduct-var-001"
+            }
+          },
+          {
+            "@type": [
+              "cdi:DimensionComponent"
+            ],
+            "cdif:name": [
+              "analysis_id"
+            ],
+            "cdif:isDefinedByVariable": {
+              "@id": "ex:geochemBaseProfile-var-001"
             }
           }
         ]
@@ -1117,13 +1142,16 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
         "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       },
       {
         "@id": "https://w3id.org/cdif/data_structure/2.0"
       },
       {
         "@id": "https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       }
     ],
     "schema:maintainer": {
@@ -1169,7 +1197,6 @@ ex:geochemProduct-example-001 a schema1:Dataset,
     schema1:description "Minimal generic geochemistry analytical product: one analysis event (instrument, laboratory, sample), one measured variable, and one monolithic distribution with an inline data structure. Domain archives extend this base (see adaProduct) with delivery-packaging vocabulary. Example mock data for testing." ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:isStructuredBy ex:struct-geochem-001 ;
             schema1:contentUrl "https://example.org/downloads/geochemproduct-001.nxs" ;
             schema1:description "Single NeXus (HDF5) file containing the full analysis." ;
             schema1:encodingFormat "application/x-hdf5" ;
@@ -1179,7 +1206,8 @@ ex:geochemProduct-example-001 a schema1:Dataset,
                     schema1:value 1048576 ] ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
-                    spdx:checksumValue "b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3" ] ] ;
+                    spdx:checksumValue "b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3" ] ;
+            cdif:isStructuredBy ex:struct-geochem-001 ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://registry.identifiers.org/registry/doi> ;
             schema1:url "https://doi.org/10.99999/geochemproduct-example-001" ;
@@ -1233,6 +1261,12 @@ ex:geochemProduct-example-001 a schema1:Dataset,
     schema1:instrument [ a schema1:DefinedTerm ;
             schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
             schema1:inDefinedTermSet "http://georem.mpch-mainz.gwdg.de/" ;
+            schema1:name "BCR-2 basalt reference material" ;
+            schema1:termCode "BCR-2" ;
+            ada:reagentRole "secondaryStandard" ],
+        [ a schema1:DefinedTerm ;
+            schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
+            schema1:inDefinedTermSet "http://georem.mpch-mainz.gwdg.de/" ;
             schema1:name "BHVO-2 basalt reference material" ;
             schema1:termCode "BHVO-2" ;
             ada:reagentRole "primaryStandard" ],
@@ -1240,12 +1274,6 @@ ex:geochemProduct-example-001 a schema1:Dataset,
             schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
             schema1:name "2% HNO3 procedural blank" ;
             ada:reagentRole "blankMaterial" ],
-        [ a schema1:DefinedTerm ;
-            schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
-            schema1:inDefinedTermSet "http://georem.mpch-mainz.gwdg.de/" ;
-            schema1:name "BCR-2 basalt reference material" ;
-            schema1:termCode "BCR-2" ;
-            ada:reagentRole "secondaryStandard" ],
         <https://example.org/geochemProduct-example-001/instrument/instrument> ;
     schema1:name "Data acquisition" ;
     schema1:object <https://example.org/geochemProduct-example-001/digest/RP-123> ;
@@ -1264,11 +1292,11 @@ ex:geochemProduct-example-001 a schema1:Dataset,
     schema1:endTime "2026-01-09T16:00:00" ;
     schema1:instrument [ a schema1:ChemicalSubstance ;
             schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
-            schema1:name "Concentrated HNO3, trace-metal grade" ;
+            schema1:name "Concentrated HF, trace-metal grade" ;
             ada:reagentRole "reagent" ],
         [ a schema1:ChemicalSubstance ;
             schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
-            schema1:name "Concentrated HF, trace-metal grade" ;
+            schema1:name "Concentrated HNO3, trace-metal grade" ;
             ada:reagentRole "reagent" ] ;
     schema1:location [ a schema1:Place ;
             schema1:name "Clean laboratory, Analytical Sciences Laboratory" ] ;
@@ -1325,7 +1353,8 @@ ex:geochemProduct-metadata-001 a schema1:Dataset ;
         <https://w3id.org/cdif/data_description/2.0>,
         <https://w3id.org/cdif/data_structure/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
-        <https://w3id.org/cdif/provenance/2.0>,
+        <https://w3id.org/cdif/manifest/2.0>,
+        <https://w3id.org/cdif/provenance/1.0>,
         <https://w3id.org/geochem/metadata/profiles/2.0/geochemProduct> ;
     schema1:about ex:geochemProduct-example-001 ;
     schema1:additionalType dcat:CatalogRecord ;
@@ -1335,11 +1364,14 @@ ex:geochemProduct-metadata-001 a schema1:Dataset ;
     schema1:sdDatePublished "2026-01-15T12:00:00Z" .
 
 ex:struct-geochem-001 a cdi:DimensionalDataStructure ;
-    cdi:has_DataStructureComponent [ a cdi:MeasureComponent ;
-            cdif:isDefinedBy_Variable ex:geochemProduct-var-001 ;
-            cdif:name "concentration" ] ;
-    schema1:description "Dimensional structure: one measure over the analysis." ;
-    schema1:name "Analysis result data structure" .
+    schema1:description "Dimensional structure: one measure addressed by the analysis it was made in." ;
+    schema1:name "Analysis result data structure" ;
+    cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
+            cdif:isDefinedByVariable ex:geochemBaseProfile-var-001 ;
+            cdif:name "analysis_id" ],
+        [ a cdi:MeasureComponent ;
+            cdif:isDefinedByVariable ex:geochemProduct-var-001 ;
+            cdif:name "concentration" ] .
 
 <https://example.org/geochemProduct-example-001/sample/RP-123> a schema1:Thing ;
     schema1:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample>,
@@ -1350,15 +1382,15 @@ ex:struct-geochem-001 a cdi:DimensionalDataStructure ;
 
 ex:geochemProduct-var-001 a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdi:role "MeasureComponent" ;
-    cdi:simpleUnitOfMeasure "ppm" ;
     schema1:alternateName "element concentration" ;
     schema1:description "Measured element concentration from the analysis. Example mock data for testing." ;
     schema1:name "concentration" ;
     schema1:propertyID <https://example.org/vocabulary/variables/concentration> ;
     schema1:unitText "ppm" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" .
+    cdif:hasIntendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#double" ;
+    cdif:role "Measure" ;
+    cdif:simpleUnitOfMeasure "ppm" .
 
 <https://example.org/geochemProduct-example-001/instrument/instrument> a schema1:Product,
         schema1:Thing ;
@@ -1683,7 +1715,7 @@ properties:
                   pin.'
                 type: array
                 items:
-                  $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+                  $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
                 allOf:
                 - contains:
                     anyOf:
@@ -1918,21 +1950,21 @@ properties:
     description: Geographic extent of resource content.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/schemaorgProperties/spatialExtent/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/spatialExtent/schema.yaml
     x-jsonld-id: http://schema.org/spatialCoverage
   schema:temporalCoverage:
     title: Temporal Coverage
     description: Temporal extent of resource content.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/schemaorgProperties/temporalExtent/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/temporalExtent/schema.yaml
     x-jsonld-id: http://schema.org/temporalCoverage
   dqv:hasQualityMeasurement:
     title: Quality Measurements
     description: Quality measurements reported to assess the resource.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/qualityProperties/qualityMeasure/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/qualityProperties/qualityMeasure/schema.yaml
   schema:additionalProperty:
     title: Additional Properties
     description: PropertyValue entries describing the DELIVERED DATA rather than the
@@ -1946,7 +1978,7 @@ properties:
   schema:distribution:
     title: Distributions
     description: Generic distribution structure. A distribution is a schema:DataDownload
-      (or schema:WebAPI, inherited from cdifCore) that MAY carry a cdi:isStructuredBy
+      (or schema:WebAPI, inherited from cdifCore) that MAY carry a cdif:isStructuredBy
       data-structure description (for a monolithic single file that IS the dataset,
       or a structure shared across bundle parts), and MAY be a bundle whose schema:hasPart
       lists member files (typed via cdifManifest). The domain file-classification
@@ -1956,18 +1988,18 @@ properties:
     items:
       type: object
       properties:
-        cdi:isStructuredBy:
+        cdif:isStructuredBy:
           description: Data-structure description of a monolithic single-file distribution
             (the file is the dataset), or a structure shared across bundle parts and
-            referenced from them by @id. One of the four CDIF DataStructure variants
-            inline, or an @id reference. Optional.
+            referenced from them by @id. One of the three CDIF data-structure layouts
+            inline, or an @id reference. Optional. (cdi:DataStructure is abstract
+            upstream since cdif/data_structure at snapshot-2026-12-08 and never appears
+            in a record.)
           anyOf:
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/objectReference/schema.yaml
-          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/objectReference/schema.yaml
         schema:additionalType:
           description: Optional file-classification of this distribution (or, on a
             bundle, of the whole archive) drawn from the componentType vocabulary
@@ -1977,7 +2009,7 @@ properties:
             not hard-enumerated in JSON Schema.
           type: array
           items:
-            $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+            $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
           schema:inDefinedTermSet: ada:vocab/componentType
           x-jsonld-id: http://schema.org/additionalType
       allOf:
@@ -2076,7 +2108,7 @@ $defs:
           schema:instrument.'
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       '@type':
         type: array
@@ -2122,7 +2154,7 @@ $defs:
           activity''s schema:instrument.'
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       '@type':
         type: array
@@ -2160,7 +2192,7 @@ $defs:
                 type: string
               minItems: 1
             schema:propertyID:
-              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
               x-jsonld-id: http://schema.org/propertyID
             schema:value:
               type: string
@@ -2291,7 +2323,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.geochemBaseProfile
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

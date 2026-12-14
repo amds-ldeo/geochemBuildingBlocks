@@ -1,5 +1,4 @@
 Validation report for ogch.techniqueProfile.geochemProfile.TEM.tapp - TEM Technique-Aligned Protocol Profile (temTAPP)
-Generated 2026-12-01T05:10:13.525490+00:00
 === Files ===
 Using exampletemTAPP-Xing2023.json from examples
 JSON-LD context is present - uplifting
@@ -20,6 +19,13 @@ Validation result for _sources/BaseSchema/modules/core/rules.shacl: 3 warnings
 
 ** Validation warning **
 Warning (sh:MinCountConstraintComponent):
+  Source shape: cdifd:coreProcedureIdentificationShape/sh:property (path schema1:location)
+  Focus node: ex:temTAPP-Xing2023
+  Result path: schema1:location
+  Message: Core requires schema:location on the procedure.
+
+** Validation warning **
+Warning (sh:MinCountConstraintComponent):
   Source shape: cdifd:coreProcedureIdentificationShape/sh:property (path ada:analyticalMode)
   Focus node: ex:temTAPP-Xing2023
   Result path: ada:analyticalMode
@@ -31,13 +37,6 @@ Warning (sh:MinCountConstraintComponent):
   Focus node: ex:temTAPP-Xing2023
   Result path: schema1:creator
   Message: Core requires schema:creator on the procedure.
-
-** Validation warning **
-Warning (sh:MinCountConstraintComponent):
-  Source shape: cdifd:coreProcedureIdentificationShape/sh:property (path schema1:location)
-  Focus node: ex:temTAPP-Xing2023
-  Result path: schema1:location
-  Message: Core requires schema:location on the procedure.
 Focus nodes for _sources/BaseSchema/modules/core/rules.shacl:
  - Shape cdifd:coreAnalysisIdentificationShape: *none*
  - Shape cdifd:coreProcedureIdentificationShape: *none*
@@ -55,9 +54,9 @@ Warning (sh:MinCountConstraintComponent):
   Result path: schema1:identifier
   Message: An instrument should have an identifier (schema:identifier).
 Focus nodes for _sources/BaseSchema/instrument/rules.shacl:
- - Shape cdifd:tappInstrumentParamSpecShape: *none*
- - Shape cdifd:analysisInstrumentParamValueShape: *none*
  - Shape cdifd:adaInstrumentShape: *none*
+ - Shape cdifd:analysisInstrumentParamValueShape: *none*
+ - Shape cdifd:tappInstrumentParamSpecShape: *none*
 
 Validation result for _sources/BaseSchema/laboratory/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/laboratory/rules.shacl:
@@ -73,8 +72,8 @@ Focus nodes for _sources/BaseSchema/tabularData/rules.shacl:
 
 Validation result for _sources/BaseSchema/tappDefinition/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/tappDefinition/rules.shacl:
- - Shape cdifd:tappDefinitionShape: *none*
  - Shape cdifd:WorkflowStepUniqueNamesShape: *none*
+ - Shape cdifd:tappDefinitionShape: *none*
 
 Validation result for _sources/BaseSchema/modules/samplingUnitSelection/rules.shacl: no results
 Focus nodes for _sources/BaseSchema/modules/samplingUnitSelection/rules.shacl:
