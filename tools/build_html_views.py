@@ -226,7 +226,7 @@ SKIP = {"@context", "@id", "@type", "@schema"}
 
 VAR_COLS = [("Name", lambda v: g(v, "schema:name")),
             ("Description", lambda v: g(v, "schema:description")),
-            ("Unit", lambda v: g(v, "cdi:simpleUnitOfMeasure", "schema:unitText")),
+            ("Unit", lambda v: g(v, "cdif:simpleUnitOfMeasure", "schema:unitText")),
             ("Type", lambda v: g(v, "ada:dataType")),
             ("Identifier", lambda v: g(v, "@id"))]
 

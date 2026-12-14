@@ -451,7 +451,7 @@ def _example(tapp, cfg, component_types):
         for pid in wanted:
             if not any(isinstance(x, dict) and x.get("@id") == pid for x in ct):
                 ct.append({"@id": pid})
-        so["dcterms:conformsTo"] = ct
+        so["dcterms:conformsTo"] = _add_structure_conformance(ct, ex)
     _add_required_variables(ex, tapp, cfg)
     _fill_required(ex, tapp)
     # AFTER the fill, deliberately. A reference is complete by construction -- {@id} and nothing
@@ -595,16 +595,37 @@ def _add_required_variables(ex, tapp, cfg):
         ex.setdefault("schema:variableMeasured", []).append(var)
 
 
+DATA_STRUCTURE_CID = "https://w3id.org/cdif/data_structure/2.0"
+
+
+def _add_structure_conformance(ct, record):
+    """Append data_structure/2.0 to a catalog record's conformsTo.
+
+    UNCONDITIONAL, deliberately. cdifDataStructure's conformance shape reads
+    "A catalog record on a dataset using CDIF data structure properties should
+    include ..." but its sh:target applies no such filter -- it is the shared
+    SH-3.2-template target, every catalog record of a schema:Dataset reached by
+    schema:about or schema:subjectOf. Keying this on actual use instead left 75
+    archive-variant records failing a shape they cannot satisfy, since they carry
+    no layout at all. gBB already declares core, discovery, data_description,
+    provenance and manifest unconditionally for the same reason; a record that
+    describes no structure conforms to the profile trivially.
+    """
+    if not any(isinstance(x, dict) and x.get("@id") == DATA_STRUCTURE_CID for x in ct):
+        ct = ct + [{"@id": DATA_STRUCTURE_CID}]
+    return ct
+
+
 def _example_monolithic(ex, cfg, component_types):
     """Derive a MONOLITHIC single-file variant from the bundle example `ex`: one schema:DataDownload
-    (typed cdi:PhysicalDataSet) that IS the dataset, carrying ada:componentType + cdi:isStructuredBy,
-    with no schema:hasPart. Not an archive, so manifest/1.1 is dropped from conformsTo and
-    data_structure/1.1 added."""
+    (typed cdi:PhysicalDataSet) that IS the dataset, carrying ada:componentType + cdif:isStructuredBy,
+    with no schema:hasPart. Keeps manifest/2.0 (see the conformsTo note below) and adds
+    data_structure/2.0."""
     m = copy.deepcopy(ex)
     m["@id"] = f"ex:{cfg['cid']}-monolithic-001"
     m["schema:name"] = m.get("schema:name", cfg["title"]) + " (single-file dataset)"
     m["schema:description"] = (f"Monolithic single-file {cfg['short']} dataset: one schema:DataDownload that "
-                               f"is the dataset, with ada:componentType and cdi:isStructuredBy on the "
+                               f"is the dataset, with ada:componentType and cdif:isStructuredBy on the "
                                f"distribution and no schema:hasPart. Mock data.")
     # structure components reference the example's measured variables where available
     comps = []
@@ -614,13 +635,13 @@ def _example_monolithic(ex, cfg, component_types):
         comp = {"@type": ["cdi:MeasureComponent" if i == 0 else "cdi:DimensionComponent"],
                 "cdif:name": [v.get("schema:name", f"component_{i}")]}  # cdif:name is array-valued
         if v.get("@id"):
-            # cdif:isDefinedBy_Variable, NOT _RepresentedVariable: upstream CDIF renamed it on
+            # cdif:isDefinedByVariable, NOT _RepresentedVariable: upstream CDIF renamed it on
             # data structure components (which these are) because the old name implied only the
             # superclass was allowed, while an InstanceVariable satisfies it too. The same-named
             # property on cdifInstanceVariable was deliberately NOT renamed and means something
             # narrower, so this is not a global search-and-replace. It is `required` on every
             # component, so the old name fails validation outright.
-            comp["cdif:isDefinedBy_Variable"] = {"@id": v["@id"]}
+            comp["cdif:isDefinedByVariable"] = {"@id": v["@id"]}
         comps.append(comp)
     if not comps:
         comps = [{"@type": ["cdi:MeasureComponent"], "cdif:name": ["measurement_value"]}]
@@ -634,21 +655,23 @@ def _example_monolithic(ex, cfg, component_types):
                           "spdx:checksumValue": "c3d4e5f6" * 8},
         "schema:size": {"@type": ["schema:QuantitativeValue"], "schema:value": 1048576, "schema:unitText": "byte"},
         "ada:componentType": component_types[0],
-        "cdi:isStructuredBy": {
+        "cdif:isStructuredBy": {
             "@id": f"ex:{cfg['cid']}-struct-001",
             "@type": ["cdi:DimensionalDataStructure"],
             "schema:name": f"{cfg['short']} single-file data structure",
-            "cdi:has_DataStructureComponent": comps}}]
+            "cdif:hasDataStructureComponent": comps}}]
     so = m.get("schema:subjectOf")
     if isinstance(so, dict):
         so = copy.deepcopy(so)
         so["@id"] = f"ex:{cfg['cid']}-monolithic-metadata-001"
         so["schema:about"] = {"@id": m["@id"]}
-        ct = [x for x in so.get("dcterms:conformsTo", [])
-              if not (isinstance(x, dict) and x.get("@id") == "https://w3id.org/cdif/manifest/2.0")]
-        if not any(isinstance(x, dict) and x.get("@id") == "https://w3id.org/cdif/data_structure/2.0" for x in ct):
-            ct.append({"@id": "https://w3id.org/cdif/data_structure/2.0"})
-        so["dcterms:conformsTo"] = ct
+        # manifest/2.0 is KEPT. It was stripped here until the snapshot-2026-12-08 pin, on the
+        # reasoning that a monolithic dataset is not an archive; cdifManifest's shape targets every
+        # catalog record attached to a dataset with no archive gate, and since the v1.1 restructure
+        # renamed archiveDistribution -> manifest the profile describes distributions generally --
+        # which a monolithic record has, as its single schema:distribution. Stripping it failed 37.
+        ct = list(so.get("dcterms:conformsTo", []))
+        so["dcterms:conformsTo"] = _add_structure_conformance(ct, m)
         m["schema:subjectOf"] = so
     return m
 

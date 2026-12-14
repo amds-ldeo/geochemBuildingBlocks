@@ -20,7 +20,7 @@
                     "type": "array",
                     "description": "Should have the ada product type and 'ada:DataDeliveryPackage'. The product type is a free label and stays a string -- `contains` below keys on it. 'ada:DataDeliveryPackage' is a CURIE, so it may also be written as a JSON-LD IRI reference, which is what CDIF's schemaorgProperties/additionalProperty SHACL asks for.",
                     "items": {
-                        "$ref": "https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-11-24/_sources/cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
+                        "$ref": "https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
                     },
                     "schema:inDefinedTermSet": "ada:vocab/productType",
                     "contains": {
@@ -161,7 +161,7 @@
                     "type": "string"
                 },
                 "schema:distribution": {
-                    "description": "ADA delivery view: adds the ada:componentType file-classification to the generic distribution structure inherited from geochemProduct. A distribution is EITHER a MONOLITHIC single-file dataset -- a schema:DataDownload that carries its own ada:componentType (and, when its structure is described, cdi:isStructuredBy from the base), with NO schema:hasPart -- OR a BUNDLE/archive -- a schema:DataDownload whose schema:hasPart lists member files, each a schema:MediaObject carrying its own ada:componentType (the ADA SAMIS delivery pattern).",
+                    "description": "ADA delivery view: adds the ada:componentType file-classification to the generic distribution structure inherited from geochemProduct. A distribution is EITHER a MONOLITHIC single-file dataset -- a schema:DataDownload that carries its own ada:componentType (and, when its structure is described, cdif:isStructuredBy from the base), with NO schema:hasPart -- OR a BUNDLE/archive -- a schema:DataDownload whose schema:hasPart lists member files, each a schema:MediaObject carrying its own ada:componentType (the ADA SAMIS delivery pattern).",
                     "type": "array",
                     "contains": {
                         "anyOf": [

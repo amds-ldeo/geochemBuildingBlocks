@@ -1,0 +1,79 @@
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:          <http://www.w3.org/ns/shacl#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:      <http://schema.org/>.
+@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
+
+# JSON schema requires anyOf: [funder, identifier, name].
+# A MonetaryGrant is valid if it has at least one of these three properties. A
+# description alone identifies nothing, and until 2026-12-02 it was a fourth
+# branch here that the schema never had (review SH-2.1-grant).
+cdifd:fundingShape
+    a sh:NodeShape ;
+    sh:targetClass schema:MonetaryGrant;
+    sh:or (
+        [sh:property [
+            sh:path schema:funder;
+            sh:minCount 1 ;
+            sh:or(  [sh:nodeKind sh:IRI]
+                    [sh:class schema:Person;]
+                    [sh:class schema:Organization; ]
+                        );
+            ];
+        ]
+        [sh:property [
+            sh:path schema:identifier;
+            sh:minCount 1 ;
+            sh:or (
+             [sh:nodeKind sh:IRIOrLiteral ]
+             [
+                 sh:and (
+                  [sh:class schema:PropertyValue ]
+                  [sh:or (
+                          [sh:property [
+                              sh:path schema:value ;
+                              sh:minCount 1 ;
+                              sh:datatype xsd:string ;
+                              sh:message "a value for the identifier should be provided; can provide either full URI or identifier token part of URI if a url is provided."
+                          ] ]
+                          [sh:property [
+                              sh:path schema:url ;
+                              sh:minCount 1 ;
+                              sh:datatype xsd:string ;
+                              sh:pattern "^https?:\\/\\/[^\\s]+$" ;
+                              sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..."]
+                              ]
+                          );
+                  ]
+            )]);
+            sh:message "a monetary Grant should have an identifier that is a resolvable URI" ;
+            ];
+        ]
+        [sh:property cdifd:grantNameProperty ;]
+    );
+    sh:message "Funding for creation or maintenance of the resource can be acknowledged using schema:MonetaryGrant with at least one of: a funder, an identifier, or a name. A description alone is not enough.";
+    # Value checks OUTSIDE the sh:or above: inside it, a datatype ran only on the
+    # branch that decided the or, so a grant with a funder passed with
+    # `schema:name: 42`. No minCount -- presence is the or's business.
+    sh:property [
+        sh:path schema:name ;
+        sh:datatype xsd:string ;
+        sh:message "schema:name (title) of a schema:MonetaryGrant, if given, must be a string." ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:datatype xsd:string ;
+        sh:message "schema:description of a schema:MonetaryGrant, if given, must be a string." ;
+    ] ;
+    .
+
+cdifd:grantNameProperty
+# names must be a literal, .
+    a sh:PropertyShape ;
+    sh:path schema:name;
+	sh:minCount 1 ;
+    sh:datatype xsd:string ;
+	sh:minLength 1 ;
+    sh:message "a title for the grant must be provided, and must not be empty."
+    .

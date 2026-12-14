@@ -17,7 +17,7 @@ that consumes it.
 
 THE TARGET SHAPE IS ALREADY DEFINED UPSTREAM, which is what makes this tractable. CDIF publishes
 `cdifDataType/cdifRepresentedVariable` and `cdifDataType/cdifInstanceVariable`, and the latter
-carries `cdif:isDefinedBy_RepresentedVariable` -- "the RepresentedVariable this InstanceVariable
+carries `cdif:isDefinedByRepresentedVariable` -- "the RepresentedVariable this InstanceVariable
 instantiates". The relation this registry needs is therefore a vendored CDIF property, not an
 extension we have to propose upstream:
 
@@ -32,7 +32,7 @@ Two things an earlier pass got wrong, measured here instead:
     coverage gap and no branch is needed. CDIF documents `cdif:uses` as "essentially the same as
     schema:propertyID", so the analysis side already carries the link in all but name.
   * The name belongs in `cdif:name` and the definition in `cdif:definition`, per the vendored
-    `cdifRepresentedVariable` schema. `cdi:measures` is a different property -- it points at the
+    `cdifRepresentedVariable` schema. `cdif:measures` is a different property -- it points at the
     CONCEPT measured, not at the variable's label.
 
 THE REAL COST IS DEFINITIONAL, NOT MECHANICAL. 23 of the 259 live logical names carry more than
@@ -372,9 +372,9 @@ def build(defs):
         dtypes = sorted({r["dataType"] for r in rows if r["dataType"]})
         units = sorted({r["unitText"] for r in rows if r["unitText"]})
         if dtypes:
-            node["cdi:hasIntendedDataType"] = dtypes[0] if len(dtypes) == 1 else dtypes
+            node["cdif:hasIntendedDataType"] = dtypes[0] if len(dtypes) == 1 else dtypes
         if units:
-            node["cdi:describedUnitOfMeasure"] = units[0] if len(units) == 1 else units
+            node["cdif:describedUnitOfMeasure"] = units[0] if len(units) == 1 else units
         variables[vid] = node
 
     return variables, conflicts
@@ -425,7 +425,7 @@ _SIGNALS = (
     ("different statistic",
      {"confidence", "reproducibility", "deviation", "sd", "se", "ci", "statistics"}),
     # Same quantity, different unit convention. Units belong on the USAGE
-    # (cdi:describedUnitOfMeasure), not in the shared definition.
+    # (cdif:describedUnitOfMeasure), not in the shared definition.
     ("unit convention",
      {"kev", "kv", "kilovolts", "nanoamperes", "microseconds", "milliseconds", "ms",
       "micrometres", "micrometers", "nanometres", "wt%", "ng", "g/g", "g/l", "percent"}),
@@ -595,9 +595,9 @@ def main():
             "represented_variable": ("CDIF's vendored cdifDataType/cdifRepresentedVariable -- the "
                                      "concept plus value domain, not bound to any dataset"),
             "usage": ("each existing registry $def, referencing its variable through "
-                      "cdif:isDefinedBy_RepresentedVariable, a vendored CDIF property on "
+                      "cdif:isDefinedByRepresentedVariable, a vendored CDIF property on "
                       "cdifInstanceVariable, so no upstream extension is needed"),
-            "name_carrier": ("cdif:name, with cdif:definition for the definition. NOT cdi:measures, "
+            "name_carrier": ("cdif:name, with cdif:definition for the definition. NOT cdif:measures, "
                              "which points at the concept measured rather than at the label."),
             "propertyID": ("no branch needed: propertyID and valueName partition cleanly by side "
                            "(0 defs carry both, 0 carry neither), and CDIF documents cdif:uses as "
