@@ -1,0 +1,84 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix cdi:    <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif:   <https://w3id.org/cdif/> .
+@prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
+
+# ------------------------------------------------------------
+# cdi:Statistics — bundle of one or more Statistic value objects.
+# ------------------------------------------------------------
+
+cdifd:cdifStatisticsShape
+    a sh:NodeShape ;
+    sh:targetClass cdi:Statistics ;
+
+    sh:property [
+        sh:path cdif:statistic ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "A cdi:Statistics node must carry at least one cdif:statistic entry." ;
+    ] ;
+    .
+
+# ------------------------------------------------------------
+# cdi:StatisticsCollection — must group at least one Statistics or
+# CategoryStatistics.
+# ------------------------------------------------------------
+
+cdifd:cdifStatisticsCollectionShape
+    a sh:NodeShape ;
+    sh:targetClass cdi:StatisticsCollection ;
+
+    sh:property [
+        sh:path cdif:hasStatistics ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics or cdi:CategoryStatistics node via cdif:hasStatistics." ;
+    ] ;
+    .
+
+# ------------------------------------------------------------
+# cdi:CategoryStatistics — must name its category and carry at
+# least one Statistic value object.
+# ------------------------------------------------------------
+
+cdifd:cdifCategoryStatisticShape
+    a sh:NodeShape ;
+    sh:targetClass cdi:CategoryStatistics ;
+
+    sh:property [
+        sh:path cdif:for ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "A cdi:CategoryStatistics must carry a cdif:for value naming its category." ;
+    ] ;
+
+    sh:property [
+        sh:path cdif:statistic ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "A cdi:CategoryStatistics must carry at least one cdif:statistic entry." ;
+    ] ;
+    .
+
+# ------------------------------------------------------------
+# cdif:hasCategoryStatistics was removed on 2026-12-14. A
+# CategoryStatistics is a member of the collection's
+# cdif:hasStatistics, beside the Statistics it used to hang from.
+# The target only finds nodes that still carry the property; the
+# constraint then rejects every one of them.
+# ------------------------------------------------------------
+
+cdifd:cdifNoNestedCategoryStatisticsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf cdif:hasCategoryStatistics ;
+
+    sh:property [
+        sh:path cdif:hasCategoryStatistics ;
+        sh:maxCount 0 ;
+        sh:severity sh:Violation ;
+        sh:message "cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
+    ] ;
+    .

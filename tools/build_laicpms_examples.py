@@ -13,7 +13,7 @@ TAPP_DIR = os.path.join(ROOT, "_sources", "techniqueProfile", "geochemProfile", 
 DETAIL_DIR = os.path.join(ROOT, "_sources", "techniqueProfile", "geochemProfile", "LA-ICPMS", "detail")
 PARAM_BASE = "ada:parameter/laicpmsTAPP"
 CTX = {"schema": "http://schema.org/", "ada": "https://ada.astromat.org/metadata/",
-       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "bios": "https://bioschemas.org/", "prov": "http://www.w3.org/ns/prov#"}
+       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/", "bios": "https://bioschemas.org/", "prov": "http://www.w3.org/ns/prov#"}
 CTX2 = {"schema": "http://schema.org/", "ada": "https://ada.astromat.org/metadata/"}
 
 CODES = {"M": "Zhang2022", "N": "Chernonozhkin2021olivmap", "O": "Chernonozhkin2021multirun",

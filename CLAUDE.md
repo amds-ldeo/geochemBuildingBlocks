@@ -71,17 +71,58 @@ python tools/check_shacl_targets.py --execute     # needs requirements-shacl.txt
 what gates is the WORKFLOW. Re-derive it, never quote it:
 
 ```
-grep -hoE "python tools/[a-z_]+\.py" .github/workflows/check-schema-drift.yml \
+grep -hoE "python tools/[A-Za-z_]+\.py" .github/workflows/check-schema-drift.yml \
   .github/workflows/check-examples.yml .github/workflows/check-determinism.yml \
   .github/workflows/validate-branch.yml | sort -u
 ```
 
-That returns **12** tools. This section named 7 of them until 2026-12-14, and the five it
-omitted included `check_vocab_references.py`, which carries its OWN committed baseline
+That returns **15** strings, of which **13 gate**: 12 checks plus `regenerate.py`, which is the
+drift job's mechanism rather than a check. The two that do not gate appear only inside an `echo`
+remediation hint -- `make_draft_xlsx_twin.py` and `apply_productType_enum.py` -- and BOTH WRITE
+when run, so a reader who treats the grep output as a to-do list dirties the tree with the very
+command meant to verify it. Read each hit's context before running it.
+
+**THE CHARACTER CLASS IS `[A-Za-z_]`, AND IT WAS `[a-z_]` UNTIL 2026-12-15.** That is this
+section's own failure repeating one layer down: the authority told you to re-derive rather than
+quote, and the derivation it handed you was LOSSY. A lowercase class cannot match a camelCase
+tool name, so `check_productType.py` -- wired into `check-examples.yml` since the productType
+vocabulary gained its applier -- was invisible to every re-derivation, and an eleven-gate local
+run came back green with a gating gate never executed. Exactly the shape of the 2026-12-14 defect
+below, and found the same way: by running the grep and asking which steps of the workflow it
+FAILED to name, rather than trusting its count.
+
+This section named 7 of the tools until 2026-12-14, and the five it omitted included
+`check_vocab_references.py`, which carries its OWN committed baseline
 (`docs/vocab_reference_census.json`) beside `docs/constraint_census.json` -- so a change that
 moves one baseline moves the other, and a local run of every gate named here still came back
 green while a gating gate had never run. `check_componentType.py` is the reverse case: named
 here, run by no workflow. `docs/SILENT_SUCCESS.md` #20.
+
+**`check_vocab_codelists.py` closes the registry/vocab gap** (new 2026-12-15, a step of
+`check-examples.yml`). The 92 `_sources/registry/vocab/*.json` declare conformance to the CDIF
+codelist profile in their own `$schema` and were validated by NOTHING: `validate_examples` globs
+`example*.json` and `audit_building_blocks` walks building-block directories, while
+`registry/vocab` holds no `schema.yaml` and no `bblock.json`, so every per-block tool skipped it
+by construction. It also asserts each file's `$schema` equals `_tapp_lib.CODELIST_SCHEMA_URI`,
+which on its first run found FOUR files still naming `snapshot-2026-11-16b`, two pin generations
+stale -- `build_vocab_catalog.py` PROTECTS the four schemes other generators own, and at the time
+NONE of those generators was a stage of `regenerate.py`, so a pin bump stranded their artifacts
+where `Regenerate and diff` structurally could not see them. The staleness was never only the
+pin: the scope notes still named `EPMA_TAPP_v25` against a wired `v96` and `LA-MC-ICPMS_TAPP_v13`
+against `v97`, so those two schemes had drifted roughly 80 sidecar revisions through every
+delivery import.
+
+**TWO OF THE FOUR ARE NOW STAGES, AND TWO STILL ARE NOT.** `build_instrument_codelist.py` became
+the `instrument-vocab` stage on 2026-12-16, between `vocab` and `pathdriven` -- after `simplify`,
+which changes which selector tokens a sidecar still carries, and before `pathdriven`, because
+`schema_path_emitter._term_scheme` READS both schemes to decide whether to annotate a selector
+with `schema:inDefinedTermSet` and FAILS OPEN on a missing file (`except Exception: continue`),
+which would drop every annotation silently with all examples green.
+
+The other two remain hand-run, and one of them cannot be a stage: `apply_componentType_enums.py`
+reads `ADA-AnalyticalMethodsAndAttributes.xlsx` from outside the repo, so a stage would make the
+chain depend on a file CI does not have. `apply_productType_enum.py` has no such obstacle and is
+simply not wired yet -- `check_productType.py` is what currently catches its output going stale.
 
 **Two committed baselines, not one.** `git grep -l census docs/` before believing either is
 current; both are accepted the same way -- regenerate, `--write`, commit the manifest in the
@@ -171,6 +212,14 @@ more permissive:
   and the lag makes a direct consequence of your own edit look like an environmental
   accident: it drew two wrong explanations out of me before I measured it
   (`docs/SILENT_SUCCESS.md` #16).
+- **instrument-vocab before pathdriven, and after simplify** (stage added 2026-12-16).
+  `schema_path_emitter._term_scheme` reads `registry/vocab/adaInstrumentType.json` and
+  `adaInstrumentComponentType.json` to decide whether to annotate an emitted instrument selector
+  with `schema:inDefinedTermSet`, keyed on `skos:notation`. Run after `pathdriven` it would read
+  the PREVIOUS run's schemes, the same lag as the sampler above; and the read is wrapped in
+  `except Exception: continue`, so an absent or not-yet-written scheme drops EVERY annotation
+  with no error and no failing example. It must also follow `simplify`, which blanks the rows a
+  module covers and so changes which selector tokens a technique's sidecar still carries.
 
 ```
 python tools/regenerate.py                 # everything, in order

@@ -633,18 +633,18 @@ def _example_monolithic(ex, cfg, component_types):
         if not isinstance(v, dict):
             continue
         comp = {"@type": ["cdi:MeasureComponent" if i == 0 else "cdi:DimensionComponent"],
-                "cdif:name": [v.get("schema:name", f"component_{i}")]}  # cdif:name is array-valued
+                # schema:name, one plain string: it was cdif:name (an array) until the
+                # snapshot-2026-12-15 pin.
+                "schema:name": v.get("schema:name", f"component_{i}")}
         if v.get("@id"):
-            # cdif:isDefinedByVariable, NOT _RepresentedVariable: upstream CDIF renamed it on
-            # data structure components (which these are) because the old name implied only the
-            # superclass was allowed, while an InstanceVariable satisfies it too. The same-named
-            # property on cdifInstanceVariable was deliberately NOT renamed and means something
-            # narrower, so this is not a global search-and-replace. It is `required` on every
-            # component, so the old name fails validation outright.
-            comp["cdif:isDefinedByVariable"] = {"@id": v["@id"]}
+            # cdif:isDefinedByRepresentedVariable: upstream CDIF called this cdif:isDefinedByVariable
+            # at snapshot-2026-12-08 and rolled the name back at snapshot-2026-12-15. An
+            # InstanceVariable still satisfies it. It is `required` on every component, so the
+            # interim name fails validation outright.
+            comp["cdif:isDefinedByRepresentedVariable"] = {"@id": v["@id"]}
         comps.append(comp)
     if not comps:
-        comps = [{"@type": ["cdi:MeasureComponent"], "cdif:name": ["measurement_value"]}]
+        comps = [{"@type": ["cdi:MeasureComponent"], "schema:name": "measurement_value"}]
     m["schema:distribution"] = [{
         "@type": ["schema:DataDownload", "cdi:PhysicalDataSet"],
         "schema:name": f"{cfg['cid']}-monolithic.dat",
@@ -692,7 +692,7 @@ def _examples_yaml(cfg):
             f"    Example path-driven {cfg['short']} product record with dataset-level analysis detail\n"
             "    and technique component types on the archive distribution. Mock data for validation.\n"
             "  prefixes:\n    schema: http://schema.org/\n    ada: https://ada.astromat.org/metadata/\n"
-            "    cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/\n    prov: http://www.w3.org/ns/prov#\n"
+            "    cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/\n    prov: http://www.w3.org/ns/prov#\n"
             "    dcterms: http://purl.org/dc/terms/\n  snippets:\n    - language: json\n"
             f"      ref: example{cfg['cid']}.json\n")
 

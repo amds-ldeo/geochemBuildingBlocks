@@ -31,7 +31,7 @@ Two things an earlier pass got wrong, measured here instead:
     `valueName` and none carry `propertyID`; 0 defs carry both, 0 carry neither. There is no
     coverage gap and no branch is needed. CDIF documents `cdif:uses` as "essentially the same as
     schema:propertyID", so the analysis side already carries the link in all but name.
-  * The name belongs in `cdif:name` and the definition in `cdif:definition`, per the vendored
+  * The name belongs in `schema:name` and the definition in `cdif:definition`, per the vendored
     `cdifRepresentedVariable` schema. `cdif:measures` is a different property -- it points at the
     CONCEPT measured, not at the variable's label.
 
@@ -346,7 +346,7 @@ def build(defs):
             # bury four other readings of `Detection Limit` behind a majority vote.
             conflicts.append({
                 "proposed@id": vid,
-                "cdif:name": name,
+                "schema:name": name,
                 "defs": len(rows),
                 "why": ("more than one definition within a single side, so this label is either "
                         "overloaded -- several RepresentedVariables -- or needs one definition "
@@ -359,7 +359,7 @@ def build(defs):
         node = {
             "@id": vid,
             "@type": ["cdi:RepresentedVariable"],
-            "cdif:name": name,
+            "schema:name": name,
             # Where the only divergence IS the side split, both readings are kept, keyed by side,
             # rather than collapsed: the procedure side defines what will be recorded, the
             # analysis side what was.
@@ -550,7 +550,7 @@ def report(defs, variables, conflicts):
         print("\nblocked -- each needs a human decision, worst first:")
         for c in sorted(conflicts, key=lambda c: -len(c["variants"]))[:10]:
             print("   %-46s %d variants, %d defs"
-                  % (c["cdif:name"][:46], len(c["variants"]), c["defs"]))
+                  % (c["schema:name"][:46], len(c["variants"]), c["defs"]))
 
 
 def main():
@@ -575,7 +575,7 @@ def main():
             print("    -> %s" % _VERDICT[cls])
             for c in sorted(items, key=lambda c: -c["defs"]):
                 print("       %-48s %2d variants, %3d defs"
-                      % (c["cdif:name"][:48], len(c["variants"]), c["defs"]))
+                      % (c["schema:name"][:48], len(c["variants"]), c["defs"]))
                 print("         %s" % c["triage_note"][:110])
             print()
         need = sum(len(v) for k, v in groups.items()
@@ -597,7 +597,7 @@ def main():
             "usage": ("each existing registry $def, referencing its variable through "
                       "cdif:isDefinedByRepresentedVariable, a vendored CDIF property on "
                       "cdifInstanceVariable, so no upstream extension is needed"),
-            "name_carrier": ("cdif:name, with cdif:definition for the definition. NOT cdif:measures, "
+            "name_carrier": ("schema:name, with cdif:definition for the definition. NOT cdif:measures, "
                              "which points at the concept measured rather than at the label."),
             "propertyID": ("no branch needed: propertyID and valueName partition cleanly by side "
                            "(0 defs carry both, 0 carry neither), and CDIF documents cdif:uses as "
@@ -619,7 +619,7 @@ def main():
             "mintable_now": len(variables),
             "blocked_on_a_definition": len(conflicts),
         },
-        "conflicts": sorted(conflicts, key=lambda c: (-len(c["variants"]), c["cdif:name"])),
+        "conflicts": sorted(conflicts, key=lambda c: (-len(c["variants"]), c["schema:name"])),
         "variables": variables,
     }
     if args.write:

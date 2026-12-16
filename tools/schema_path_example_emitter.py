@@ -40,7 +40,7 @@ _TAPP_TYPE = ["prov:Plan", "schema:Action", "ada:TAPPDefinition", "bios:LabProto
 # declare it already use (and RFC 2606 reserves it for documentation); one prefix, one IRI.
 _CTX = {"schema": "http://schema.org/", "ada": "https://ada.astromat.org/metadata/",
         "ex": "https://example.org/",
-        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "prov": "http://www.w3.org/ns/prov#",
+        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/", "prov": "http://www.w3.org/ns/prov#",
         "bios": "https://bioschemas.org/", "dqv": "http://www.w3.org/ns/dqv#"}
 
 
@@ -1203,7 +1203,9 @@ def build_example(tapp, values=None, emit_reported_property=False):
                 e.insert(roots[parsed.root], trunc, element=e.Leaf(elem))
                 continue
             if not pub:
-                e.insert(roots[parsed.root], parsed, placeholder(m, item, sidecar))
+                e.insert(roots[parsed.root], parsed,
+                         e.string_only_value(parsed.segments[-1].prop,
+                                             placeholder(m, item, sidecar)))
                 continue
             val = strip_annotation(values[item], m)
             # The same ruling placeholder() records above, now for a TRANSCRIBED value. A
@@ -1224,7 +1226,11 @@ def build_example(tapp, values=None, emit_reported_property=False):
                     qv = quantitative_placeholder(m.get("dt"))
                     qv["schema:value"] = num
                     val = qv
-            e.insert(roots[parsed.root], parsed, val)
+            # dqv:value admits no number upstream; a numeric Data Type there still yields one
+            # from numify/placeholder, so it is rendered as text at the point of insertion. One
+            # rule, read from schema_path_emitter by both branches.
+            e.insert(roots[parsed.root], parsed,
+                     e.string_only_value(parsed.segments[-1].prop, val))
     out = {r: e.to_instance(o) for r, o in roots.items()}
     for v in out.values():
         normalize_instrument_tree(v)

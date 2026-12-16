@@ -6,7 +6,7 @@
   prefixes:
     schema: http://schema.org/
     ada: https://ada.astromat.org/metadata/
-    cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+    cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
     cdif: https://w3id.org/cdif/
   snippets:
     - language: json
@@ -22,9 +22,9 @@
             "@type": ["cdi:DimensionalDataStructure"],
             "schema:name": "Elemental map cube structure",
             "cdif:hasDataStructureComponent": [
-              {"@type": ["cdi:MeasureComponent"], "cdif:name": ["intensity"]},
-              {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByVariable": {"@id": "ex:struct-map-cube-001-var-x"}},
-              {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByVariable": {"@id": "ex:struct-map-cube-001-var-y"}}
+              {"@type": ["cdi:MeasureComponent"], "schema:name": "intensity"},
+              {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByRepresentedVariable": {"@id": "ex:struct-map-cube-001-var-x"}},
+              {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByRepresentedVariable": {"@id": "ex:struct-map-cube-001-var-y"}}
             ]
           }
         }

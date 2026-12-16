@@ -1,0 +1,307 @@
+---
+$schema: https://json-schema.org/draft/2020-12/schema
+title: CDIF Data Description properties
+description: Additional constraints for CDIF data description level. Recommends
+  (but does not require) cdif:physicalDataType on variableMeasured items, and adds
+  distribution-level properties for file characterization (cdif:characterSet). File
+  size is schema:contentSize and the checksum is spdx:checksum, both defined on every
+  distribution.
+type: object
+properties:
+  '@context':
+    type: object
+    description: >-
+      Additional JSON-LD namespace prefixes used by the data description properties: cdi
+      (DDI-CDI) and cdif. Discovery's prefixes (geosparql, dqv) are declared by the Discovery
+      profile, which uses them.
+    properties:
+      # Pins follow context/cdif-context-2.0.jsonld; tools/check_context_pins.py checks them.
+      schema:
+        const: "http://schema.org/"
+      dcterms:
+        const: "http://purl.org/dc/terms/"
+      dcat:
+        const: "http://www.w3.org/ns/dcat#"
+      prov:
+        const: "http://www.w3.org/ns/prov#"
+      spdx:
+        const: "http://spdx.org/rdf/terms#"
+      skos:
+        const: "http://www.w3.org/2004/02/skos/core#"
+      time:
+        const: "http://www.w3.org/2006/time#"
+      xsd:
+        const: "http://www.w3.org/2001/XMLSchema#"
+      rdf:
+        const: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      odrl:
+        const: "http://www.w3.org/ns/odrl/2/"
+      dqv:
+        const: "http://www.w3.org/ns/dqv#"
+      geosparql:
+        const: "http://www.opengis.net/ont/geosparql#"
+      sf:
+        const: "http://www.opengis.net/ont/sf#"
+      cdi:
+        const: "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
+      cdif:
+        const: "https://w3id.org/cdif/"
+      wd:
+        const: "https://www.wikidata.org/entity/"
+  'cdif:hasPrimaryKey':
+    anyOf:
+    - '$ref': '../../../cdifDataType/cdifKey/schema.yaml'
+    - description: "object reference via URI or URI fragment to a cdif:PrimaryKey defined elsewhere in the same document"
+      $ref: ../../../cdifDataType/objectReference/schema.yaml
+    description: >-
+      Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered
+      list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely
+      identify each data instance.
+  'cdif:statistics':
+    type: array
+    description: >-
+      **Dataset-scope** summary statistics — statistics that describe the
+      dataset as a whole rather than any single variable (e.g. row count,
+      dataset-wide totals, table-level checksums). Each entry is a
+      cdi:Statistics bundle (one or more Statistic value objects) or a
+      cdi:StatisticsCollection; inline or @id-reference to one declared
+      elsewhere. cdif: namespaced — DDI-CDI has no `statistics` association
+      from a dataset; this is a CDIF attachment property reserved for
+      genuinely dataset-scope aggregates.
+
+      Per-variable statistics MUST NOT appear here — they belong under
+      `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`,
+      which is the direct JSON mapping of the DDI-CDI
+      `InstanceVariable → isDescribedBy → StatisticsCollection` association.
+      As a consequence, entries under `cdif:statistics` MUST NOT carry
+      `cdif:appliesTo` (Statistics) or `cdif:indexedBy` (StatisticsCollection);
+      those properties are the marker of a per-variable stat and require the
+      variable-anchored path.
+    items:
+      anyOf:
+      - '$ref': '../../../cdifDataType/cdifStatistics/schema.yaml'
+      - $ref: ../../../cdifDataType/objectReference/schema.yaml
+  'schema:subjectOf':
+    properties:
+      'dcterms:conformsTo':
+        type: array
+        items:
+          description: "uri for specifications that this metadata record conforms to"
+          $ref: ../../../cdifDataType/objectReference/schema.yaml
+        minItems: 1
+  'schema:variableMeasured':
+    type: array
+    items:
+      allOf:
+      - type: object
+        description: All variableMeasured items at data description level must have
+          an @id so physical mappings can reference them. cdif:physicalDataType is
+          optional but recommended.
+        properties:
+          '@id':
+            type: string
+            description: URI identifier for this variable, used as the target of
+              cdif:formatsInstanceVariable references in physical mappings.
+        required:
+        - '@id'
+      - $ref: ../../../schemaorgProperties/variableMeasured/schema.yaml
+      - $ref: ../../../cdifDataType/cdifInstanceVariable/schema.yaml
+      - type: object
+        description: >-
+          At the Data Description profile level, InstanceVariables may also carry
+          substantive and sentinel value domains directly (in profiles that introduce
+          a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties
+          live on the RepresentedVariable instead and are disallowed here).
+        properties:
+          'cdif:takesSentinelValuesFrom':
+            type: array
+            items:
+              anyOf:
+              - $ref: '../../../cdifDataType/cdifValueDomain/schema.yaml#/$defs/SentinelValueDomain'
+              - $ref: ../../../cdifDataType/objectReference/schema.yaml
+            description: >-
+              Sentinel (missing / not-applicable) value domain(s) for this variable
+              (RepresentedVariable.takesSentinelValuesFrom).
+          'cdif:takesSubstantiveValuesFrom':
+            anyOf:
+            - $ref: '../../../cdifDataType/cdifValueDomain/schema.yaml#/$defs/SubstantiveValueDomain'
+            - $ref: ../../../cdifDataType/objectReference/schema.yaml
+            description: >-
+              The substantive value domain for this variable - the set of valid,
+              meaningful values (RepresentedVariable.takesSubstantiveValuesFrom).
+  'schema:distribution':
+    description: >-
+      Each schema:DataDownload distribution item SHOULD additionally be typed as
+      cdi:PhysicalDataSet or one of its subclasses (cdi:TabularTextDataSet,
+      cdi:StructuredDataSet). schema:WebAPI distribution items do not require a
+      cdi: dataset type. Not enforced at schema level (the merge with cdifCore
+      and cdifManifest drops the @type constraint at profile resolution);
+      consider a SHACL rule if runtime enforcement is needed.
+    type: array
+    items:
+      allOf:
+      - if:
+          properties:
+            '@type':
+              contains:
+                const: schema:DataDownload
+        then:
+          properties:
+            'cdif:hasPhysicalMapping':
+              type: array
+              description: >-
+                Per-field physical mappings linking the variables measured by this
+                DataDownload distribution to their physical representation in the
+                file - column index, format, physical data type, null sequence, etc.
+                Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or
+                cdif:LocatorMapping is also held to that specialization (cdifTextMapping
+                for tabular text, cdifLocatorMapping for structured data). Dispatch is on
+                @type, not anyOf: with anyOf, a TextMapping matched the open base branch
+                and its own properties were never checked (review K2, 2026-12-01).
+              items:
+                allOf:
+                - '$ref': '../../../cdifDataType/cdifPhysicalMapping/schema.yaml'
+                - if:
+                    required: ['@type']
+                    properties:
+                      '@type':
+                        contains:
+                          const: 'cdif:TextMapping'
+                  then:
+                    '$ref': '../../../cdifDataType/cdifTextMapping/schema.yaml'
+                - if:
+                    required: ['@type']
+                    properties:
+                      '@type':
+                        contains:
+                          const: 'cdif:LocatorMapping'
+                  then:
+                    '$ref': '../../../cdifDataType/cdifLocatorMapping/schema.yaml'
+            'cdif:characterSet':
+              type: string
+              description: The character set used in the distribution (e.g., UTF-8, ASCII).
+            # No cdif:fingerprint (DDI-CDI DataFingerprint): a distribution's checksum is
+            # spdx:checksum, defined on every DataDownload by dataDownload (review F2,
+            # 2026-11-30). The cdifDataFingerprint block is in archive/.
+      # A schema:DataDownload also typed cdi:TabularTextDataSet carries the
+      # delimited/fixed-width layout attributes (delimiter, hasHeader, quoteCharacter,
+      # ...). Per-field text-format mappings (cdifTextMapping) are available via the
+      # cdif:hasPhysicalMapping dispatch above.
+      - if:
+          properties:
+            '@type':
+              contains:
+                const: cdi:TabularTextDataSet
+        then:
+          '$ref': '../../../cdifDataType/cdifTabularTextDataSet/schema.yaml'
+      # A schema:DataDownload also typed cdi:StructuredDataSet carries structured-dataset
+      # attributes (encoding). Its fields MAY be located with cdifLocatorMapping
+      # (XPath/JSONPath) or, as in existing CDIF cube/array usage, with index-based
+      # cdifPhysicalMapping - the cdif:hasPhysicalMapping items above permit both.
+      # Forcing a single mapping kind per dataset type (if wanted) belongs in SHACL.
+      - if:
+          properties:
+            '@type':
+              contains:
+                const: cdi:StructuredDataSet
+        then:
+          '$ref': '../../../cdifDataType/cdifStructuredDataSet/schema.yaml'
+      - if:
+          properties:
+            '@type':
+              contains:
+                const: schema:WebAPI
+        then:
+          properties:
+            'schema:potentialAction':
+              items:
+                properties:
+                  'schema:result':
+                    properties:
+                      'cdif:hasPhysicalMapping':
+                        type: array
+                        description: >-
+                          Per-field physical mappings for the API response - the
+                          response is another physical realization of the dataset's
+                          variables. Each item is a cdifPhysicalMapping, held to
+                          cdifTextMapping / cdifLocatorMapping when typed as one.
+                        items:
+                          allOf:
+                          - '$ref': '../../../cdifDataType/cdifPhysicalMapping/schema.yaml'
+                          - if:
+                              required: ['@type']
+                              properties:
+                                '@type':
+                                  contains:
+                                    const: 'cdif:TextMapping'
+                            then:
+                              '$ref': '../../../cdifDataType/cdifTextMapping/schema.yaml'
+                          - if:
+                              required: ['@type']
+                              properties:
+                                '@type':
+                                  contains:
+                                    const: 'cdif:LocatorMapping'
+                            then:
+                              '$ref': '../../../cdifDataType/cdifLocatorMapping/schema.yaml'
+                      'cdif:characterSet':
+                        type: string
+                        description: The character set used in the API response (e.g., UTF-8).
+required:
+- 'schema:variableMeasured'
+# Conformance pin, conditional on the record actually describing variables.
+# schema:variableMeasured is required but may be an empty array, so a record
+# that describes no variables still composes this profile; demanding the
+# data_description declaration from it asserts a description it does not carry.
+# Same shape as the manifest pin in geochemProduct, which fires only when a
+# distribution contains a schema:Collection.
+# A record that declares the profile describes at least one variable (R-DD-01).
+# An empty list stays valid for a record that does not declare it.
+allOf:
+- if:
+    required:
+    - 'schema:subjectOf'
+    properties:
+      'schema:subjectOf':
+        type: object
+        required:
+        - 'dcterms:conformsTo'
+        properties:
+          'dcterms:conformsTo':
+            type: array
+            contains:
+              type: object
+              required: ['@id']
+              properties:
+                '@id':
+                  const: 'https://w3id.org/cdif/data_description/2.0'
+  then:
+    properties:
+      'schema:variableMeasured':
+        minItems: 1
+if:
+  required:
+  - 'schema:variableMeasured'
+  properties:
+    'schema:variableMeasured':
+      type: array
+      minItems: 1
+then:
+  required:
+  - 'schema:subjectOf'
+  properties:
+    'schema:subjectOf':
+      required:
+      - 'dcterms:conformsTo'
+      properties:
+        'dcterms:conformsTo':
+          contains:
+            type: object
+            required: ['@id']
+            additionalProperties: false
+            properties:
+              '@id':
+                const: 'https://w3id.org/cdif/data_description/2.0'
+
+
+

@@ -1,0 +1,369 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+title: 'Core properties for CDIF metadata schema, with schema: prefixes'
+description: Building block specifies core properties for CDIF schema.org metadata
+  record, applicable to any resource type.
+properties:
+  '@context':
+    type: object
+    description: JSON-LD context declaring namespace prefixes used in the metadata record.
+    properties:
+      # Pins follow context/cdif-context-2.0.jsonld; tools/check_context_pins.py checks them.
+      schema:
+        const: "http://schema.org/"
+        description: >-
+          Must be http://schema.org/ (http, not https). https://schema.org/ is a different
+          IRI: under it schema:Dataset expands to a term no CDIF shape targets, and this
+          const rejects it. Many generators emit an https schema.org context, so check it
+          first when a record fails here (review G11).
+      dcterms:
+        const: "http://purl.org/dc/terms/"
+      dcat:
+        const: "http://www.w3.org/ns/dcat#"
+      prov:
+        const: "http://www.w3.org/ns/prov#"
+      spdx:
+        const: "http://spdx.org/rdf/terms#"
+      skos:
+        const: "http://www.w3.org/2004/02/skos/core#"
+      time:
+        const: "http://www.w3.org/2006/time#"
+      xsd:
+        const: "http://www.w3.org/2001/XMLSchema#"
+      rdf:
+        const: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      odrl:
+        const: "http://www.w3.org/ns/odrl/2/"
+      dqv:
+        const: "http://www.w3.org/ns/dqv#"
+      geosparql:
+        const: "http://www.opengis.net/ont/geosparql#"
+      sf:
+        const: "http://www.opengis.net/ont/sf#"
+      cdi:
+        const: "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
+      cdif:
+        const: "https://w3id.org/cdif/"
+      wd:
+        const: "https://www.wikidata.org/entity/"
+    required:
+    - schema
+    - dcterms
+    - dcat
+    - prov
+  '@id':
+    type: string
+    description: >-
+      The URI for the resource should be the @id value for the root of the JSON instance document
+      tree. Must be an IRI (e.g. https://doi.org/..., urn:..., or a relative URI like #localid).
+      Note that this identifier can be interpreted to identify the resource that is the subject
+      of this metadata record, or the JSON-LD object that is the digital object containing the metadata
+      information.
+  '@type':
+    description: >-
+      The types of the described resource. The array must include schema:Dataset. Further types may
+      be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode, schema:Product)
+      or from other vocabularies (e.g. dcat:Dataset), so a record can state its domain or catalogue
+      types alongside the schema.org one. dcat:CatalogRecord is not one of them: a catalog
+      record is marked by schema:additionalType {"@id": "dcat:CatalogRecord"}, never by @type.
+    type: array
+    # Items are open (Wackerow's schema review B7, recommendation 2.3#10): until 2026-11-29 an
+    # enum of twelve schema.org types banned every type outside schema.org, while the contains
+    # below already made schema:Dataset mandatory, so the other eleven could only ever appear
+    # beside it.
+    items:
+      type: string
+    default: ['schema:Dataset']
+    minItems: 1
+    contains:
+      const: schema:Dataset
+    not:
+      contains:
+        enum: ['dcat:CatalogRecord', 'http://www.w3.org/ns/dcat#CatalogRecord']
+  'schema:name':
+    type: string
+    description: A descriptive name of a dataset (e.g., 'Snow depth in Northern Hemisphere'). The name
+      should uniquely identify the described resource for human use, in the scope of the metadata catalog
+      containing this metadata record.
+  'schema:description':
+    type: string
+    description: A short summary describing a dataset. This text will be indexed by search applications,
+      so the more information here, the better.
+  'schema:identifier':
+    description: The primary identifier for the dataset; other identifiers should be listed in the sameAs
+      field. Schema.org has three ways of encoding identifiers-- a text description, a URL, or by using
+      the schema:PropertyValue field. The Science on Schema.org guidance strongly recommends using the
+      PropertyValue approach. see https://github.com/ESIPFed/science-on-schema.org   .... Dataset.md#identifier.  Ideally,
+      for any given data provided they would provide identifiers either all as strings or all as identifier_type.
+    anyOf:
+    - $ref: '#/$defs/Identifier'
+    - type: string
+  'schema:additionalType':
+    description: identifiers for datatypes from other vocabularies (not schema.org) that apply to this
+      metadata.
+    type: array
+    items:
+      $ref: '../../../cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue'
+  'schema:sameAs':
+    description: Other identifiers for the dataset, as IRI references, literal strings,
+      or structured identifiers using schema:PropertyValue.
+    type: array
+    minItems: 1
+    items:
+      anyOf:
+      - type: string
+      - description: "IRI for an equivalent resource or alternate identifier"
+        $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Identifier'
+  'schema:version':
+    type:
+    - string
+    - number
+    description: The version number or identifier for this dataset (text or numeric). The values should
+      sort from oldest to newest using an alphanumeric sort on version strings
+  'schema:inLanguage':
+    type: string
+    description: the language of the dataset content
+  'schema:dateModified':
+    type: string
+    description: ISO 8601 date (and optional time if relevant) when the Dataset was last updated; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.
+    pattern: '^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$'
+  'schema:datePublished':
+    type: string
+    description: ISO 8601 date (and optional time if relevant) when the Dataset was made public; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.
+    pattern: '^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$'
+  'schema:conditionsOfAccess':
+    description: 'text statement of conditions for use and access; if an online resource documents the
+      restrictions or a URI is used to identify the conditions, recommend using schema:CreativeWork to
+      provide a label (name) and an identifier (URI or URL). '
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - description: "a reference to a resource defining conditions of Access"
+        $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Reference'
+  'schema:license':
+    description: 'legal statement of conditions for use and access; recommend using schema:CreativeWork
+      to provide a label (name) for the license, and an identifier. Sources of license identifiers: https://opensource.org/licenses/,
+      https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl.
+      If only a string is provided, it should be an identifier for the license, ideally a resolvable URI'
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - description: "a reference to a license definition"
+        $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Reference'
+  'schema:url':
+    type: string
+    format: uri
+    description: Web Location of a page describing the dataset (landing page), typically providing links
+      or instructions to get the actual resource content; analogous to dcat:accessURL. If a direct link
+      is available to get the data, put in distribution/contentUrl
+  'schema:distribution':
+    description: specifies how to download the data in a specific format or access via a web API. This
+      property describes where to get the data and in what format by using the schema:DataDownload type.
+      If user must access data through a landing page, provide link to landing page in the 'url' property
+      for the dataset
+    type: array
+    items:
+      anyOf:
+      - $ref: '#/$defs/DataDownload'
+      - $ref: '#/$defs/WebAPI'
+  'schema:relatedLink':
+    type: array
+    description: >-
+      Links to related resources. schema:linkRelationship says how the target
+      relates to this resource. Defined by schemaorgProperties/linkRole since
+      2026-09-23; it was inline here, which is why schemaorgProperties/instrument
+      could not reuse it and defined the same property as a labeled link instead.
+    items:
+      $ref: '#/$defs/LinkRole'
+  'schema:publishingPrinciples':
+    description: FDOF digitalObjectMutability, RDA digitalObjectPolicy, FDOF PersistencyPolicy. Policies
+      related to maintenance, update, expected time to live. If an online resource documents the policies
+      or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label
+      (name) and an identifier (URI or URL).
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - description: "a reference to a publishing principles statement"
+        $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Reference'
+  'schema:keywords':
+    description: Keywords are an array of strings, an array of schema:DefinedTerms, or some combination
+      of these. If you have information about a controlled vocabulary from which keywords come from, use
+      schema:DefinedTerm to descibe that keyword. This allowed variability makes parsing metadata hard;
+      recommend using DefinedTerm for all keywords if any of them are from a known vocabulary, otherwise
+      an array of strings.
+    type: array
+    items:
+      $ref: '#/$defs/cdifConceptOrTermOrString'
+  'schema:creator':
+    description: >-
+      Author or originator of the intellectual content of the dataset: one or more agents, each a
+      Person, an Organization or an @id reference. Either a JSON-LD @list object holding the agents
+      (use it when author order matters, since a plain JSON array is unordered in RDF) or a plain
+      array of agents. A single agent is still written as an array of one. Use contributor with the
+      Role property to specify other roles related to creation or stewardship of the resource.
+    # Until 2026-11-29 this was `type: object` with an optional @list, so {}, {"@list": []}, any
+    # other object, and a bare Person (never checked as a Person) all passed, while a plain array
+    # was rejected (Wackerow's schema review B11 / T3). CDIF writes every x..* property as an
+    # array, so the two forms are the ordered @list and the plain array; both need one agent.
+    anyOf:
+    - type: object
+      properties:
+        '@list':
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/creatorAgent'
+      required:
+      - '@list'
+      additionalProperties: false
+    - type: array
+      minItems: 1
+      items:
+        $ref: '#/$defs/creatorAgent'
+  'schema:contributor':
+    description: other parties who played a role in production of dataset
+    type: array
+    items:
+      anyOf:
+      - description: "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
+        $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Person'
+      - $ref: '#/$defs/Organization'
+      - $ref: '#/$defs/Contributor'
+  'schema:publisher':
+    description: Party who made the dataset publicly available
+    anyOf:
+    - description: "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
+      $ref: ../../../cdifDataType/objectReference/schema.yaml
+    - $ref: '#/$defs/Person'
+    - $ref: '#/$defs/Organization'
+  'schema:provider':
+    description: Party who maintains the distribution options for the dataset. If there are multiple distributions
+      from different providers, use the provider property on distribution/DataDownload
+    type: array
+    items:
+      anyOf:
+      - description: "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
+        $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Person'
+      - $ref: '#/$defs/Organization'
+  'schema:funding':
+    type: array
+    items:
+      $ref: '#/$defs/MonetaryGrant'
+  'prov:wasGeneratedBy':
+    description: Brief information about instruments, software or experimental protocols used
+    type: array
+    items:
+      $ref: '#/$defs/GeneratedBy'
+  'prov:wasDerivedFrom':
+    description: Brief information about sources of data used in aggregate datasets
+    type: array
+    items:
+      $ref: '#/$defs/DerivedFrom'
+  'schema:subjectOf':
+    $ref: '#/$defs/CdifCatalogRecord'
+allOf:
+- properties:
+    'schema:subjectOf':
+      properties:
+        'dcterms:conformsTo':
+          contains:
+            type: object
+            required: ['@id']
+            additionalProperties: false
+            properties:
+              '@id':
+                const: 'https://w3id.org/cdif/core/2.0'
+- required:
+  - '@id'
+  - '@type'
+  - '@context'
+  - schema:name
+  - schema:identifier
+  - schema:dateModified
+  - schema:subjectOf
+- anyOf:
+  - required:
+    - schema:license
+  - required:
+    - schema:conditionsOfAccess
+- anyOf:
+  - required:
+    - schema:url
+  - required:
+    - schema:distribution
+# A bundle distribution -- one additionally typed schema:Collection -- may omit
+# schema:contentUrl, because an archive retrieved through an API that returns a
+# time-limited signed URL, or through a landing page, has no href that can be published.
+# See schemaorgProperties/dataDownload, which carries that half of the rule. This is the
+# other half: if a record uses that allowance, it must say where to go instead, so the
+# landing page becomes mandatory exactly when it is the only address the record publishes.
+# Written here rather than on the distribution item because JSON Schema has no parent
+# reference: an item cannot see the dataset's schema:url.
+- description: a bundle distribution with no schema:contentUrl obliges the dataset to publish a landing
+    page in schema:url, so that the record still states a way to reach the data
+  if:
+    required:
+    - schema:distribution
+    properties:
+      'schema:distribution':
+        type: array
+        contains:
+          type: object
+          required:
+          - '@type'
+          properties:
+            '@type':
+              type: array
+              contains:
+                const: schema:Collection
+          not:
+            required:
+            - 'schema:contentUrl'
+  then:
+    required:
+    - schema:url
+$defs:
+  creatorAgent:
+    description: One creator of the dataset.
+    anyOf:
+    - description: "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
+      $ref: ../../../cdifDataType/objectReference/schema.yaml
+    - $ref: '#/$defs/Person'
+    - $ref: '#/$defs/Organization'
+  LinkRole:
+    $ref: ../../../schemaorgProperties/linkRole/schema.yaml
+  cdifConceptOrTermOrString:
+    $ref: ../../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
+  Reference:
+    $ref: ../../../schemaorgProperties/labeledLink/schema.yaml
+  Identifier:
+    $ref: ../../../schemaorgProperties/identifier/schema.yaml
+  cdifConceptOrTerm:
+    $ref: ../../../cdifDataType/cdifConceptOrTerm/schema.yaml
+  DataDownload:
+    $ref: ../../../schemaorgProperties/dataDownload/schema.yaml
+  WebAPI:
+    $ref: ../../../schemaorgProperties/webAPI/schema.yaml
+  Person:
+    $ref: ../../../schemaorgProperties/person/schema.yaml
+  Organization:
+    $ref: ../../../schemaorgProperties/organization/schema.yaml
+  Contributor:
+    $ref: ../../../schemaorgProperties/agentInRole/schema.yaml
+  MonetaryGrant:
+    $ref: ../../../schemaorgProperties/monetaryGrant/schema.yaml
+  GeneratedBy:
+    $ref: ../../../provProperties/generatedBy/schema.yaml
+  DerivedFrom:
+    $ref: ../../../provProperties/derivedFrom/schema.yaml
+  CdifCatalogRecord:
+    $ref: ../../../cdifDataType/cdifCatalogRecord/schema.yaml
