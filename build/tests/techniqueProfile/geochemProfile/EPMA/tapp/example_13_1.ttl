@@ -102,6 +102,29 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
             ada:reportedPropertyDeclaration "Al, Ti, Ca, Cr, Mn, Ni, Mg, Fe, Si, Na, K — mineral compositions for the two element suites; values 'compiled in Supplementary Table 14', not in the archived PDF" ] ;
     ada:samplingUnitSelectionCriteriaDefault "Size — \"Aggregate particles (<1 mm) were mounted in epoxy, polished and were subsequently carbon coated\" (p.11); the grains analysed within them are not otherwise chosen by a stated rule" ;
     ada:samplingUnitType "Grain > Analysis point — \"Aggregate particles (<1 mm) were mounted in epoxy\" and mapped \"of the different grains\"; \"Quantitative analyses were performed with ... beam diameter of 1 µm\", the beam rastered \"over 5 × 5 µm2\" for carbonates (p.11)" ;
+    ada:standardTemplate [ ada:defaultStandards "Ni metal",
+                "Springwater olivine",
+                "albite",
+                "chromite",
+                "fayalite",
+                "orthoclase",
+                "rhodochrosite",
+                "rutile",
+                "wollastonite" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "carbonates" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -211,6 +234,37 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;

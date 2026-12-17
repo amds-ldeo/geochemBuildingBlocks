@@ -124,6 +124,24 @@ ex:solutionMcicpmsTAPP-P10 a schema1:Action,
             ada:reportedPropertyDeclaration "μ54Fe, μ53Cr, μ54Cr, μ26Mg* — μ relative to IRMM-014, SRM979 and DTS-2b; μ³⁰Si from the separate Si procedure" ] ;
     ada:samplingUnitType "Fraction of a bulk digestion — \"Another 5% fraction was used to determine Al/Mg ratios by multi-collector (MC)-ICPMS\"" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "BHVO2",
+                "DTS-2b",
+                "IRMM-014",
+                "SRM979" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "bulk chondrite",
                 "chondrule" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
@@ -320,6 +338,37 @@ ex:solutionMcicpmsTAPP-P10 a schema1:Action,
     schema1:valueName "sampleUptakeRateDefault" ;
     ada:dataType "number" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionMcicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionMcicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;

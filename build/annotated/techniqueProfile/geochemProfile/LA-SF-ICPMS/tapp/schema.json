@@ -2346,6 +2346,586 @@
           ],
           "readOnly": true
         },
+        "ada:standardTemplate": {
+          "type": "object",
+          "properties": {
+            "ada:defaultStandards": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.json#/$defs/DefinedTerm"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "ada:standardColumns": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.json#/$defs/StandardIdentifierColumn"
+                  },
+                  {
+                    "title": "Reference Material Type",
+                    "description": "The kind of material each reference material is (mineral, glass, metal, solution, gas or reference scale), with the mineral or phase name where it has one.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceMaterialType"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceMaterialType"
+                      },
+                      "schema:name": {
+                        "const": "Reference Material Type"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  {
+                    "title": "Reference Material Identifier",
+                    "description": "The registry or catalogue identifier of each reference material, where one exists: an IGSN, a certifying body's catalogue number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where the material is also registered as a sample, give the same identifier as in Sample Persistent Identifier. Record 'None' for an in-house material with no registered identifier.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceMaterialIdentifier"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceMaterialIdentifier"
+                      },
+                      "schema:name": {
+                        "const": "Reference Material Identifier"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  {
+                    "title": "Reference Value Source",
+                    "description": "The publication, compilation or certificate giving the accepted values used for each reference material, with a DOI where available. Where values for different properties of one material come from different sources, say which applies to which.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValueSource"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValueSource"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value Source"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "M"
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType",
+                      "schema:defaultValue"
+                    ]
+                  },
+                  {
+                    "title": "Reference Value",
+                    "description": "The accepted value of each reported property for each reference material, as a number with its unit. Its uncertainty is recorded in Reference Value Uncertainty and its source in Reference Value Source.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValue"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValue"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value"
+                      },
+                      "ada:dataType": {
+                        "const": "number"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  {
+                    "title": "Reference Value Uncertainty",
+                    "description": "The uncertainty of each accepted value in Reference Value, in the same unit, at the level stated in Reference Value Uncertainty Basis.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValueUncertainty"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValueUncertainty"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value Uncertainty"
+                      },
+                      "ada:dataType": {
+                        "const": "number"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  {
+                    "title": "Reference Value Uncertainty Basis",
+                    "description": "What the uncertainty in Reference Value Uncertainty represents: its coverage and how it was obtained.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValueUncertaintyBasis"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValueUncertaintyBasis"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value Uncertainty Basis"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:inDefinedTermSet": {
+                        "const": {
+                          "@id": "ada:vocab/reference-value-uncertainty-basis"
+                        }
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  }
+                ]
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "title": "Reference Material Type",
+                    "description": "The kind of material each reference material is (mineral, glass, metal, solution, gas or reference scale), with the mineral or phase name where it has one.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceMaterialType"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceMaterialType"
+                      },
+                      "schema:name": {
+                        "const": "Reference Material Type"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "title": "Reference Material Identifier",
+                    "description": "The registry or catalogue identifier of each reference material, where one exists: an IGSN, a certifying body's catalogue number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where the material is also registered as a sample, give the same identifier as in Sample Persistent Identifier. Record 'None' for an in-house material with no registered identifier.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceMaterialIdentifier"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceMaterialIdentifier"
+                      },
+                      "schema:name": {
+                        "const": "Reference Material Identifier"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "title": "Reference Value Source",
+                    "description": "The publication, compilation or certificate giving the accepted values used for each reference material, with a DOI where available. Where values for different properties of one material come from different sources, say which applies to which.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValueSource"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValueSource"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value Source"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "M"
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType",
+                      "schema:defaultValue"
+                    ]
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "title": "Reference Value",
+                    "description": "The accepted value of each reported property for each reference material, as a number with its unit. Its uncertainty is recorded in Reference Value Uncertainty and its source in Reference Value Source.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValue"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValue"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value"
+                      },
+                      "ada:dataType": {
+                        "const": "number"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "title": "Reference Value Uncertainty",
+                    "description": "The uncertainty of each accepted value in Reference Value, in the same unit, at the level stated in Reference Value Uncertainty Basis.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValueUncertainty"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValueUncertainty"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value Uncertainty"
+                      },
+                      "ada:dataType": {
+                        "const": "number"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:defaultValue": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "title": "Reference Value Uncertainty Basis",
+                    "description": "What the uncertainty in Reference Value Uncertainty represents: its coverage and how it was obtained.",
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "const": "ada:standardColumn/laSficpmsTAPP/referenceValueUncertaintyBasis"
+                      },
+                      "@type": {
+                        "const": [
+                          "schema:PropertyValueSpecification"
+                        ]
+                      },
+                      "schema:valueName": {
+                        "const": "referenceValueUncertaintyBasis"
+                      },
+                      "schema:name": {
+                        "const": "Reference Value Uncertainty Basis"
+                      },
+                      "ada:dataType": {
+                        "const": "string"
+                      },
+                      "schema:readonlyValue": {
+                        "const": false
+                      },
+                      "ada:tier": {
+                        "const": "R"
+                      },
+                      "schema:inDefinedTermSet": {
+                        "const": {
+                          "@id": "ada:vocab/reference-value-uncertainty-basis"
+                        }
+                      },
+                      "schema:defaultValue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "@id",
+                      "@type",
+                      "schema:valueName",
+                      "schema:name",
+                      "ada:dataType"
+                    ]
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
+                }
+              ]
+            }
+          },
+          "required": [
+            "ada:defaultStandards"
+          ]
+        },
         "ada:analyticalMode": {
           "type": "array",
           "items": {
