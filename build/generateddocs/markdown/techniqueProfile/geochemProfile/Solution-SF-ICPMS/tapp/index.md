@@ -493,6 +493,85 @@ solutionSficpmsTAPP instance derived from Desem+etal2022 | Nu Attom SC-SF-ICP-MS
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "BCR-2",
+      "AGV-2",
+      "JB-2",
+      "BR",
+      "JB-3",
+      "NIST SRM981"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1042,6 +1121,85 @@ solutionSficpmsTAPP instance derived from Desem+etal2022 | Nu Attom SC-SF-ICP-MS
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "BCR-2",
+      "AGV-2",
+      "JB-2",
+      "BR",
+      "JB-3",
+      "NIST SRM981"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1190,6 +1348,26 @@ ex:solutionSficpmsTAPP-P0 a schema1:Action,
             ada:reportedPropertyDeclaration "206Pb/204Pb, 207Pb/204Pb, 208Pb/204Pb, 207Pb/206Pb, 208Pb/206Pb — dimensionless Pb isotope ratios (§2.4)" ] ;
     ada:samplingUnitType "Weighed split of a digest or leachate -- rock chips 0.05-0.24 g, soils 1-2.3 g; \"weighed splits taken for trace element and high-precision Pb isotope analysis by MC-ICPMS. At least 50% of each solution was retained for Pb isotope analysis by SC-SF-ICP-MS and Q-ICP-MS\"; \"Small splits of the soil samples (TD, AR) were used for Pb isotope analysis on a Nu Instruments Attom\"" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AGV-2",
+                "BCR-2",
+                "BR",
+                "JB-2",
+                "JB-3",
+                "NIST SRM981" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "Soil samples" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -1291,6 +1469,37 @@ ex:solutionSficpmsTAPP-P0 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -2016,6 +2225,80 @@ solutionSficpmsTAPP instance derived from Li+etal2016 | Thermo Element I | IGGCA
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "FER-2"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -2680,6 +2963,80 @@ solutionSficpmsTAPP instance derived from Li+etal2016 | Thermo Element I | IGGCA
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "FER-2"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -2837,6 +3194,21 @@ ex:solutionSficpmsTAPP-P1 a schema1:Action,
             ada:reportedPropertyDeclaration "Li, Be, Sc, Cr, Co, Ni, Cu, Zn, Ge, Rb, Sr, Y, Cs, Ba, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu (µg/g) — Table 3 (FER-2) in µg g⁻¹; the unit of Table 4 (samples) is not stated in its header" ] ;
     ada:samplingUnitType "Aliquot of the digest solution -- 50 mg FER-2 and \"approximately 100 mg of the studied mineral samples\" digested; \"a small aliquot sample solution was taken for column separation\", \"7.2 mg Fe in 10% aliquot of magnetite solution\"; \"A 1.8 g sample solution (in 2 g of 10 M HCl) was weighed and loaded\"" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "FER-2" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "magnetite",
                 "pyrite" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
@@ -3021,6 +3393,37 @@ ex:solutionSficpmsTAPP-P1 a schema1:Action,
     schema1:valueName "sampleUptakeRateDefault" ;
     ada:dataType "number" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -3671,6 +4074,91 @@ solutionSficpmsTAPP instance derived from Lu+etal2007 | Finnigan ELEMENT | PML O
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "JB-1",
+      "JB-2",
+      "JB-3",
+      "JA-1",
+      "JA-2",
+      "JA-3",
+      "JP-1",
+      "BHVO-1",
+      "AGV-1",
+      "PCC-1",
+      "DTS-1",
+      "standard solution"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -4279,6 +4767,91 @@ solutionSficpmsTAPP instance derived from Lu+etal2007 | Finnigan ELEMENT | PML O
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "JB-1",
+      "JB-2",
+      "JB-3",
+      "JA-1",
+      "JA-2",
+      "JA-3",
+      "JP-1",
+      "BHVO-1",
+      "AGV-1",
+      "PCC-1",
+      "DTS-1",
+      "standard solution"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -4422,6 +4995,32 @@ ex:solutionSficpmsTAPP-P2 a schema1:Action,
             ada:reportedPropertyDeclaration "Ti (µg/g); TiO2 — Ti by ICP-SFMS; Nb is from the ICP-QMS. Detection limits in solution (ng/g) and in rock (µg/g) in Table 2b" ] ;
     ada:samplingUnitType "Weighed test portion -- \"Approximately 20 mg of basalt and andesite samples were weighed\"; \"Approximately 50 mg for peridotites and approximately 10 mg for meteorites\"; 9-18 mg for carbonaceous chondrites" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AGV-1",
+                "BHVO-1",
+                "DTS-1",
+                "JA-1",
+                "JA-2",
+                "JA-3",
+                "JB-1",
+                "JB-2",
+                "JB-3",
+                "JP-1",
+                "PCC-1",
+                "standard solution" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "andesite",
                 "basalt",
                 "carbonaceous chondrite",
@@ -4579,6 +5178,37 @@ ex:solutionSficpmsTAPP-P2 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -5244,6 +5874,82 @@ solutionSficpmsTAPP instance derived from Milne+etal2010 | Thermo Finnigan Eleme
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NASS-5",
+      "SAFe S1",
+      "SAFe D2"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -5852,6 +6558,82 @@ solutionSficpmsTAPP instance derived from Milne+etal2010 | Thermo Finnigan Eleme
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NASS-5",
+      "SAFe S1",
+      "SAFe D2"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -5987,6 +6769,23 @@ ex:solutionSficpmsTAPP-P3 a schema1:Action,
             ada:reportedPropertyDeclaration "Mn, Fe, Co, Ni, Cu, Zn, Cd, Pb (nM, dissolved) — dissolved concentrations in seawater" ] ;
     ada:samplingUnitType "12 mL sub-sample (aliquot) of an acidified seawater sample -- \"Acidified seawater samples ... were sub-sampled (12 mL) into clean 30 mL FEP Teflon bottles. The 12 mL aliquots were spiked\"; \"standard additions ... were added to individual 12 mL sub-samples of the same sample\"; \"Standard additions of Co and Mn were performed on a further four aliquots (1 mL) of the elution acid\"" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "NASS-5",
+                "SAFe D2",
+                "SAFe S1" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "Open-ocean seawater" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -6141,6 +6940,37 @@ ex:solutionSficpmsTAPP-P3 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -6804,6 +7634,84 @@ solutionSficpmsTAPP instance derived from Misra+etal2014 | Thermo Element XR | U
     }
   ],
   "ada:numberOfAcquisitionPasses": "2 — low and medium resolution (Tables 1 and 3)",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "CAM-wuellerstorfi",
+      "CAM-Uvig-1",
+      "CAM-Uvig-2",
+      "CAM-Mix",
+      "Standards 0–8"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7409,6 +8317,84 @@ solutionSficpmsTAPP instance derived from Misra+etal2014 | Thermo Element XR | U
     }
   ],
   "ada:numberOfAcquisitionPasses": "2 \u2014 low and medium resolution (Tables 1 and 3)",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "CAM-wuellerstorfi",
+      "CAM-Uvig-1",
+      "CAM-Uvig-2",
+      "CAM-Mix",
+      "Standards 0\u20138"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7536,6 +8522,25 @@ ex:solutionSficpmsTAPP-P4 a schema1:Action,
             ada:reportedPropertyDeclaration "B/Ca (µmol/mol); Li/Ca, Mg/Ca, Al/Ca, Sr/Ca, Cd/Ca, Ba/Ca, U/Ca, Na/Ca, Mn/Ca, Fe/Ca, Zn/Ca (µmol/mol or mmol/mol) — Me/Ca ratios; Li, Mg, Al, Sr, Cd, Ba and U in low resolution, Na, Mn, Fe and Zn in medium (Table 3)" ] ;
     ada:samplingUnitType "Dissolved foraminiferal test aliquot -- \"capable of analyzing small masses of calcite (5-10 mg), including single foraminifera specimens\"; \"Leached samples were dissolved in a minimum volume of 1 M HNO3 (40-60 uL) ... centrifuged for 2 min at 10,000 rpm and the supernatant was used for Me/Ca analysis. A 5 uL aliquot ...\"" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "CAM-Mix",
+                "CAM-Uvig-1",
+                "CAM-Uvig-2",
+                "CAM-wuellerstorfi",
+                "Standards 0–8" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "Foraminifera calcite" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -7691,6 +8696,37 @@ ex:solutionSficpmsTAPP-P4 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -8423,6 +9459,95 @@ solutionSficpmsTAPP instance derived from Willbold2005 | ThermoFinnigan ELEMENT2
     ]
   },
   "ada:numberOfAcquisitionPasses": "2 — the LR and HR solutions",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "AGV-1",
+      "AGV-2",
+      "BCR-1",
+      "BCR-2",
+      "BHVO-1",
+      "BHVO-2",
+      "G-2",
+      "JR-1",
+      "KL2-G",
+      "ML3B-G",
+      "BIR-1",
+      "OU-6",
+      "BCR-2G",
+      "BHVO-2G",
+      "BIR-1G",
+      "PCC-1"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -9098,6 +10223,95 @@ solutionSficpmsTAPP instance derived from Willbold2005 | ThermoFinnigan ELEMENT2
     ]
   },
   "ada:numberOfAcquisitionPasses": "2 \u2014 the LR and HR solutions",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "AGV-1",
+      "AGV-2",
+      "BCR-1",
+      "BCR-2",
+      "BHVO-1",
+      "BHVO-2",
+      "G-2",
+      "JR-1",
+      "KL2-G",
+      "ML3B-G",
+      "BIR-1",
+      "OU-6",
+      "BCR-2G",
+      "BHVO-2G",
+      "BIR-1G",
+      "PCC-1"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -9251,6 +10465,36 @@ ex:solutionSficpmsTAPP-Willbold2005 a schema1:Action,
             ada:reportedPropertyDeclaration "Rb, Sr, Y, Zr, Nb, Cs, Ba, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Hf, Ta, Pb, Th, U (µg/g) — Equations 1 and 2" ] ;
     ada:samplingUnitType "Digestion, with determinations nested inside it -- \"Five independent analyses (different spikings/digestions) of BHVO-1 were carried out over a time period of 4 months. Triplicate determinations were performed for each digestion\"; \"Only one digestion was prepared for the USGS reference glasses ... and were measured in triplicate\"" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AGV-1",
+                "AGV-2",
+                "BCR-1",
+                "BCR-2",
+                "BCR-2G",
+                "BHVO-1",
+                "BHVO-2",
+                "BHVO-2G",
+                "BIR-1",
+                "BIR-1G",
+                "G-2",
+                "JR-1",
+                "KL2-G",
+                "ML3B-G",
+                "OU-6",
+                "PCC-1" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "andesite",
                 "basalt",
                 "granite",
@@ -9444,6 +10688,37 @@ ex:solutionSficpmsTAPP-Willbold2005 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -11192,6 +12467,412 @@ allOf:
       - type: integer
       - type: string
       readOnly: true
+    ada:standardTemplate:
+      type: object
+      properties:
+        ada:defaultStandards:
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
+            - type: object
+        ada:standardColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+          allOf:
+          - contains:
+              title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionSficpmsTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+      required:
+      - ada:defaultStandards
   required:
   - ada:numberOfScansPerReplicate
   - ada:numberOfReplicatesPerSample

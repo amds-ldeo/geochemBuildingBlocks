@@ -728,6 +728,103 @@ solutionQicpmsTAPP instance derived from Hu+Gao2008 | PerkinElmer ELAN 6100 DRC 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "AGV-1",
+      "BHVO-1",
+      "G-2",
+      "GSR-5",
+      "SCO-1",
+      "JP-1",
+      "DTS-1",
+      "BHVO-2",
+      "BIR-1",
+      "JB-3",
+      "GSR-3",
+      "DNC-1",
+      "W-2",
+      "AGV-2",
+      "BCR-2",
+      "JA-3",
+      "GSR-2",
+      "JG-3",
+      "GSR-1",
+      "RGM-1",
+      "GSR-4",
+      "SGR-1",
+      "GSR-6",
+      "calibration solution"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1499,6 +1596,103 @@ solutionQicpmsTAPP instance derived from Hu+Gao2008 | PerkinElmer ELAN 6100 DRC 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "AGV-1",
+      "BHVO-1",
+      "G-2",
+      "GSR-5",
+      "SCO-1",
+      "JP-1",
+      "DTS-1",
+      "BHVO-2",
+      "BIR-1",
+      "JB-3",
+      "GSR-3",
+      "DNC-1",
+      "W-2",
+      "AGV-2",
+      "BCR-2",
+      "JA-3",
+      "GSR-2",
+      "JG-3",
+      "GSR-1",
+      "RGM-1",
+      "GSR-4",
+      "SGR-1",
+      "GSR-6",
+      "calibration solution"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1692,6 +1886,44 @@ ex:solutionQicpmsTAPP-Gao2008 a schema1:Action,
     ada:samplingUnitType "Aliquot of rock powder -- \"Fifty milligrams of sample powder were placed in a home-made PTFE-lined stainless steel bomb\"; final solution made up to 50 ml" ;
     ada:signalCollectionMode "Peak hopping" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AGV-1",
+                "AGV-2",
+                "BCR-2",
+                "BHVO-1",
+                "BHVO-2",
+                "BIR-1",
+                "DNC-1",
+                "DTS-1",
+                "G-2",
+                "GSR-1",
+                "GSR-2",
+                "GSR-3",
+                "GSR-4",
+                "GSR-5",
+                "GSR-6",
+                "JA-3",
+                "JB-3",
+                "JG-3",
+                "JP-1",
+                "RGM-1",
+                "SCO-1",
+                "SGR-1",
+                "W-2",
+                "calibration solution" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "andesite",
                 "basalt",
                 "diabase",
@@ -1941,6 +2173,37 @@ ex:solutionQicpmsTAPP-Gao2008 a schema1:Action,
     schema1:valueName "doublyChargedSpeciesProductionDefault" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -4238,6 +4501,89 @@ solutionQicpmsTAPP instance derived from Makishima+etal2011 | Agilent 7500cs | P
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "JB-2",
+      "JB-3",
+      "JA-1",
+      "JA-2",
+      "JA-3",
+      "JP-1",
+      "BHVO-1",
+      "AGV-1",
+      "PCC-1",
+      "DTS-1"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -4800,6 +5146,89 @@ solutionQicpmsTAPP instance derived from Makishima+etal2011 | Agilent 7500cs | P
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "JB-2",
+      "JB-3",
+      "JA-1",
+      "JA-2",
+      "JA-3",
+      "JP-1",
+      "BHVO-1",
+      "AGV-1",
+      "PCC-1",
+      "DTS-1"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -4971,6 +5400,30 @@ ex:solutionQicpmsTAPP-Agilent7500 a schema1:Action,
     ada:samplingUnitType "Test portion / solution aliquot -- \"The amount of test portion used was 15-42 mg for basalt and andesite samples, and 30-63 mg for peridotite samples\"; NIST glasses \"a few grains totalling 8-22 mg were used in one analysis\"; \"the same sample solution aliquot\"" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AGV-1",
+                "BHVO-1",
+                "DTS-1",
+                "JA-1",
+                "JA-2",
+                "JA-3",
+                "JB-2",
+                "JB-3",
+                "JP-1",
+                "PCC-1" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "andesite",
                 "basalt",
                 "carbonaceous chondrite",
@@ -5079,6 +5532,37 @@ ex:solutionQicpmsTAPP-Agilent7500 a schema1:Action,
     schema1:valueName "sampleAliquotMassOrVolumeDefault" ;
     ada:dataType "number" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -6900,6 +7384,91 @@ solutionQicpmsTAPP instance derived from Lu+etal2007 | Agilent 7500cs | PML Okay
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "JB-1",
+      "JB-2",
+      "JB-3",
+      "JA-1",
+      "JA-2",
+      "JA-3",
+      "JP-1",
+      "BHVO-1",
+      "AGV-1",
+      "PCC-1",
+      "DTS-1",
+      "CLMS-4"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7650,6 +8219,91 @@ solutionQicpmsTAPP instance derived from Lu+etal2007 | Agilent 7500cs | PML Okay
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "JB-1",
+      "JB-2",
+      "JB-3",
+      "JA-1",
+      "JA-2",
+      "JA-3",
+      "JP-1",
+      "BHVO-1",
+      "AGV-1",
+      "PCC-1",
+      "DTS-1",
+      "CLMS-4"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7832,6 +8486,32 @@ ex:solutionQicpmsTAPP-Agilent7500-2 a schema1:Action,
     ada:samplingUnitType "Weighed test portion -- \"Approximately 20 mg of basalt and andesite samples were weighed\"; \"Approximately 50 mg for peridotites and approximately 10 mg for meteorites were weighed\"; 9-18 mg for carbonaceous chondrites" ;
     ada:signalCollectionMode "N/A" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AGV-1",
+                "BHVO-1",
+                "CLMS-4",
+                "DTS-1",
+                "JA-1",
+                "JA-2",
+                "JA-3",
+                "JB-1",
+                "JB-2",
+                "JB-3",
+                "JP-1",
+                "PCC-1" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "andesite",
                 "basalt",
                 "carbonaceous chondrite",
@@ -8038,6 +8718,37 @@ ex:solutionQicpmsTAPP-Agilent7500-2 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -8590,6 +9301,80 @@ solutionQicpmsTAPP instance derived from GilDiaz+etal2020 | Agilent 8800 QQQ | F
       "schema:value": "125Te: 125Te + 16O → 141TeO; 77Se: 77Se + 16O → 93SeO; other: N — §2.3, §2.4"
     }
   ],
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NCS 73307"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -9111,6 +9896,80 @@ solutionQicpmsTAPP instance derived from GilDiaz+etal2020 | Agilent 8800 QQQ | F
       "schema:value": "125Te: 125Te + 16O \u2192 141TeO; 77Se: 77Se + 16O \u2192 93SeO; other: N \u2014 \u00a72.3, \u00a72.4"
     }
   ],
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NCS 73307"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -9259,6 +10118,21 @@ ex:solutionQicpmsTAPP-Agilent8800 a schema1:Action,
     ada:samplingUnitType "no value available: ada:samplingUnitType" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "NCS 73307" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
@@ -9352,6 +10226,37 @@ ex:solutionQicpmsTAPP-Agilent8800 a schema1:Action,
     schema1:valueName "sampleAliquotMassOrVolumeDefault" ;
     ada:dataType "number" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -9895,6 +10800,82 @@ solutionQicpmsTAPP instance derived from GilDiaz+etal2020 | Thermo iCAP-TQ | lab
     }
   ],
   "ada:numberOfAcquisitionPasses": "2",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 1643f",
+      "NCS 73307",
+      "NIST 1640a"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -10412,6 +11393,82 @@ solutionQicpmsTAPP instance derived from GilDiaz+etal2020 | Thermo iCAP-TQ | lab
     }
   ],
   "ada:numberOfAcquisitionPasses": "2",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 1643f",
+      "NCS 73307",
+      "NIST 1640a"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -10558,6 +11615,23 @@ ex:solutionQicpmsTAPP-P6 a schema1:Action,
     ada:samplingUnitType "Weighed sediment aliquot — 30 mg for tri-acid digestion; 200-500 mg per selective extraction fraction" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "NCS 73307",
+                "NIST 1640a",
+                "NIST 1643f" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "sediment" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -10651,6 +11725,37 @@ ex:solutionQicpmsTAPP-P6 a schema1:Action,
     schema1:valueName "sampleAliquotMassOrVolumeDefault" ;
     ada:dataType "number" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -11065,6 +12170,81 @@ solutionQicpmsTAPP instance derived from GilDiaz+etal2020 | Thermo XSeries 2 | K
     "schema:name": "Solution Q-ICP-MS analytical workflow"
   },
   "ada:numberOfAcquisitionPasses": "2",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "CRM-TMDW",
+      "NIST 1643f"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -11453,6 +12633,81 @@ solutionQicpmsTAPP instance derived from GilDiaz+etal2020 | Thermo XSeries 2 | K
     "schema:name": "Solution Q-ICP-MS analytical workflow"
   },
   "ada:numberOfAcquisitionPasses": "2",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "CRM-TMDW",
+      "NIST 1643f"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -11576,6 +12831,22 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
     ada:samplingUnitType "N — sub-sampled water aliquots" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "CRM-TMDW",
+                "NIST 1643f" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "estuarine water" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -11622,6 +12893,37 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
     schema1:valueName "collisionReactionGasMixtureRatioDefault" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -14751,6 +16053,412 @@ allOf:
       - type: integer
       - type: string
       readOnly: true
+    ada:standardTemplate:
+      type: object
+      properties:
+        ada:defaultStandards:
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
+            - type: object
+        ada:standardColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+          allOf:
+          - contains:
+              title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+      required:
+      - ada:defaultStandards
   required:
   - ada:massCyclesPerReplicate
   - ada:numberOfReplicatesPerSample

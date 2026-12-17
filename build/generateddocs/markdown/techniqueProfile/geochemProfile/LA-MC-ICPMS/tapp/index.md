@@ -662,6 +662,92 @@ laMcicpmsTAPP instance derived from Zhang et al. 2022 (At. Spectrosc. 43) Lunar 
   },
   "ada:samplingUnitSelectionCriteriaDefault": "Random selection among the target phases — 'The plagioclases, pyroxenes, and ilmenites in NWA 10597 were measured randomly' (p.7); target phases are plagioclase, pyroxene, ilmenite and glass (abstract; p.7-8)",
   "ada:numberOfAcquisitionPasses": "1",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NHB-9",
+      "YY12-01",
+      "YG4301",
+      "NIST 612",
+      "BHVO-2G",
+      "BCR-2G",
+      "NKT-1G",
+      "TB-1G",
+      "ATHO-G",
+      "KL2-G",
+      "ML3B-G",
+      "StHs6/80-G",
+      "T1-G"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1398,6 +1484,92 @@ laMcicpmsTAPP instance derived from Zhang et al. 2022 (At. Spectrosc. 43) Lunar 
   },
   "ada:samplingUnitSelectionCriteriaDefault": "Random selection among the target phases \u2014 'The plagioclases, pyroxenes, and ilmenites in NWA 10597 were measured randomly' (p.7); target phases are plagioclase, pyroxene, ilmenite and glass (abstract; p.7-8)",
   "ada:numberOfAcquisitionPasses": "1",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NHB-9",
+      "YY12-01",
+      "YG4301",
+      "NIST 612",
+      "BHVO-2G",
+      "BCR-2G",
+      "NKT-1G",
+      "TB-1G",
+      "ATHO-G",
+      "KL2-G",
+      "ML3B-G",
+      "StHs6/80-G",
+      "T1-G"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1592,6 +1764,33 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
     ada:samplingUnitSelectionCriteriaDefault "Random selection among the target phases — 'The plagioclases, pyroxenes, and ilmenites in NWA 10597 were measured randomly' (p.7); target phases are plagioclase, pyroxene, ilmenite and glass (abstract; p.7-8)" ;
     ada:samplingUnitType "Analysis point — one individual run, a continuous line scan within a single mineral grain or glass; the paper counts and reports 'individual runs' (36 and 6 for NWA 10597; 94 and 21 for NWA 6950), pp.7-8" ;
     ada:signalIntegrationIntervalMethod "Regions of integration for gas background and sample signal selected first; cycles at beginning and end of ablation discarded; for heterogeneous minerals (unstable 87Rb/86Sr): SUIA (Smallest Unit Isochron Age) data reduction strategy applied per cycle" ;
+    ada:standardTemplate [ ada:defaultStandards "ATHO-G",
+                "BCR-2G",
+                "BHVO-2G",
+                "KL2-G",
+                "ML3B-G",
+                "NHB-9",
+                "NIST 612",
+                "NKT-1G",
+                "StHs6/80-G",
+                "T1-G",
+                "TB-1G",
+                "YG4301",
+                "YY12-01" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
@@ -1764,6 +1963,37 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/laMcicpmsTAPP/internalAnalyticalPrecisionAndAssessmentMethod> a schema1:PropertyValueSpecification ;
     schema1:name "Internal (Within-Measurement) Analytical Precision and Assessment Method" ;
     schema1:valueName "internalAnalyticalPrecisionAndAssessmentMethod" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laMcicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
@@ -3563,6 +3793,412 @@ allOf:
       - type: integer
       - type: string
       readOnly: true
+    ada:standardTemplate:
+      type: object
+      properties:
+        ada:defaultStandards:
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
+            - type: object
+        ada:standardColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+          allOf:
+          - contains:
+              title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+      required:
+      - ada:defaultStandards
     ada:analyticalMode:
       type: array
       items:

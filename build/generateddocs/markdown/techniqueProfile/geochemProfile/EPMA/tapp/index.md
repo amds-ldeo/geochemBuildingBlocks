@@ -534,6 +534,87 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "anorthite",
+      "albite",
+      "fayalite",
+      "forsterite",
+      "Mn2SiO4",
+      "TiO2",
+      "Cr2O3",
+      "microcline"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1172,6 +1253,87 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "anorthite",
+      "albite",
+      "fayalite",
+      "forsterite",
+      "Mn2SiO4",
+      "TiO2",
+      "Cr2O3",
+      "microcline"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1387,6 +1549,28 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
             ada:reportedPropertyDeclaration "SiO2, TiO2, Al2O3, FeO, MgO, CaO, Na2O, K2O, Cr2O3, MnO; cations per formula unit; Ca/(Ca+Na+K); Ca-Eskola component; An content of the precursor plagioclase — oxide wt% with totals and 1 s.d. of the mean, cations on 6 or 8 oxygens (Table 1); Ca-Eskola (mol%) and An58–69 (p.1)" ] ;
     ada:samplingUnitSelectionCriteriaDefault "Textural position relative to the shock-melt pockets — the analyses are grouped as \"Wormy type tissintite\", \"Rimming tissintite\", \"Maskelynite associated with wormy tissintite\" and \"Maskelynite away from melt pockets\" (Table 1, p.5), the phase itself occurring \"only in maskelynite less than ~25 μm of a shock melt pocket\" (p.1)" ;
     ada:samplingUnitType "Phase > Analysis point — Table 1 reports one column per phase and textural setting (\"Wormy type tissintite\", \"Maskelynite away from melt pockets\" …), each the mean of n = 5–17 focused-beam point analyses (p.5)" ;
+    ada:standardTemplate [ ada:defaultStandards "Cr2O3",
+                "Mn2SiO4",
+                "TiO2",
+                "albite",
+                "anorthite",
+                "fayalite",
+                "forsterite",
+                "microcline" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "fayalite",
                 "maskelynite",
                 "pigeonite",
@@ -1498,6 +1682,37 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -2142,6 +2357,85 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "natural kaersutite",
+      "jadeite",
+      "bustamite",
+      "K-feldspar",
+      "synthetic rutile",
+      "Cr2O3"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:creator": {
     "schema:name": "Sen Hu",
     "@type": [
@@ -2763,6 +3057,85 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "natural kaersutite",
+      "jadeite",
+      "bustamite",
+      "K-feldspar",
+      "synthetic rutile",
+      "Cr2O3"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:creator": {
     "schema:name": "Sen Hu",
     "@type": [
@@ -2965,6 +3338,26 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
             ada:reportedPropertyDeclaration "SiO2, TiO2, Al2O3, Cr2O3, FeO, MnO, MgO, CaO, Na2O, K2O — oxide wt% for maskelynite, melt inclusion glasses, silica glasses, coesite aggregates and mesostasis (p.2)" ] ;
     ada:samplingUnitSelectionCriteriaDefault "N — the paper names the phases it analysed (see `Sampling Unit Type`) but states no rule for choosing the individual units" ;
     ada:samplingUnitType "Phase > Analysis point — \"Quantitative analyses of maskelynite, melt inclusion glasses, silica glasses, coesite aggregates, and mesostasis were conducted by electron probe microanalysis\" (p.2); points are grouped by phase, not reported individually in the archived PDF" ;
+    ada:standardTemplate [ ada:defaultStandards "Cr2O3",
+                "K-feldspar",
+                "bustamite",
+                "jadeite",
+                "natural kaersutite",
+                "synthetic rutile" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "coesite aggregates",
                 "maskelynite",
                 "mesostasis",
@@ -3077,6 +3470,37 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -6851,6 +7275,88 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "feldspar standards",
+      "Asbestos microcline",
+      "synthetic anorthite",
+      "Amelia albite",
+      "synthetic fayalite",
+      "synthetic forsterite",
+      "synthetic TiO2",
+      "synthetic Cr2O3",
+      "synthetic Mn-olivine"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7486,6 +7992,88 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "feldspar standards",
+      "Asbestos microcline",
+      "synthetic anorthite",
+      "Amelia albite",
+      "synthetic fayalite",
+      "synthetic forsterite",
+      "synthetic TiO2",
+      "synthetic Cr2O3",
+      "synthetic Mn-olivine"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7699,6 +8287,29 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
             ada:reportedPropertyDeclaration "SiO2, TiO2, Al2O3, FeO, CaO, Na2O, K2O; cations per formula unit; density — oxide wt% with totals and 1 s.d. of the mean, cations on 8 oxygens (Table 1); 'Magnesium, Cr, and Mn were also analyzed but were below the detection limit in all cases'; calculated density 3.98 g cm-3 (p.3)" ] ;
     ada:samplingUnitSelectionCriteriaDefault "Occurrence of the target phase — the units analysed are the observed occurrences of the new mineral: \"A first occurrence of liebermannite was observed with lingunite, silica, ilmenite, and baddeleyite ... (this is the type material). A second occurrence ... A third occurrence is shown in Fig. 1c, close to the type occurrence\" (p.4)" ;
     ada:samplingUnitType "Grain > Analysis point — Table 1 reports one column per occurrence (\"Type liebermannite\", \"The second liebermannite\", \"The third liebermannite\", \"Lingunite next to type liebermannite\" …), each the mean of n = 2–6 points (p.3)" ;
+    ada:standardTemplate [ ada:defaultStandards "Amelia albite",
+                "Asbestos microcline",
+                "feldspar standards",
+                "synthetic Cr2O3",
+                "synthetic Mn-olivine",
+                "synthetic TiO2",
+                "synthetic anorthite",
+                "synthetic fayalite",
+                "synthetic forsterite" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "liebermannite",
                 "lingunite",
                 "maskelynite" ;
@@ -7809,6 +8420,37 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -8446,6 +9088,85 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "Kakanui kaersutite",
+      "rhodonite",
+      "chromium metal",
+      "nickel metal",
+      "apatite",
+      "vanadium metal"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:location": {
     "@type": [
       "schema:Place"
@@ -9055,6 +9776,85 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "Kakanui kaersutite",
+      "rhodonite",
+      "chromium metal",
+      "nickel metal",
+      "apatite",
+      "vanadium metal"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:location": {
     "@type": [
       "schema:Place"
@@ -9242,6 +10042,26 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
             ada:reportedPropertyDeclaration "SO2, P2O5, Na2O, K2O, MgO, Al2O3, SiO2, CaO, TiO2, V2O3, FeO, Cr2O3, MnO, NiO; åkermanite content — oxide wt% with totals (Table 1); Åk14–31 (p.5)" ] ;
     ada:samplingUnitSelectionCriteriaDefault "Opportunistic — the object analysed \"was found by David Frank in Ivuna section MZ2 during a study of the minor-element compositions of matrix olivine and pyroxene in types 1, 2, and 3 chondrites\" (p.3); no rule was applied to choose it, and it is the section's only CAI" ;
     ada:samplingUnitType "Phase > Analysis point — \"Representative electron-microprobe measurements of melilite, grossmanite, and spinel are given in Table 1\" (p.5), all within the single Ivuna CAI" ;
+    ada:standardTemplate [ ada:defaultStandards "Kakanui kaersutite",
+                "apatite",
+                "chromium metal",
+                "nickel metal",
+                "rhodonite",
+                "vanadium metal" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "grossmanite",
                 "melilite",
                 "spinel" ;
@@ -9356,6 +10176,37 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -11525,6 +12376,88 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "SrF2",
+      "albite",
+      "SW olivine",
+      "quartz",
+      "Wilburforce apatite",
+      "barite",
+      "tugtupite",
+      "rhodonite",
+      "ilmenite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:creator": {
     "schema:name": "Logan B. Seifert",
     "@type": [
@@ -12144,6 +13077,88 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "SrF2",
+      "albite",
+      "SW olivine",
+      "quartz",
+      "Wilburforce apatite",
+      "barite",
+      "tugtupite",
+      "rhodonite",
+      "ilmenite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:creator": {
     "schema:name": "Logan B. Seifert",
     "@type": [
@@ -12344,6 +13359,29 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
             ada:reportedPropertyDeclaration "F, Cl, Na2O, MgO, SiO2, SO3, P2O5, CaO, MnO, FeO — wt% with totals, per named grain (Table 1)" ] ;
     ada:samplingUnitSelectionCriteriaDefault "Identification by EDS, then by CL — \"Apatite grains in OREX-803079-0 and OREX-803080-0 were identified via EDS mapping and point analysis\", after which \"CL images were obtained for each apatite grain to search for zoning or internal structures not resolvable in EDS maps\" (p.2)" ;
     ada:samplingUnitType "Grain > Analysis point — Table 1 reports one column per apatite grain (\"Ap. #1\" … \"Ap. #5\") within each of the three particles (p.7)" ;
+    ada:standardTemplate [ ada:defaultStandards "SW olivine",
+                "SrF2",
+                "Wilburforce apatite",
+                "albite",
+                "barite",
+                "ilmenite",
+                "quartz",
+                "rhodonite",
+                "tugtupite" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "Phosphate" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -12460,6 +13498,37 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -14167,6 +15236,91 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "calcite",
+      "dolomite",
+      "rhodochrosite",
+      "magnetite",
+      "Springwater olivine",
+      "siderite",
+      "rhodonite",
+      "chromite",
+      "ilmenite",
+      "manganite",
+      "bytownite",
+      "forsterite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:creator": {
     "schema:name": "T. J. McCoy",
     "@type": [
@@ -14741,6 +15895,91 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "calcite",
+      "dolomite",
+      "rhodochrosite",
+      "magnetite",
+      "Springwater olivine",
+      "siderite",
+      "rhodonite",
+      "chromite",
+      "ilmenite",
+      "manganite",
+      "bytownite",
+      "forsterite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:creator": {
     "schema:name": "T. J. McCoy",
     "@type": [
@@ -14925,6 +16164,32 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
             ada:reportedPropertyDeclaration "Carbonate end-member composition (mol%: MgCO3, FeCO3, MnCO3 — calcite is \"near-end member composition (4 mol.% or less MgCO3 and FeCO3; 0.1 mol.% or less MnCO3)\", p.2); phase identifications (nominal)" ] ;
     ada:samplingUnitSelectionCriteriaDefault "N — the paper names the phases it analysed (see `Sampling Unit Type`) but states no rule for choosing the individual units" ;
     ada:samplingUnitType "Phase > Analysis point — \"Electron microprobe analysis was conducted on Ir-coated specimens\" (p.7); results are reported by phase, e.g. \"the calcite has near-end member composition (4 mol.% or less MgCO3 and FeCO3)\" (p.2)" ;
+    ada:standardTemplate [ ada:defaultStandards "Springwater olivine",
+                "bytownite",
+                "calcite",
+                "chromite",
+                "dolomite",
+                "forsterite",
+                "ilmenite",
+                "magnetite",
+                "manganite",
+                "rhodochrosite",
+                "rhodonite",
+                "siderite" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "carbonate",
                 "magnetite",
                 "olivine" ;
@@ -15029,6 +16294,37 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -15657,6 +16953,92 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "fluorapatite",
+      "Fo92 olivine",
+      "rhodonite",
+      "fayalite",
+      "anorthite",
+      "baryte",
+      "potassium feldspar",
+      "scapolite",
+      "albite",
+      "dolomite",
+      "calcite",
+      "Mn carbonate",
+      "apatite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -16266,6 +17648,92 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "fluorapatite",
+      "Fo92 olivine",
+      "rhodonite",
+      "fayalite",
+      "anorthite",
+      "baryte",
+      "potassium feldspar",
+      "scapolite",
+      "albite",
+      "dolomite",
+      "calcite",
+      "Mn carbonate",
+      "apatite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -16462,6 +17930,33 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
             ada:reportedPropertyDeclaration "N — phosphate and carbonate compositions are reported by phase (p.2); the quantitative analyses are in the supplementary tables, not in the archived PDF" ] ;
     ada:samplingUnitSelectionCriteriaDefault "N — the paper names the phases it analysed (see `Sampling Unit Type`) but states no rule for choosing the individual units" ;
     ada:samplingUnitType "Phase > Analysis point — \"EMPA analyses were carried out using a Cameca SX-100 electron microprobe located at K-ALFAA\" (p.7); results are reported by phase, not per named point" ;
+    ada:standardTemplate [ ada:defaultStandards "Fo92 olivine",
+                "Mn carbonate",
+                "albite",
+                "anorthite",
+                "apatite",
+                "baryte",
+                "calcite",
+                "dolomite",
+                "fayalite",
+                "fluorapatite",
+                "potassium feldspar",
+                "rhodonite",
+                "scapolite" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "\"Mg",
                 "Na phosphate\"",
                 "carbonate" ;
@@ -16574,6 +18069,37 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -18175,6 +19701,88 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "Springwater olivine",
+      "fayalite",
+      "wollastonite",
+      "albite",
+      "orthoclase",
+      "rutile",
+      "Ni metal",
+      "chromite",
+      "rhodochrosite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:location": {
     "@type": [
       "schema:Place"
@@ -18779,6 +20387,88 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
       }
     ]
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "Springwater olivine",
+      "fayalite",
+      "wollastonite",
+      "albite",
+      "orthoclase",
+      "rutile",
+      "Ni metal",
+      "chromite",
+      "rhodochrosite"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:location": {
     "@type": [
       "schema:Place"
@@ -18972,6 +20662,29 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
             ada:reportedPropertyDeclaration "Al, Ti, Ca, Cr, Mn, Ni, Mg, Fe, Si, Na, K — mineral compositions for the two element suites; values 'compiled in Supplementary Table 14', not in the archived PDF" ] ;
     ada:samplingUnitSelectionCriteriaDefault "Size — \"Aggregate particles (<1 mm) were mounted in epoxy, polished and were subsequently carbon coated\" (p.11); the grains analysed within them are not otherwise chosen by a stated rule" ;
     ada:samplingUnitType "Grain > Analysis point — \"Aggregate particles (<1 mm) were mounted in epoxy\" and mapped \"of the different grains\"; \"Quantitative analyses were performed with ... beam diameter of 1 µm\", the beam rastered \"over 5 × 5 µm2\" for carbonates (p.11)" ;
+    ada:standardTemplate [ ada:defaultStandards "Ni metal",
+                "Springwater olivine",
+                "albite",
+                "chromite",
+                "fayalite",
+                "orthoclase",
+                "rhodochrosite",
+                "rutile",
+                "wollastonite" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "carbonates" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -19081,6 +20794,37 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
 <https://ada.astromat.org/metadata/reportedPropertyColumn/epmaTAPP/countingStatisticsError> a schema1:PropertyValueSpecification ;
     schema1:name "Counting Statistics Error" ;
     schema1:valueName "countingStatisticsError" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/epmaTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/backgroundCountingTime> a schema1:PropertyValueSpecification ;
@@ -24558,6 +26302,412 @@ allOf:
       - type: string
       schema:inDefinedTermSet: ada:vocab/wds-dead-time-correction
       readOnly: true
+    ada:standardTemplate:
+      type: object
+      properties:
+        ada:defaultStandards:
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
+            - type: object
+        ada:standardColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+          allOf:
+          - contains:
+              title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/epmaTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+      required:
+      - ada:defaultStandards
     ada:analyticalMode:
       type: array
       items:

@@ -554,6 +554,12 @@
                     ada:dataType "string" ;
                     ada:tier "R" ],
                 [ a schema1:PropertyValueSpecification ;
+                    schema1:description "The accepted value itself, for the reported property this row is about. Delivered in tapp 2a96259. NOT populated on the rows below, for two reasons recorded in this template's description: the workbook types it \"Numeric + unit\" and a row is a flat object of scalar cells, so there is nowhere per-cell to state the unit (asked for as amds-ldeo/tapp#25); and the rows here are one per standard rather than one per (standard, reported property) pair, because no reportedProperty key column is declared yet." ;
+                    schema1:name "Reference Value" ;
+                    schema1:valueName "referenceValue" ;
+                    ada:dataType "number" ;
+                    ada:tier "R" ],
+                [ a schema1:PropertyValueSpecification ;
                     schema1:description "The standard named in this row. One row per standard; what each one calibrates is the assignment table, which is not built yet (tapp#22)." ;
                     schema1:name "Reference Material" ;
                     schema1:readonlyValue true ;
@@ -566,6 +572,18 @@
                     schema1:description "The standard's OWN material -- its matrix, not a target material of the procedure." ;
                     schema1:name "Reference Material Type" ;
                     schema1:valueName "referenceMaterialType" ;
+                    ada:dataType "string" ;
+                    ada:tier "R" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:description "The uncertainty on the accepted value. Same two reasons as referenceValue: no per-cell unit (amds-ldeo/tapp#25) and no reportedProperty key column yet." ;
+                    schema1:name "Reference Value Uncertainty" ;
+                    schema1:valueName "referenceValueUncertainty" ;
+                    ada:dataType "number" ;
+                    ada:tier "R" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:description "What the uncertainty means -- 1s, 2s, 2SE, a 95% confidence interval, or expanded with k=2. Unitless, so this one is complete as it stands." ;
+                    schema1:name "Reference Value Uncertainty Basis" ;
+                    schema1:valueName "referenceValueUncertaintyBasis" ;
                     ada:dataType "string" ;
                     ada:tier "R" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies [ a schema1:DefinedTerm ;

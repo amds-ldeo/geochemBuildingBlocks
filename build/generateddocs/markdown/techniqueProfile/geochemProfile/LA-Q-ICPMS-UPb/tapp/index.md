@@ -520,6 +520,81 @@ laQicpmsUPbTAPP instance derived from Nakanishi et al. 2022 (GCA 319) CR chondri
     ],
     "schema:name": "LA-Q-ICP-MS U-Pb Geochronology analytical workflow"
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "Tawallah Valley",
+      "Warburton Range"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1144,6 +1219,81 @@ laQicpmsUPbTAPP instance derived from Nakanishi et al. 2022 (GCA 319) CR chondri
     ],
     "schema:name": "LA-Q-ICP-MS U-Pb Geochronology analytical workflow"
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "Tawallah Valley",
+      "Warburton Range"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -1356,6 +1506,22 @@ ex:laQicpmsUPbTAPP-Nakanishi2022 a schema1:Action,
     ada:samplingUnitType "Grain > Spot — HSE abundances are reported per metal grain, each with its LA \"spot No.\" (table p.6); the grains are typed by where they sit — interior grains in a chondrule, margin grains in its surficial shell, isolated grains in the matrix (p.1)" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "N — the paper says only that 'the intensities of individual isotopes rapidly increased to the maximum and decayed to the background level immediately after the end of ablation' (p.3)" ;
+    ada:standardTemplate [ ada:defaultStandards "Tawallah Valley",
+                "Warburton Range" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
@@ -1487,6 +1653,37 @@ ex:laQicpmsUPbTAPP-Nakanishi2022 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laQicpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -2215,6 +2412,85 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2024 (JAAS 39) Extraterrestrial
     ]
   },
   "ada:backgroundCountTimeDefault": "25 s gas blank before each ablation",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "AC-E",
+      "GSR-1",
+      "JB-1b",
+      "GSR-3",
+      "AGV-2",
+      "W-2A"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -2926,6 +3202,85 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2024 (JAAS 39) Extraterrestrial
     ]
   },
   "ada:backgroundCountTimeDefault": "25 s gas blank before each ablation",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "AC-E",
+      "GSR-1",
+      "JB-1b",
+      "GSR-3",
+      "AGV-2",
+      "W-2A"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -3155,6 +3510,26 @@ ex:laQicpmsUPbTAPP-Liu2024 a schema1:Action,
     ada:samplingUnitType "Aliquot (fused Li-borate glass disc) > Spot — \"Nine spot analyses ... were arranged in a grid pattern to cover the entire glass\" (p.5), and compositions are reported as the mean of those spots, \"fs-LA-ICP-MS (n = 9 spots)\" (Table 2, p.8)" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "AC-E",
+                "AGV-2",
+                "GSR-1",
+                "GSR-3",
+                "JB-1b",
+                "W-2A" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
@@ -3329,6 +3704,37 @@ ex:laQicpmsUPbTAPP-Liu2024 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laQicpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -3889,6 +4295,82 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2025 (GCA 393) Experimental sil
     ],
     "schema:name": "LA-Q-ICP-MS U-Pb Geochronology analytical workflow"
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 612",
+      "BCR-2G",
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -4428,6 +4910,82 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2025 (GCA 393) Experimental sil
     ],
     "schema:name": "LA-Q-ICP-MS U-Pb Geochronology analytical workflow"
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 612",
+      "BCR-2G",
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -4619,6 +5177,23 @@ ex:laQicpmsUPbTAPP-Liu2025 a schema1:Action,
     ada:samplingUnitType "Phase (quenched silicate glass of one experimental run) > Spot — \"A Resonetic 193 nm ArF excimer laser with a 40 μm beam diameter for glasses\" (p.4); Au and Cu contents are reported per run (Table 1, p.3)" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "BCR-2G",
+                "NIST 610",
+                "NIST 612" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "quench product" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -4705,6 +5280,37 @@ ex:laQicpmsUPbTAPP-Liu2025 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laQicpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -5258,6 +5864,82 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2025 (GCA 393) Experimental sul
     ],
     "schema:name": "LA-Q-ICP-MS U-Pb Geochronology analytical workflow"
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 612",
+      "BCR-2G",
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -5797,6 +6479,82 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2025 (GCA 393) Experimental sul
     ],
     "schema:name": "LA-Q-ICP-MS U-Pb Geochronology analytical workflow"
   },
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 612",
+      "BCR-2G",
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -5988,6 +6746,23 @@ ex:laQicpmsUPbTAPP-Liu2025-2 a schema1:Action,
     ada:samplingUnitType "Phase (quenched sulfide of one experimental run) > Spot — \"20 μm for sulfides, selecting grain sizes larger than 20 µm for the latter\" (p.4); Au and Cu contents are reported per run (Table 1, p.3)" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
+    ada:standardTemplate [ ada:defaultStandards "BCR-2G",
+                "NIST 610",
+                "NIST 612" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "experimental sulfide" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -6074,6 +6849,37 @@ ex:laQicpmsUPbTAPP-Liu2025-2 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laQicpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -6815,6 +7621,80 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2016 (M&PS 51) Tissint martian 
     ]
   },
   "ada:backgroundCountTimeDefault": "50 s — 'The background was counted for 50 sec before each LA-ICP-MS analysis' (Methods, p.4)",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7538,6 +8418,80 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2016 (M&PS 51) Tissint martian 
     ]
   },
   "ada:backgroundCountTimeDefault": "50 s \u2014 'The background was counted for 50 sec before each LA-ICP-MS analysis' (Methods, p.4)",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -7772,6 +8726,21 @@ ex:laQicpmsUPbTAPP-Liu2016 a schema1:Action,
     ada:samplingUnitType "Phase > Spot — \"The time-lapse plots of each spot were examined, and only the plateau region was used to quantify the trace element abundances\" (p.4); abundances are reported as per-phase means (\"n = 7\", \"n = 13\", table p.9), the individual spots being in a supplement not in the archived PDF" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "Plateau region of each spot's time-lapse plot — 'The time-lapse plots of each spot were examined, and only the plateau region was used to quantify the trace element abundances' (Methods, p.4)" ;
+    ada:standardTemplate [ ada:defaultStandards "NIST 610" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "glass",
                 "oxides",
                 "silicates" ;
@@ -7955,6 +8924,37 @@ ex:laQicpmsUPbTAPP-Liu2016 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laQicpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -8635,6 +9635,80 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2016 (M&PS 51) Tissint martian 
     ]
   },
   "ada:backgroundCountTimeDefault": "50 s — 'The background was counted for 50 sec before each LA-ICP-MS analysis' (Methods, p.4)",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -9293,6 +10367,80 @@ laQicpmsUPbTAPP instance derived from Liu et al. 2016 (M&PS 51) Tissint martian 
     ]
   },
   "ada:backgroundCountTimeDefault": "50 s \u2014 'The background was counted for 50 sec before each LA-ICP-MS analysis' (Methods, p.4)",
+  "ada:standardTemplate": {
+    "ada:defaultStandards": [
+      "NIST 610"
+    ],
+    "ada:standardColumns": [
+      {
+        "schema:valueName": "standard",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialType",
+        "schema:name": "Reference Material Type",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceMaterialIdentifier",
+        "schema:name": "Reference Material Identifier",
+        "ada:dataType": "string"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueSource",
+        "schema:name": "Reference Value Source",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValue",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValue",
+        "schema:name": "Reference Value",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertainty",
+        "schema:name": "Reference Value Uncertainty",
+        "ada:dataType": "number"
+      },
+      {
+        "@id": "ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "referenceValueUncertaintyBasis",
+        "schema:name": "Reference Value Uncertainty Basis",
+        "ada:dataType": "string"
+      }
+    ]
+  },
   "schema:measurementTechnique": [
     {
       "@type": [
@@ -9489,6 +10637,21 @@ ex:laQicpmsUPbTAPP-Liu2016-2 a schema1:Action,
     ada:samplingUnitType "Phase > Spot — \"The time-lapse plots of each spot were examined, and only the plateau region was used to quantify the trace element abundances\" (p.4); abundances are reported as per-phase means (\"n = 7\", \"n = 13\", table p.9), the individual spots being in a supplement not in the archived PDF" ;
     ada:signalCollectionMode "missing" ;
     ada:signalIntegrationIntervalMethod "Plateau region of each spot's time-lapse plot — 'The time-lapse plots of each spot were examined, and only the plateau region was used to quantify the trace element abundances' (Methods, p.4)" ;
+    ada:standardTemplate [ ada:defaultStandards "NIST 610" ;
+            ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "standard" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty>,
+                <https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> ] ;
     ada:targetMaterialTemplate [ ada:defaultTargetMaterials "sodium-merrillite" ;
             ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
@@ -9645,6 +10808,37 @@ ex:laQicpmsUPbTAPP-Liu2016-2 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Identifier" ;
+    schema1:valueName "referenceMaterialIdentifier" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceMaterialType> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Material Type" ;
+    schema1:valueName "referenceMaterialType" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValue> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value" ;
+    schema1:valueName "referenceValue" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueSource> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Reference Value Source" ;
+    schema1:valueName "referenceValueSource" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty" ;
+    schema1:valueName "referenceValueUncertainty" ;
+    ada:dataType "number" .
+
+<https://ada.astromat.org/metadata/standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
+    schema1:name "Reference Value Uncertainty Basis" ;
+    schema1:valueName "referenceValueUncertaintyBasis" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/laQicpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -11667,6 +12861,412 @@ allOf:
       - type: integer
       - type: string
       readOnly: true
+    ada:standardTemplate:
+      type: object
+      properties:
+        ada:defaultStandards:
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
+            - type: object
+        ada:standardColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            - title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+          allOf:
+          - contains:
+              title: Reference Material Type
+              description: The kind of material each reference material is (mineral,
+                glass, metal, solution, gas or reference scale), with the mineral
+                or phase name where it has one.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialType
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialType
+                schema:name:
+                  const: Reference Material Type
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Material Identifier
+              description: 'The registry or catalogue identifier of each reference
+                material, where one exists: an IGSN, a certifying body''s catalogue
+                number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where
+                the material is also registered as a sample, give the same identifier
+                as in Sample Persistent Identifier. Record ''None'' for an in-house
+                material with no registered identifier.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceMaterialIdentifier
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceMaterialIdentifier
+                schema:name:
+                  const: Reference Material Identifier
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Source
+              description: The publication, compilation or certificate giving the
+                accepted values used for each reference material, with a DOI where
+                available. Where values for different properties of one material come
+                from different sources, say which applies to which.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValueSource
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueSource
+                schema:name:
+                  const: Reference Value Source
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value
+              description: The accepted value of each reported property for each reference
+                material, as a number with its unit. Its uncertainty is recorded in
+                Reference Value Uncertainty and its source in Reference Value Source.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValue
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValue
+                schema:name:
+                  const: Reference Value
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty
+              description: The uncertainty of each accepted value in Reference Value,
+                in the same unit, at the level stated in Reference Value Uncertainty
+                Basis.
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertainty
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertainty
+                schema:name:
+                  const: Reference Value Uncertainty
+                ada:dataType:
+                  const: number
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:defaultValue:
+                  anyOf:
+                  - type: number
+                  - type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Reference Value Uncertainty Basis
+              description: 'What the uncertainty in Reference Value Uncertainty represents:
+                its coverage and how it was obtained.'
+              type: object
+              properties:
+                '@id':
+                  const: ada:standardColumn/laQicpmsUPbTAPP/referenceValueUncertaintyBasis
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: referenceValueUncertaintyBasis
+                schema:name:
+                  const: Reference Value Uncertainty Basis
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: R
+                schema:inDefinedTermSet:
+                  const:
+                    '@id': ada:vocab/reference-value-uncertainty-basis
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+            minContains: 0
+            maxContains: 1
+      required:
+      - ada:defaultStandards
     ada:analyticalMode:
       type: array
       items:
