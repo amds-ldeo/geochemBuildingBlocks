@@ -18,7 +18,7 @@ detail instance derived from Garvie et al. 2008 | Tagish Lake (C2) nanoglobules 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -200,7 +200,7 @@ detail instance derived from Garvie et al. 2008 | Tagish Lake (C2) nanoglobules 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -464,7 +464,7 @@ detail instance derived from Genge et al. 2025 | Micrometeorite NG-1 (CV3-like) 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -586,7 +586,7 @@ detail instance derived from Genge et al. 2025 | Micrometeorite NG-1 (CV3-like) 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -762,7 +762,7 @@ detail instance derived from Genge et al. 2025 | Micrometeorite NG-1 (CV3-like) 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -944,7 +944,7 @@ detail instance derived from Genge et al. 2025 | Micrometeorite NG-1 (CV3-like) 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -1207,7 +1207,7 @@ detail instance derived from Gucsik et al. 2013 | Forsterite, Kaba meteorite (CV
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -1291,7 +1291,7 @@ detail instance derived from Gucsik et al. 2013 | Forsterite, Kaba meteorite (CV
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -1413,7 +1413,7 @@ detail instance derived from Izawa et al. 2010 | Tagish Lake (C2) meteorite | CL
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -1627,7 +1627,7 @@ detail instance derived from Izawa et al. 2010 | Tagish Lake (C2) meteorite | CL
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -1936,7 +1936,7 @@ detail instance derived from Izawa et al. 2010 | Tagish Lake (C2) meteorite | BS
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -2025,7 +2025,7 @@ detail instance derived from Izawa et al. 2010 | Tagish Lake (C2) meteorite | BS
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -2153,7 +2153,7 @@ detail instance derived from Izawa et al. 2010 | Tagish Lake (C2) meteorite | BS
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -2242,7 +2242,7 @@ detail instance derived from Izawa et al. 2010 | Tagish Lake (C2) meteorite | BS
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -2370,7 +2370,7 @@ detail instance derived from Liu et al. 2017 | High-rank coal (Qinshui basin) | 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -2497,7 +2497,7 @@ detail instance derived from Liu et al. 2017 | High-rank coal (Qinshui basin) | 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -2680,7 +2680,7 @@ detail instance derived from Liu et al. 2017 | High-rank coal (Qinshui basin) | 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -2807,7 +2807,7 @@ detail instance derived from Liu et al. 2017 | High-rank coal (Qinshui basin) | 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -2990,7 +2990,7 @@ detail instance derived from Ma et al. 2017 | Khatyrka CV3 chondrite (metal phas
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -3110,7 +3110,7 @@ detail instance derived from Ma et al. 2017 | Khatyrka CV3 chondrite (metal phas
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -3282,7 +3282,7 @@ detail instance derived from Ma et al. 2017 | Khatyrka CV3 chondrite (metal phas
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -3441,7 +3441,7 @@ detail instance derived from Ma et al. 2017 | Khatyrka CV3 chondrite (metal phas
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -3668,7 +3668,7 @@ detail instance derived from Pascucci et al. 2026 | NWA 7317 CR6 chondrite | BSE
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -3855,7 +3855,7 @@ detail instance derived from Pascucci et al. 2026 | NWA 7317 CR6 chondrite | BSE
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -4125,7 +4125,7 @@ detail instance derived from Pascucci et al. 2026 | NWA 7317 CR6 chondrite | SE 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -4236,7 +4236,7 @@ detail instance derived from Pascucci et al. 2026 | NWA 7317 CR6 chondrite | SE 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -4396,7 +4396,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -4560,7 +4560,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -4794,7 +4794,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -4913,7 +4913,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -5083,7 +5083,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -5202,7 +5202,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -5372,7 +5372,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -5531,7 +5531,7 @@ detail instance derived from Zega et al. 2025 | Bennu asteroid particles (OSIRIS
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -6678,7 +6678,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.SEM-Imaging.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -6697,7 +6697,7 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "nxs": "https://manual.nexusformat.org/classes/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "bios": "https://bioschemas.org/",
     "spdx": "http://spdx.org/rdf/terms#",

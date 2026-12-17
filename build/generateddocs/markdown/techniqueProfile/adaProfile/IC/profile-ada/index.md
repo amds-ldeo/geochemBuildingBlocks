@@ -52,7 +52,7 @@ Mock data for validation and testing.
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -387,6 +387,9 @@ Mock data for validation and testing.
           "cdif:isDelimited": true,
           "cdif:hasPhysicalMapping": [
             {
+              "@type": [
+                "cdif:PhysicalMapping"
+              ],
               "cdif:index": 0,
               "cdif:physicalDataType": "String",
               "cdif:nullSequence": "NA"
@@ -491,7 +494,7 @@ Mock data for validation and testing.
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "prov": "http://www.w3.org/ns/prov#",
       "dcterms": "http://purl.org/dc/terms/"
     },
@@ -499,7 +502,7 @@ Mock data for validation and testing.
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "csvw": "http://www.w3.org/ns/csvw#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -835,6 +838,9 @@ Mock data for validation and testing.
           "cdif:isDelimited": true,
           "cdif:hasPhysicalMapping": [
             {
+              "@type": [
+                "cdif:PhysicalMapping"
+              ],
               "cdif:index": 0,
               "cdif:physicalDataType": "String",
               "cdif:nullSequence": "NA"
@@ -934,7 +940,7 @@ Mock data for validation and testing.
 #### ttl
 ```ttl
 @prefix ada: <https://ada.astromat.org/metadata/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1056,7 +1062,8 @@ ex:adaIC-file-001 a cdi:TabularTextDataSet,
             spdx:algorithm "MD5" ;
             spdx:checksumValue "d41d8cd98f00b204e9800998ecf8427e" ] ;
     ada:componentType "ada:ICTabular" ;
-    cdif:hasPhysicalMapping [ cdif:index 0 ;
+    cdif:hasPhysicalMapping [ a cdif:PhysicalMapping ;
+            cdif:index 0 ;
             cdif:nullSequence "NA" ;
             cdif:physicalDataType "String" ] ;
     cdif:isDelimited true .
@@ -1175,7 +1182,7 @@ allOf:
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   csvw: http://www.w3.org/ns/csvw#
   prov: http://www.w3.org/ns/prov#
   spdx: http://spdx.org/rdf/terms#
@@ -1186,7 +1193,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.adaProfile.IC.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -1203,7 +1210,7 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
     "bios": "https://bioschemas.org/",

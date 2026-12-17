@@ -374,14 +374,7 @@
                     ns1:asWKT "POINT(-110.9558 32.2319)"^^<['geosparql:wktLiteral']> ;
                     ns1:crs <https://example.org/geosparql-crs/schema-location-geosparql-hasGeometry-geosparql-crs> ] ;
             schema1:additionalType <https://www.wikidata.org/wiki/Q483242> ;
-            schema1:alternateName [ a schema1:DefinedTerm ;
-                    schema1:identifier [ a schema1:PropertyValue ;
-                            schema1:propertyID <https://example.org/schema-propertyID/schema-location-schema-alternateName-0-schema-identifier-sch> ;
-                            schema1:url "https://iolite-software.com/" ;
-                            schema1:value "NMNH 111312/444" ] ;
-                    schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
-                    schema1:name "Concord University, Athens, West Virginia, USA" ;
-                    schema1:termCode "xenon" ] ;
+            schema1:alternateName "Concord University, Athens, West Virginia, USA" ;
             schema1:geo [ a schema1:GeoCoordinates ;
                     schema1:latitude 1.5e+01 ;
                     schema1:longitude 1.5e+01 ] ;
@@ -396,7 +389,8 @@
                             schema1:value "NMNH 111312/444" ] ;
                     schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
                     schema1:name "xenon" ;
-                    schema1:termCode "xenon" ] ] ;
+                    schema1:termCode "xenon" ] ;
+            schema1:sameAs "NMNH 111312/444" ] ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
             schema1:description "Laser Ablation Inductively Coupled Plasma Mass Spectrometry" ;
             schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
@@ -441,6 +435,15 @@
             ada:dataType "string" ] ;
     schema1:version "1.0.6" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "analytical precision (1-sigma)" ;
+            dqv:value "Reported per element on secondary standards; see relatedLink publications" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "analytical reproducibility" ;
+            dqv:value "Davis et al. (2017) report reproducibility on spinels PS211, PS212, OC231350, KLB8304" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "detection limit method" ;
+            dqv:value "Sample-individual LOD per Pettke et al. (2012)" ],
+        [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf "oxide production" ;
             dqv:value "ThO/Th ca. 0.7%" ],
         [ a dqv:QualityMeasurement ;
@@ -459,16 +462,7 @@
                             schema1:value "NMNH 111312/444" ] ;
                     schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
                     schema1:name "CU routine tephra glass version 1.0 with 6nA" ;
-                    schema1:termCode "xenon" ] ],
-        [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "analytical precision (1-sigma)" ;
-            dqv:value "Reported per element on secondary standards; see relatedLink publications" ],
-        [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "analytical reproducibility" ;
-            dqv:value "Davis et al. (2017) report reproducibility on spinels PS211, PS212, OC231350, KLB8304" ],
-        [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "detection limit method" ;
-            dqv:value "Sample-individual LOD per Pettke et al. (2012)" ] ;
+                    schema1:termCode "xenon" ] ] ;
     ada:monitoredPropertyTemplate [ ada:defaultMonitoredProperties [ ],
                 [ a schema1:DefinedTerm ;
                     schema1:identifier [ a schema1:PropertyValue ;

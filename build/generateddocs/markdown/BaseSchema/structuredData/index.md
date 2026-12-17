@@ -48,9 +48,9 @@ container, not tabular text).
     "@type": ["cdi:DimensionalDataStructure"],
     "schema:name": "Elemental map cube structure",
     "cdif:hasDataStructureComponent": [
-      {"@type": ["cdi:MeasureComponent"], "cdif:name": ["intensity"]},
-      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByVariable": {"@id": "ex:struct-map-cube-001-var-x"}},
-      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByVariable": {"@id": "ex:struct-map-cube-001-var-y"}}
+      {"@type": ["cdi:MeasureComponent"], "schema:name": "intensity"},
+      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByRepresentedVariable": {"@id": "ex:struct-map-cube-001-var-x"}},
+      {"@type": ["cdi:DimensionComponent"], "cdif:isDefinedByRepresentedVariable": {"@id": "ex:struct-map-cube-001-var-y"}}
     ]
   }
 }
@@ -64,7 +64,7 @@ container, not tabular text).
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/"
     },
     "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/structuredData/context.jsonld"
@@ -91,15 +91,13 @@ container, not tabular text).
         "@type": [
           "cdi:MeasureComponent"
         ],
-        "cdif:name": [
-          "intensity"
-        ]
+        "schema:name": "intensity"
       },
       {
         "@type": [
           "cdi:DimensionComponent"
         ],
-        "cdif:isDefinedByVariable": {
+        "cdif:isDefinedByRepresentedVariable": {
           "@id": "ex:struct-map-cube-001-var-x"
         }
       },
@@ -107,7 +105,7 @@ container, not tabular text).
         "@type": [
           "cdi:DimensionComponent"
         ],
-        "cdif:isDefinedByVariable": {
+        "cdif:isDefinedByRepresentedVariable": {
           "@id": "ex:struct-map-cube-001-var-y"
         }
       }
@@ -119,7 +117,7 @@ container, not tabular text).
 #### ttl
 ```ttl
 @prefix ada: <https://ada.astromat.org/metadata/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix schema1: <http://schema.org/> .
 
@@ -133,12 +131,12 @@ container, not tabular text).
 
 <ex:struct-map-cube-001> a cdi:DimensionalDataStructure ;
     schema1:name "Elemental map cube structure" ;
-    cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-x> ],
+    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
+            schema1:name "intensity" ],
         [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-y> ],
-        [ a cdi:MeasureComponent ;
-            cdif:name "intensity" ] .
+            cdif:isDefinedByRepresentedVariable <ex:struct-map-cube-001-var-x> ],
+        [ a cdi:DimensionComponent ;
+            cdif:isDefinedByRepresentedVariable <ex:struct-map-cube-001-var-y> ] .
 
 
 ```
@@ -178,10 +176,10 @@ properties:
       to a structure declared elsewhere in the document (e.g. shared across parts).
       The abstract cdi:DataStructure was dropped upstream at snapshot-2026-12-08."
     anyOf:
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/objectReference/schema.yaml
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/objectReference/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/isStructuredBy
 required:
 - '@type'
@@ -190,13 +188,13 @@ required:
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   cdif: https://w3id.org/cdif/
 x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.structuredData
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -213,7 +211,7 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "@version": 1.1
   }

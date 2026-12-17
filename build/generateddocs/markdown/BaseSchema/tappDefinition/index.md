@@ -89,7 +89,7 @@ parameters, reagents, and quality measurements.
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "dqv": "http://www.w3.org/ns/dqv#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -751,7 +751,7 @@ parameters, reagents, and quality measurements.
     {
       "ada": "https://ada.astromat.org/metadata/",
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "dqv": "http://www.w3.org/ns/dqv#",
       "prov": "http://www.w3.org/ns/prov#"
@@ -761,7 +761,7 @@ parameters, reagents, and quality measurements.
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "dqv": "http://www.w3.org/ns/dqv#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -1773,7 +1773,7 @@ catalog identifiers and citations. Multiple target materials
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "dqv": "http://www.w3.org/ns/dqv#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -2461,7 +2461,7 @@ catalog identifiers and citations. Multiple target materials
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "dqv": "http://www.w3.org/ns/dqv#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -3510,7 +3510,7 @@ template, and TAPP-level funding/references.
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "dqv": "http://www.w3.org/ns/dqv#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -4191,7 +4191,7 @@ template, and TAPP-level funding/references.
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "dqv": "http://www.w3.org/ns/dqv#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -5269,7 +5269,7 @@ as one.
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "dqv": "http://www.w3.org/ns/dqv#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -5655,24 +5655,10 @@ as one.
       "schema:url": "https://iolite-software.com/"
     },
     "schema:alternateName": [
-      {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "Concord University, Athens, West Virginia, USA",
-        "schema:identifier": {
-          "@type": [
-            "schema:PropertyValue"
-          ],
-          "schema:propertyID": {
-            "@id": "ex:schema-propertyID/schema-location-schema-alternateName-0-schema-identifier-sch"
-          },
-          "schema:value": "NMNH 111312/444",
-          "schema:url": "https://iolite-software.com/"
-        },
-        "schema:inDefinedTermSet": "https://vocab.onegeochemistry.org/techniques",
-        "schema:termCode": "xenon"
-      }
+      "Concord University, Athens, West Virginia, USA"
+    ],
+    "schema:sameAs": [
+      "NMNH 111312/444"
     ],
     "schema:geo": {
       "@type": [
@@ -5715,7 +5701,9 @@ as one.
       "schema:value": "NMNH 111312/444",
       "schema:url": "https://iolite-software.com/"
     },
-    "schema:alternateName": "synthetic schema:alternateName",
+    "schema:alternateName": [
+      "synthetic schema:alternateName"
+    ],
     "schema:affiliation": {
       "@id": "ex:Organization/schema-creator-schema-affiliation",
       "@type": [
@@ -5730,7 +5718,9 @@ as one.
         }
       ],
       "schema:name": "CU routine tephra glass version 1.0 with 6nA",
-      "schema:alternateName": "synthetic schema:alternateName",
+      "schema:alternateName": [
+        "synthetic schema:alternateName"
+      ],
       "schema:description": "4 WDS spectrometers: #1 PET/xenon, #2 RAP/P-10, #3 LIF/xenon, #4 TAP/P-10; flow detectors with polypropylene windows",
       "schema:identifier": {
         "@type": [
@@ -6782,7 +6772,9 @@ as one.
           "schema:value": "NMNH 111312/444",
           "schema:url": "https://iolite-software.com/"
         },
-        "schema:alternateName": "synthetic schema:alternateName",
+        "schema:alternateName": [
+          "synthetic schema:alternateName"
+        ],
         "schema:affiliation": {
           "@id": "ex:Organization/schema-funding-0-schema-funder-schema-affiliation",
           "@type": [
@@ -6797,7 +6789,9 @@ as one.
             }
           ],
           "schema:name": "CU routine tephra glass version 1.0 with 6nA",
-          "schema:alternateName": "synthetic schema:alternateName",
+          "schema:alternateName": [
+            "synthetic schema:alternateName"
+          ],
           "schema:description": "4 WDS spectrometers: #1 PET/xenon, #2 RAP/P-10, #3 LIF/xenon, #4 TAP/P-10; flow detectors with polypropylene windows",
           "schema:identifier": {
             "@type": [
@@ -6866,7 +6860,7 @@ as one.
     {
       "ada": "https://ada.astromat.org/metadata/",
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "dqv": "http://www.w3.org/ns/dqv#",
       "prov": "http://www.w3.org/ns/prov#"
@@ -6876,7 +6870,7 @@ as one.
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "dqv": "http://www.w3.org/ns/dqv#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -7263,24 +7257,10 @@ as one.
       "schema:url": "https://iolite-software.com/"
     },
     "schema:alternateName": [
-      {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "Concord University, Athens, West Virginia, USA",
-        "schema:identifier": {
-          "@type": [
-            "schema:PropertyValue"
-          ],
-          "schema:propertyID": {
-            "@id": "ex:schema-propertyID/schema-location-schema-alternateName-0-schema-identifier-sch"
-          },
-          "schema:value": "NMNH 111312/444",
-          "schema:url": "https://iolite-software.com/"
-        },
-        "schema:inDefinedTermSet": "https://vocab.onegeochemistry.org/techniques",
-        "schema:termCode": "xenon"
-      }
+      "Concord University, Athens, West Virginia, USA"
+    ],
+    "schema:sameAs": [
+      "NMNH 111312/444"
     ],
     "schema:geo": {
       "@type": [
@@ -7323,7 +7303,9 @@ as one.
       "schema:value": "NMNH 111312/444",
       "schema:url": "https://iolite-software.com/"
     },
-    "schema:alternateName": "synthetic schema:alternateName",
+    "schema:alternateName": [
+      "synthetic schema:alternateName"
+    ],
     "schema:affiliation": {
       "@id": "ex:Organization/schema-creator-schema-affiliation",
       "@type": [
@@ -7338,7 +7320,9 @@ as one.
         }
       ],
       "schema:name": "CU routine tephra glass version 1.0 with 6nA",
-      "schema:alternateName": "synthetic schema:alternateName",
+      "schema:alternateName": [
+        "synthetic schema:alternateName"
+      ],
       "schema:description": "4 WDS spectrometers: #1 PET/xenon, #2 RAP/P-10, #3 LIF/xenon, #4 TAP/P-10; flow detectors with polypropylene windows",
       "schema:identifier": {
         "@type": [
@@ -8390,7 +8374,9 @@ as one.
           "schema:value": "NMNH 111312/444",
           "schema:url": "https://iolite-software.com/"
         },
-        "schema:alternateName": "synthetic schema:alternateName",
+        "schema:alternateName": [
+          "synthetic schema:alternateName"
+        ],
         "schema:affiliation": {
           "@id": "ex:Organization/schema-funding-0-schema-funder-schema-affiliation",
           "@type": [
@@ -8405,7 +8391,9 @@ as one.
             }
           ],
           "schema:name": "CU routine tephra glass version 1.0 with 6nA",
-          "schema:alternateName": "synthetic schema:alternateName",
+          "schema:alternateName": [
+            "synthetic schema:alternateName"
+          ],
           "schema:description": "4 WDS spectrometers: #1 PET/xenon, #2 RAP/P-10, #3 LIF/xenon, #4 TAP/P-10; flow detectors with polypropylene windows",
           "schema:identifier": {
             "@type": [
@@ -8844,14 +8832,7 @@ as one.
                     ns1:asWKT "POINT(-110.9558 32.2319)"^^<['geosparql:wktLiteral']> ;
                     ns1:crs <https://example.org/geosparql-crs/schema-location-geosparql-hasGeometry-geosparql-crs> ] ;
             schema1:additionalType <https://www.wikidata.org/wiki/Q483242> ;
-            schema1:alternateName [ a schema1:DefinedTerm ;
-                    schema1:identifier [ a schema1:PropertyValue ;
-                            schema1:propertyID <https://example.org/schema-propertyID/schema-location-schema-alternateName-0-schema-identifier-sch> ;
-                            schema1:url "https://iolite-software.com/" ;
-                            schema1:value "NMNH 111312/444" ] ;
-                    schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
-                    schema1:name "Concord University, Athens, West Virginia, USA" ;
-                    schema1:termCode "xenon" ] ;
+            schema1:alternateName "Concord University, Athens, West Virginia, USA" ;
             schema1:geo [ a schema1:GeoCoordinates ;
                     schema1:latitude 1.5e+01 ;
                     schema1:longitude 1.5e+01 ] ;
@@ -8866,7 +8847,8 @@ as one.
                             schema1:value "NMNH 111312/444" ] ;
                     schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
                     schema1:name "xenon" ;
-                    schema1:termCode "xenon" ] ] ;
+                    schema1:termCode "xenon" ] ;
+            schema1:sameAs "NMNH 111312/444" ] ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
             schema1:description "Laser Ablation Inductively Coupled Plasma Mass Spectrometry" ;
             schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
@@ -8911,6 +8893,15 @@ as one.
             ada:dataType "string" ] ;
     schema1:version "1.0.6" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "analytical precision (1-sigma)" ;
+            dqv:value "Reported per element on secondary standards; see relatedLink publications" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "analytical reproducibility" ;
+            dqv:value "Davis et al. (2017) report reproducibility on spinels PS211, PS212, OC231350, KLB8304" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "detection limit method" ;
+            dqv:value "Sample-individual LOD per Pettke et al. (2012)" ],
+        [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf "oxide production" ;
             dqv:value "ThO/Th ca. 0.7%" ],
         [ a dqv:QualityMeasurement ;
@@ -8929,16 +8920,7 @@ as one.
                             schema1:value "NMNH 111312/444" ] ;
                     schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
                     schema1:name "CU routine tephra glass version 1.0 with 6nA" ;
-                    schema1:termCode "xenon" ] ],
-        [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "analytical precision (1-sigma)" ;
-            dqv:value "Reported per element on secondary standards; see relatedLink publications" ],
-        [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "analytical reproducibility" ;
-            dqv:value "Davis et al. (2017) report reproducibility on spinels PS211, PS212, OC231350, KLB8304" ],
-        [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "detection limit method" ;
-            dqv:value "Sample-individual LOD per Pettke et al. (2012)" ] ;
+                    schema1:termCode "xenon" ] ] ;
     ada:monitoredPropertyTemplate [ ada:defaultMonitoredProperties [ ],
                 [ a schema1:DefinedTerm ;
                     schema1:identifier [ a schema1:PropertyValue ;
@@ -9282,7 +9264,7 @@ properties:
       ada:
         const: https://ada.astromat.org/metadata/
       cdi:
-        const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+        const: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
       bios:
         const: https://bioschemas.org/
       dqv:
@@ -9336,7 +9318,7 @@ properties:
     description: DOI or other persistent ID for this method definition.
     anyOf:
     - type: string
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/identifier/schema.yaml
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/identifier/schema.yaml
     x-jsonld-id: http://schema.org/identifier
   schema:description:
     type: string
@@ -9367,7 +9349,7 @@ properties:
       with it widened, the conversion probe goes from 344/345 to 345/345.'
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-jsonld-id: http://schema.org/additionalType
   schema:measurementTechnique:
     title: Technique
@@ -9375,7 +9357,7 @@ properties:
       from a controlled vocabulary of techniques.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/definedTerm/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/definedTerm/schema.yaml
     x-jsonld-id: http://schema.org/measurementTechnique
   schema:object:
     description: Target material(s) this method is designed to analyse (e.g. silicate
@@ -9411,7 +9393,7 @@ properties:
               to the record-side shape in geochemBaseProfile.'
             type: array
             items:
-              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
             allOf:
             - contains:
                 anyOf:
@@ -9497,8 +9479,8 @@ properties:
       because those two blocks are general-purpose CDIF blocks with five other consumers,
       and this meaning is specific to a TAPP definition.'
     anyOf:
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/person/schema.yaml
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/organization/schema.yaml
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/person/schema.yaml
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/organization/schema.yaml
     - type: object
       required:
       - '@id'
@@ -9997,13 +9979,13 @@ properties:
     description: Publications, Zenodo records, or other references reports describing
       or evaluating this method.
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/labeledLink/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/labeledLink/schema.yaml
     x-jsonld-id: http://schema.org/relatedLink
   schema:funding:
     title: Funding Source
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/monetaryGrant/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/monetaryGrant/schema.yaml
     x-jsonld-id: http://schema.org/funding
   schema:license:
     title: Method License
@@ -10187,7 +10169,7 @@ $defs:
           serialization, so widening here cannot orphan the sample-preparation requirement.
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       schema:instrument:
         description: 'The instruments, computational tools and reagents used in this
@@ -10344,7 +10326,7 @@ $defs:
               format: uri
           required:
           - '@id'
-        - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/labeledLink/schema.yaml
+        - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/labeledLink/schema.yaml
         - type: object
           additionalProperties: false
           description: Inline schema:DefinedTermSet listing the allowed values as
@@ -10588,7 +10570,7 @@ $defs:
               format: uri
           required:
           - '@id'
-        - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/labeledLink/schema.yaml
+        - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/labeledLink/schema.yaml
         - type: object
           additionalProperties: false
           description: Inline schema:DefinedTermSet listing the allowed values as
@@ -11030,7 +11012,7 @@ $defs:
         description: 'Carries the software kind term, {"@id": "https://www.wikidata.org/entity/Q7397"}.'
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       ada:toolRole:
         type: string
@@ -11090,7 +11072,7 @@ $defs:
                 type: string
               minItems: 1
             schema:propertyID:
-              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
               x-jsonld-id: http://schema.org/propertyID
             schema:value:
               type: string
@@ -11121,7 +11103,7 @@ $defs:
         description: 'Carries the reagent kind term, {"@id": "https://www.wikidata.org/entity/Q2356542"}.'
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       ada:reagentRole:
         type: string
@@ -11192,7 +11174,7 @@ $defs:
       ...AnalyticalPrecisionAndAssessmentMethod spellings -- which is two facts in
       one field. The value belongs in dqv:value and the method beside it.'
     allOf:
-    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/qualityProperties/qualityMeasure/schema.yaml
+    - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/qualityProperties/qualityMeasure/schema.yaml
     - type: object
       properties:
         ada:confidenceLevel:
@@ -11241,12 +11223,12 @@ $defs:
           type: integer
           x-jsonld-id: https://ada.astromat.org/metadata/numberOfReplicates
   DefinedTerm:
-    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/definedTerm/schema.yaml
+    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/definedTerm/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
   prov: http://www.w3.org/ns/prov#
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   bios: https://bioschemas.org/
   nxs: https://manual.nexusformat.org/classes/
   dqv: http://www.w3.org/ns/dqv#
@@ -11255,7 +11237,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.tappDefinition
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.3'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -11273,7 +11255,7 @@ Links to the schema:
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "prov": "http://www.w3.org/ns/prov#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "nxs": "https://manual.nexusformat.org/classes/",
     "dqv": "http://www.w3.org/ns/dqv#",

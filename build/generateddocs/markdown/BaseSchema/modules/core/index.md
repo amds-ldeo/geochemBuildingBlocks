@@ -1298,7 +1298,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.modules.core
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 

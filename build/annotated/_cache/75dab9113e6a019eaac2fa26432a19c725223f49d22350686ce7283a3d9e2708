@@ -3,7 +3,7 @@
   "name": "CDIF Building Blocks repository",
   "abstract": "Repository assembling building block for CDIF metadata and profiles, using OGC building block patterns 2025-10-20\n",
   "description": "Includes a set of property modules implementing various metadata content requirements form the CDIF Discovery profile using schema.org entities and properties. \n",
-  "modified": "2026-12-14T18:21:37.463766",
+  "modified": "2026-12-17T03:48:45.090780",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "c485443d20bfa21ee56af00d6f336a0d2a745902",
@@ -143,7 +143,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -260,7 +260,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-09",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -632,7 +632,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-09",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -696,7 +696,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-07",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -753,7 +753,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-07",
+      "dateOfLastChange": "2026-12-16",
       "link": "",
       "sources": [
         {
@@ -814,7 +814,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-08",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -875,7 +875,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "sources": [
         {
@@ -1012,7 +1012,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -1073,7 +1073,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -1205,7 +1205,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "sources": [
         {
@@ -1415,13 +1415,13 @@
       "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm",
       "$schema": "metaschema.yaml",
       "name": "CDIF Concept or Term",
-      "abstract": "Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline cdif:Concept. Replaces the duplicate 'cdifConceptOrTerm' $defs that previously appeared in cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifReference, cdifPhysicalMapping, cdifStatistics, cdifOpenApi, cdifCore, and cdifDiscovery.",
+      "abstract": "Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline skos:Concept.",
       "status": "under-development",
       "dateTimeAddition": "2026-06-05T00:00:00Z",
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "sources": [
         {
@@ -1500,7 +1500,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -1562,13 +1562,13 @@
       "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
       "$schema": "metaschema.yaml",
       "name": "CDIF Concept or Term or String",
-      "abstract": "Shared union shape for a CDIF property that accepts either a controlled-vocabulary value (SKOS concept @id-ref, schema:DefinedTerm, or inline cdif:Concept — the cdifConceptOrTerm union) OR a plain string label. Consolidates 22 previously-inline 'anyOf: [string, cdifConceptOrTerm]' (and 2 'anyOf: [string, DefinedTerm]') sites across cdifCore, cdifDiscovery, cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifStatistics, cdifReference, cdifOpenApi, plus schemaorgProperties/agentInRole (roleName) and schemaorgProperties/organization (additionalType items).",
+      "abstract": "Shared union shape for a CDIF property that accepts either a controlled-vocabulary value (SKOS concept @id-ref, schema:DefinedTerm, or inline skos:Concept — the cdifConceptOrTerm union) OR a plain string label.",
       "status": "under-development",
       "dateTimeAddition": "2026-07-03T00:00:00Z",
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-07",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "sources": [
         {
@@ -1641,7 +1641,7 @@
       "isTypeLibrary": true,
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -1731,7 +1731,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-09",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -1799,13 +1799,13 @@
       "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStatistics",
       "$schema": "metaschema.yaml",
       "name": "CDIF Statistics",
-      "abstract": "Profile of DDI-CDI Statistics, StatisticsCollection, Statistic, CategoryStatistics, and Category. A Statistics node bundles one or more Statistic value objects (mean, count, median, etc.) optionally weighted by an InstanceVariable and optionally broken down by Category via CategoryStatistics. A StatisticsCollection groups multiple Statistics nodes and records the InstanceVariables they index. Composes building block: cdifInstanceVariable (cdifDataType).",
+      "abstract": "Profile of DDI-CDI Statistics, StatisticsCollection, Statistic, CategoryStatistics, and Category. A Statistics node bundles one or more Statistic value objects (mean, count, median, etc.) optionally weighted by an InstanceVariable. A CategoryStatistics is a Statistics for one category, named by cdif:for. A StatisticsCollection groups Statistics and CategoryStatistics nodes and records the InstanceVariables they index. Composes building block: cdifInstanceVariable (cdifDataType).",
       "status": "under-development",
       "dateTimeAddition": "2026-05-13T00:00:00Z",
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -1881,7 +1881,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -1954,7 +1954,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -2025,7 +2025,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -2091,13 +2091,13 @@
       "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.labeledLink",
       "$schema": "metaschema.yaml",
       "name": "Labeled Link",
-      "abstract": "Schema for a labeled link, implemented as a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface for a link that expresses a typed relationship. Absorbed the cdifDataType/cdifReference block on 2026-09-23, which was this schema plus exactly these two optional properties. Defines properties: @type, schema:name, schema:description, schema:url, dcat:hadRole, dcterms:relation. Uses building blocks: cdifConceptOrTermOrString (cdifDataType).",
+      "abstract": "Schema for a labeled link, implemented as a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface for a link that expresses a typed relationship. Defines properties: @type, schema:name, schema:description, schema:url, dcat:hadRole, dcterms:relation. Uses building blocks: cdifConceptOrTermOrString (cdifDataType).",
       "status": "under-development",
       "dateTimeAddition": "2025-10-21T00:00:00Z",
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "sources": [
         {
           "title": "schema.org",
@@ -2171,7 +2171,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "sources": [
         {
           "title": "schema.org LinkRole",
@@ -2244,7 +2244,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "sources": [
         {
           "title": "schema.org",
@@ -2315,7 +2315,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -2387,7 +2387,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "sources": [
         {
@@ -2456,7 +2456,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-09",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -2529,7 +2529,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -2603,7 +2603,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -2679,7 +2679,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "sources": [
         {
           "title": "OpenAPI Specification 3.1 schema",
@@ -2764,7 +2764,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-03",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -2840,7 +2840,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -2915,7 +2915,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -3003,7 +3003,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -3078,7 +3078,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -3156,7 +3156,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -3234,7 +3234,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -3317,7 +3317,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.2",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "sources": [
         {
@@ -3406,7 +3406,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -3490,7 +3490,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.2",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "sources": [
         {
           "title": "CDIF book",
@@ -3568,7 +3568,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -3657,7 +3657,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -3742,7 +3742,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -3825,7 +3825,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -3904,7 +3904,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -3983,7 +3983,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -4066,7 +4066,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.2",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -4152,7 +4152,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -4251,7 +4251,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -4338,7 +4338,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.2",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -4440,13 +4440,13 @@
       "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifManifest",
       "$schema": "metaschema.yaml",
       "name": "CDIF Manifest",
-      "abstract": "Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload). (Merged from the previous cdifArchive building block, which only published the archive $defs.)",
+      "abstract": "Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload).",
       "status": "under-development",
       "dateTimeAddition": "2026-03-14T00:00:00Z",
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -4556,7 +4556,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "sources": [
         {
@@ -4629,130 +4629,6 @@
       "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/niaidProperties/niaidMonetaryGrant/resolvedSchema.json"
     },
     {
-      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
-      "$schema": "metaschema.yaml",
-      "name": "CDIF Core metadata",
-      "abstract": "Core properties for CDIF metadata, applicable to any resource type. Required properties: @id, @type, schema:name, schema:identifier, schema:dateModified, schema:conditionsOfAccess or schema:license, schema:url or schema:distribution, schema:subjectOf. Optional core properties: schema:description, schema:additionalType, schema:sameAs, schema:version, schema:inLanguage, schema:datePublished, schema:relatedLink, schema:publishingPrinciples, schema:keywords, schema:creator, schema:contributor, schema:publisher, schema:provider, schema:funding, prov:wasGeneratedBy, prov:wasDerivedFrom. Uses building blocks: labeledLink, identifier, definedTerm, dataDownload, webAPI, person, organization, agentInRole, funder, generatedBy, derivedFrom, cdifCatalogRecord.",
-      "highlighted": true,
-      "status": "under-development",
-      "dateTimeAddition": "2025-10-23T00:00:00Z",
-      "itemClass": "schema",
-      "register": "cdif-building-block-register",
-      "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
-      "sources": [
-        {
-          "title": "schema.org",
-          "link": "https://schema.org/Dataset"
-        },
-        {
-          "title": "Cross Domain Interoperability Framework Discovery Profile",
-          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/discovery.html"
-        }
-      ],
-      "maturity": "draft",
-      "scope": "unstable",
-      "tags": [
-        "templates"
-      ],
-      "shaclShapes": {
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.identifier": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.organization": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
-        ],
-        "cdif.bbr.metadata.skosProperties.skosConcept": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.person": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.derivedFrom": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.generatedBy": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.action": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
-        ]
-      },
-      "dependsOn": [
-        "bblocks://cdif.bbr.metadata.cdifDataType.cdifCatalogRecord",
-        "bblocks://cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm",
-        "bblocks://cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
-        "bblocks://cdif.bbr.metadata.cdifDataType.objectReference",
-        "bblocks://cdif.bbr.metadata.provProperties.derivedFrom",
-        "bblocks://cdif.bbr.metadata.provProperties.generatedBy",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.agentInRole",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.dataDownload",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.identifier",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.labeledLink",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.linkRole",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.monetaryGrant",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.organization",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.person",
-        "bblocks://cdif.bbr.metadata.schemaorgProperties.webAPI"
-      ],
-      "license": {
-        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
-      },
-      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/context.jsonld",
-      "schema": {
-        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml",
-        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.json"
-      },
-      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/schema.yaml",
-      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/context.jsonld",
-      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/resolvedProperties.json",
-      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifProfile/cdifCore/",
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifProfile/cdifCore/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifProfile/cdifCore/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifProfile.cdifCore"
-        }
-      },
-      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/resolvedSchema.json"
-    },
-    {
       "itemIdentifier": "cdif.bbr.metadata.odrlProperties.odrlPolicy",
       "$schema": "metaschema.yaml",
       "name": "ODRL Policy",
@@ -4762,7 +4638,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -4862,7 +4738,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -4951,7 +4827,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -5065,7 +4941,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -5178,7 +5054,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -5271,7 +5147,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "sources": [
         {
@@ -5357,132 +5233,6 @@
       "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/niaidProperties/niaidDataset/resolvedSchema.json"
     },
     {
-      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery",
-      "$schema": "metaschema.yaml",
-      "name": "CDIF discovery metadata",
-      "abstract": "CDIF Discovery profile composing cdifCore with discovery-oriented properties: measurement technique, variables measured, spatial and temporal coverage, quality measurements. Declares conformance to cdif/core/1.0/ and cdif/discovery/1.0/.",
-      "highlighted": true,
-      "status": "under-development",
-      "dateTimeAddition": "2025-10-24T00:00:00Z",
-      "itemClass": "schema",
-      "register": "cdif-building-block-register",
-      "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
-      "link": "https://github.com/opengeospatial/bblock-template",
-      "sources": [
-        {
-          "title": "CDIF book",
-          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#schema-org-implementation-of-cdif-metadata"
-        }
-      ],
-      "maturity": "draft",
-      "scope": "unstable",
-      "tags": [
-        "templates"
-      ],
-      "shaclShapes": {
-        "cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.identifier": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.organization": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
-        ],
-        "cdif.bbr.metadata.skosProperties.skosConcept": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.person": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.derivedFrom": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.generatedBy": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.action": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDiscovery/rules.shacl"
-        ],
-        "cdif.bbr.metadata.qualityProperties.qualityMeasure": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityMeasure/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.spatialExtent": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/spatialExtent/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.temporalExtent": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/temporalExtent/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.variableMeasured": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/variableMeasured/rules.shacl"
-        ]
-      },
-      "dependsOn": [
-        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
-        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery"
-      ],
-      "license": {
-        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
-      },
-      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/context.jsonld",
-      "schema": {
-        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/schema.yaml",
-        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/schema.json"
-      },
-      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/schema.yaml",
-      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/context.jsonld",
-      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/resolvedProperties.json",
-      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/",
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery"
-        }
-      },
-      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/resolvedSchema.json"
-    },
-    {
       "itemIdentifier": "cdif.bbr.metadata.odrlProperties.odrlOffer",
       "$schema": "metaschema.yaml",
       "name": "ODRL Offer",
@@ -5492,7 +5242,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -5597,7 +5347,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -5693,7 +5443,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "sources": [
         {
@@ -5808,7 +5558,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -5910,7 +5660,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -6019,125 +5769,6 @@
       "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/xasProperties/xasGeneratedBy/resolvedSchema.json"
     },
     {
-      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID",
-      "$schema": "metaschema.yaml",
-      "name": "CDIF NIAID profile",
-      "abstract": "Document-level CDIF profile for dataset records from the NIAID Data Discovery Portal: composes cdifCore with niaidDataset. Records that also carry discovery content claim and are validated against cdifDiscovery separately. Conformance URI https://w3id.org/cdif/niaid/1.0.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-11-07T00:00:00Z",
-      "itemClass": "schema",
-      "register": "cdif-building-block-register",
-      "version": "1.0",
-      "dateOfLastChange": "2026-12-14",
-      "link": "https://w3id.org/cdif/niaid/1.0",
-      "sources": [
-        {
-          "title": "CDIF book",
-          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/"
-        },
-        {
-          "title": "NIAID Data Discovery Portal",
-          "link": "https://data.niaid.nih.gov/"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "profile",
-        "composite",
-        "NIAID"
-      ],
-      "shaclShapes": {
-        "cdif.bbr.metadata.niaidProperties.niaidDataset": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/niaidProperties/niaidDataset/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.identifier": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
-        ],
-        "cdif.bbr.metadata.skosProperties.skosConcept": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
-        ],
-        "cdif.bbr.metadata.niaidProperties.niaidDefinedTerm": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/niaidProperties/niaidDefinedTerm/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.organization": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.person": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.derivedFrom": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.generatedBy": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.action": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
-        ]
-      },
-      "dependsOn": [
-        "bblocks://cdif.bbr.metadata.niaidProperties.niaidDataset",
-        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifCore"
-      ],
-      "license": {
-        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
-      },
-      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/context.jsonld",
-      "schema": {
-        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema.yaml",
-        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema.json"
-      },
-      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/schema.yaml",
-      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/context.jsonld",
-      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/resolvedProperties.json",
-      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/",
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID"
-        }
-      },
-      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/resolvedSchema.json"
-    },
-    {
       "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifAccess",
       "$schema": "metaschema.yaml",
       "name": "CDIF Access",
@@ -6147,7 +5778,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-17",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -6238,6 +5869,152 @@
       "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifAccess/resolvedSchema.json"
     },
     {
+      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
+      "$schema": "metaschema.yaml",
+      "name": "CDIF Core metadata",
+      "abstract": "Core properties for CDIF metadata, applicable to any resource type. Required properties: @id, @type, schema:name, schema:identifier, schema:dateModified, schema:conditionsOfAccess or schema:license, schema:url or schema:distribution, schema:subjectOf. Optional core properties: schema:description, schema:additionalType, schema:sameAs, schema:version, schema:inLanguage, schema:datePublished, schema:relatedLink, schema:publishingPrinciples, schema:keywords, schema:creator, schema:contributor, schema:publisher, schema:provider, schema:funding, prov:wasGeneratedBy, prov:wasDerivedFrom. Uses building blocks: labeledLink, identifier, definedTerm, dataDownload, webAPI, person, organization, agentInRole, funder, generatedBy, derivedFrom, cdifCatalogRecord.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2025-10-23T00:00:00Z",
+      "itemClass": "schema",
+      "register": "cdif-building-block-register",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-17",
+      "sources": [
+        {
+          "title": "schema.org",
+          "link": "https://schema.org/Dataset"
+        },
+        {
+          "title": "Cross Domain Interoperability Framework Discovery Profile",
+          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/discovery.html"
+        }
+      ],
+      "maturity": "draft",
+      "scope": "unstable",
+      "tags": [
+        "templates"
+      ],
+      "shaclShapes": {
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.identifier": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.organization": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
+        ],
+        "cdif.bbr.metadata.skosProperties.skosConcept": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.person": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.derivedFrom": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.generatedBy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.action": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://cdif.bbr.metadata.cdifDataType.cdifCatalogRecord",
+        "bblocks://cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm",
+        "bblocks://cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
+        "bblocks://cdif.bbr.metadata.cdifDataType.objectReference",
+        "bblocks://cdif.bbr.metadata.odrlProperties.odrlOffer",
+        "bblocks://cdif.bbr.metadata.provProperties.derivedFrom",
+        "bblocks://cdif.bbr.metadata.provProperties.generatedBy",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.agentInRole",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.dataDownload",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.identifier",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.labeledLink",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.linkRole",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.monetaryGrant",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.organization",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.person",
+        "bblocks://cdif.bbr.metadata.schemaorgProperties.webAPI"
+      ],
+      "license": {
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
+      },
+      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/context.jsonld",
+      "schema": {
+        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml",
+        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.json"
+      },
+      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/schema.yaml",
+      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/context.jsonld",
+      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/resolvedProperties.json",
+      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifProfile/cdifCore/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifProfile/cdifCore/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifProfile/cdifCore/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifProfile.cdifCore"
+        }
+      },
+      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/resolvedSchema.json"
+    },
+    {
       "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable",
       "$schema": "metaschema.yaml",
       "name": "DDI-CDI Descriptor Variable",
@@ -6247,7 +6024,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -6333,160 +6110,6 @@
       "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifDescriptorVariable/resolvedSchema.json"
     },
     {
-      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription",
-      "$schema": "metaschema.yaml",
-      "name": "CDIF discovery and data description metadata",
-      "highlighted": true,
-      "abstract": "Schema extends data discovery with properties to desribe data structures for tabular and structured (grid, datacube, hierarchialc) datasets",
-      "status": "under-development",
-      "dateTimeAddition": "2026-02-18T00:00:00Z",
-      "itemClass": "schema",
-      "register": "cdif-building-block-register",
-      "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
-      "link": "https://github.com/opengeospatial/bblock-template",
-      "sources": [
-        {
-          "title": "CDIF book",
-          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#schema-org-implementation-of-cdif-metadata"
-        }
-      ],
-      "maturity": "draft",
-      "scope": "unstable",
-      "tags": [
-        "profile, CDIF"
-      ],
-      "shaclShapes": {
-        "cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.identifier": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.organization": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
-        ],
-        "cdif.bbr.metadata.skosProperties.skosConcept": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.person": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.derivedFrom": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
-        ],
-        "cdif.bbr.metadata.provProperties.generatedBy": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.action": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDataDescription/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifInstanceVariable/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifStatistics": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifStatistics/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.variableMeasured": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/variableMeasured/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifKey": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifKey/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifPhysicalMapping/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifTabularTextDataSet/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifValueDomain": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifValueDomain/rules.shacl"
-        ],
-        "cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifEnumerationDomain/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCodelist/rules.shacl"
-        ],
-        "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDiscovery/rules.shacl"
-        ],
-        "cdif.bbr.metadata.qualityProperties.qualityMeasure": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityMeasure/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.spatialExtent": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/spatialExtent/rules.shacl"
-        ],
-        "cdif.bbr.metadata.schemaorgProperties.temporalExtent": [
-          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/temporalExtent/rules.shacl"
-        ]
-      },
-      "dependsOn": [
-        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
-        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription",
-        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery"
-      ],
-      "license": {
-        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
-      },
-      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/context.jsonld",
-      "schema": {
-        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema.yaml",
-        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema.json"
-      },
-      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema.yaml",
-      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/context.jsonld",
-      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/resolvedProperties.json",
-      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/",
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription"
-        }
-      },
-      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/resolvedSchema.json"
-    },
-    {
       "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasCore",
       "$schema": "metaschema.yaml",
       "name": "XAS Core metadata properties",
@@ -6496,7 +6119,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.2",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -6608,6 +6231,468 @@
       "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/xasProperties/xasCore/resolvedSchema.json"
     },
     {
+      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery",
+      "$schema": "metaschema.yaml",
+      "name": "CDIF discovery metadata",
+      "abstract": "CDIF Discovery profile composing cdifCore with discovery-oriented properties: measurement technique, variables measured, spatial and temporal coverage, quality measurements. Declares conformance to cdif/core/1.0/ and cdif/discovery/1.0/.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2025-10-24T00:00:00Z",
+      "itemClass": "schema",
+      "register": "cdif-building-block-register",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-17",
+      "link": "https://github.com/opengeospatial/bblock-template",
+      "sources": [
+        {
+          "title": "CDIF book",
+          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#schema-org-implementation-of-cdif-metadata"
+        }
+      ],
+      "maturity": "draft",
+      "scope": "unstable",
+      "tags": [
+        "templates"
+      ],
+      "shaclShapes": {
+        "cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.identifier": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.organization": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
+        ],
+        "cdif.bbr.metadata.skosProperties.skosConcept": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.person": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.derivedFrom": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.generatedBy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.action": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDiscovery/rules.shacl"
+        ],
+        "cdif.bbr.metadata.qualityProperties.qualityMeasure": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityMeasure/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.spatialExtent": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/spatialExtent/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.temporalExtent": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/temporalExtent/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.variableMeasured": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/variableMeasured/rules.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
+        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery"
+      ],
+      "license": {
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
+      },
+      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/context.jsonld",
+      "schema": {
+        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/schema.yaml",
+        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/schema.json"
+      },
+      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/schema.yaml",
+      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/context.jsonld",
+      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/resolvedProperties.json",
+      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifCompositeProfile/CoreDiscovery/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery"
+        }
+      },
+      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/CoreDiscovery/resolvedSchema.json"
+    },
+    {
+      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription",
+      "$schema": "metaschema.yaml",
+      "name": "CDIF discovery and data description metadata",
+      "highlighted": true,
+      "abstract": "Schema extends data discovery with properties to desribe data structures for tabular and structured (grid, datacube, hierarchialc) datasets",
+      "status": "under-development",
+      "dateTimeAddition": "2026-02-18T00:00:00Z",
+      "itemClass": "schema",
+      "register": "cdif-building-block-register",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-17",
+      "link": "https://github.com/opengeospatial/bblock-template",
+      "sources": [
+        {
+          "title": "CDIF book",
+          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#schema-org-implementation-of-cdif-metadata"
+        }
+      ],
+      "maturity": "draft",
+      "scope": "unstable",
+      "tags": [
+        "profile, CDIF"
+      ],
+      "shaclShapes": {
+        "cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.identifier": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.organization": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
+        ],
+        "cdif.bbr.metadata.skosProperties.skosConcept": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.person": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.derivedFrom": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.generatedBy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.action": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDataDescription/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifInstanceVariable/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifStatistics": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifStatistics/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.variableMeasured": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/variableMeasured/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifKey": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifKey/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifPhysicalMapping/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifTabularTextDataSet/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifValueDomain": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifValueDomain/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifEnumerationDomain/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCodelist/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDiscovery/rules.shacl"
+        ],
+        "cdif.bbr.metadata.qualityProperties.qualityMeasure": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityMeasure/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.spatialExtent": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/spatialExtent/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.temporalExtent": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/temporalExtent/rules.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
+        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription",
+        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery"
+      ],
+      "license": {
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
+      },
+      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/context.jsonld",
+      "schema": {
+        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema.yaml",
+        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema.json"
+      },
+      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema.yaml",
+      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/context.jsonld",
+      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/resolvedProperties.json",
+      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription"
+        }
+      },
+      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/DiscoveryDataDescription/resolvedSchema.json"
+    },
+    {
+      "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID",
+      "$schema": "metaschema.yaml",
+      "name": "CDIF NIAID profile",
+      "abstract": "Document-level CDIF profile for dataset records from the NIAID Data Discovery Portal: composes cdifCore with niaidDataset. Records that also carry discovery content claim and are validated against cdifDiscovery separately. Conformance URI https://w3id.org/cdif/niaid/1.0.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-07T00:00:00Z",
+      "itemClass": "schema",
+      "register": "cdif-building-block-register",
+      "version": "1.0",
+      "dateOfLastChange": "2026-12-17",
+      "link": "https://w3id.org/cdif/niaid/1.0",
+      "sources": [
+        {
+          "title": "CDIF book",
+          "link": "https://cross-domain-interoperability-framework.github.io/cdifbook/"
+        },
+        {
+          "title": "NIAID Data Discovery Portal",
+          "link": "https://data.niaid.nih.gov/"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "profile",
+        "composite",
+        "NIAID"
+      ],
+      "shaclShapes": {
+        "cdif.bbr.metadata.niaidProperties.niaidDataset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/niaidProperties/niaidDataset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.definedTerm": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/definedTerm/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.identifier": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/identifier/rules.shacl"
+        ],
+        "cdif.bbr.metadata.skosProperties.skosConcept": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosConcept/rules.shacl"
+        ],
+        "cdif.bbr.metadata.niaidProperties.niaidDefinedTerm": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/niaidProperties/niaidDefinedTerm/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.monetaryGrant": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.organization": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/organization/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.person": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.profiles.cdifProfile.cdifCore": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/rules.shacl"
+        ],
+        "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifCatalogRecord/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.derivedFrom": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.labeledLink": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/labeledLink/rules.shacl"
+        ],
+        "cdif.bbr.metadata.provProperties.generatedBy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/generatedBy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.agentInRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/agentInRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.dataDownload": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.linkRole": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/linkRole/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.webAPI": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/webAPI/rules.shacl"
+        ],
+        "cdif.bbr.metadata.schemaorgProperties.action": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/action/rules.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://cdif.bbr.metadata.niaidProperties.niaidDataset",
+        "bblocks://cdif.bbr.metadata.profiles.cdifProfile.cdifCore"
+      ],
+      "license": {
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
+      },
+      "ldContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/context.jsonld",
+      "schema": {
+        "application/yaml": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema.yaml",
+        "application/json": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema.json"
+      },
+      "sourceSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/schema.yaml",
+      "sourceLdContext": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/context.jsonld",
+      "resolvedSchemaProperties": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/resolvedProperties.json",
+      "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/markdown/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/generateddocs/json-full/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/bblock/cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID"
+        }
+      },
+      "resolvedSchema": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/profiles/cdifCompositeProfile/cdifNIAID/resolvedSchema.json"
+    },
+    {
       "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent",
       "$schema": "metaschema.yaml",
       "name": "CDIF Data Structure Component",
@@ -6617,7 +6702,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -6733,7 +6818,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-16",
       "link": "https://github.com/usgin/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -6851,7 +6936,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-17",
       "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
       "maturity": "draft",
       "scope": "unstable",
@@ -6891,6 +6976,27 @@
         ],
         "cdif.bbr.metadata.schemaorgProperties.person": [
           "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
         ],
         "cdif.bbr.metadata.provProperties.derivedFrom": [
           "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
@@ -7019,7 +7125,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "0.1",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-17",
       "link": "https://github.com/opengeospatial/bblock-template",
       "sources": [
         {
@@ -7065,6 +7171,27 @@
         ],
         "cdif.bbr.metadata.schemaorgProperties.person": [
           "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
         ],
         "cdif.bbr.metadata.provProperties.derivedFrom": [
           "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
@@ -7214,7 +7341,7 @@
       "itemClass": "schema",
       "register": "cdif-building-block-register",
       "version": "1.2",
-      "dateOfLastChange": "2026-12-14",
+      "dateOfLastChange": "2026-12-17",
       "link": "https://w3id.org/cdif/xasDocument/1.2",
       "sources": [
         {
@@ -7254,6 +7381,27 @@
         ],
         "cdif.bbr.metadata.schemaorgProperties.person": [
           "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/person/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlOffer": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlOffer/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAction": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAction/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlConstraint": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlConstraint/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlPolicy": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlPolicy/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlRule": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlAsset": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/rules.shacl"
+        ],
+        "cdif.bbr.metadata.odrlProperties.odrlParty": [
+          "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlParty/rules.shacl"
         ],
         "cdif.bbr.metadata.provProperties.derivedFrom": [
           "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/provProperties/derivedFrom/rules.shacl"
