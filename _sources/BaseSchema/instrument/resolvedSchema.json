@@ -34,7 +34,7 @@
             "type": "string"
           },
           "minItems": 1,
-          "description": "Must include schema:Product. schema:Thing is allowed but no longer required -- Product is a subclass of Thing, so it adds nothing. May include additional types.",
+          "description": "Must include schema:Product. schema:Thing is allowed but not required -- Product is a subclass of Thing, so it adds nothing. May include additional types.",
           "contains": {
             "const": "schema:Product"
           }
@@ -49,7 +49,7 @@
         },
         "schema:name": {
           "type": "string",
-          "minLength": 3,
+          "minLength": 1,
           "description": "Human-readable name for this instrument."
         },
         "schema:description": {
@@ -80,6 +80,7 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "Landing page URL for this instrument."
         },
         "schema:manufacturer": {
@@ -122,7 +123,7 @@
           ]
         },
         "schema:category": {
-          "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
+          "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.",
           "type": "array",
           "items": {
             "title": "CDIF Concept-or-Term-or-String",
@@ -173,7 +174,7 @@
                             "type": "string"
                           },
                           {
-                            "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                            "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                             "type": "object",
                             "properties": {
                               "@type": {
@@ -216,6 +217,7 @@
                               "schema:url": {
                                 "type": "string",
                                 "format": "uri",
+                                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                 "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                               }
                             },
@@ -244,7 +246,7 @@
                         ]
                       },
                       "schema:inDefinedTermSet": {
-                        "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                        "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                         "anyOf": [
                           {
                             "type": "string"
@@ -402,7 +404,7 @@
                                 "type": "string"
                               },
                               {
-                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                                 "type": "object",
                                 "properties": {
                                   "@type": {
@@ -445,6 +447,7 @@
                                   "schema:url": {
                                     "type": "string",
                                     "format": "uri",
+                                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                     "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                                   }
                                 },
@@ -473,7 +476,7 @@
                             ]
                           },
                           "schema:inDefinedTermSet": {
-                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                             "anyOf": [
                               {
                                 "type": "string"
@@ -661,7 +664,7 @@
                                       "type": "string"
                                     },
                                     {
-                                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                                       "type": "object",
                                       "properties": {
                                         "@type": {
@@ -704,6 +707,7 @@
                                         "schema:url": {
                                           "type": "string",
                                           "format": "uri",
+                                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                           "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                                         }
                                       },
@@ -732,7 +736,7 @@
                                   ]
                                 },
                                 "schema:inDefinedTermSet": {
-                                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                                   "anyOf": [
                                     {
                                       "type": "string"
@@ -867,7 +871,7 @@
                                 "type": "string"
                               },
                               {
-                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                                 "type": "object",
                                 "properties": {
                                   "@type": {
@@ -910,6 +914,7 @@
                                   "schema:url": {
                                     "type": "string",
                                     "format": "uri",
+                                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                     "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                                   }
                                 },
@@ -938,7 +943,7 @@
                             ]
                           },
                           "schema:inDefinedTermSet": {
-                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                             "anyOf": [
                               {
                                 "type": "string"
@@ -1022,6 +1027,7 @@
                   }
                 },
                 "required": [
+                  "@type",
                   "schema:name",
                   "schema:value"
                 ]
@@ -1029,7 +1035,7 @@
               {
                 "type": "object",
                 "title": "additionalProperty PropertyValueSpecification",
-                "description": "A parameter specification (an overridable default) declared on a procedure / plan instrument, typed schema:PropertyValueSpecification; the default sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue), the concrete-value form carried by an analysis-event instrument.\nUntil 2026-10-09 this declared only '@type' and schema:name, so the description named schema:defaultValue as the point of the shape while the schema did not declare it. The object is open, so nothing failed -- 203 entries in geochemBuildingBlocks carried a default that no schema described, and a placement path ending in schema:defaultValue could not be told from a misspelling.\nA domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType and ada:fieldScope on every one of these entries). Those stay out of this block: it is a generic schema.org shape with several consumers, and only the schema.org properties are its to declare.",
+                "description": "A parameter specification (an overridable default) declared on a procedure / plan instrument, typed schema:PropertyValueSpecification; the default sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue), the concrete-value form carried by an analysis-event instrument.\nA domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType and ada:fieldScope on every one of these entries). Those stay out of this block: it is a generic schema.org shape with several consumers, and only the schema.org properties are its to declare.",
                 "properties": {
                   "@type": {
                     "type": "array",
@@ -1053,7 +1059,7 @@
                     "description": "The overridable default this specification carries -- the value that applies unless the analysis overrides it. Left untyped: a default may be a string, a number or a boolean, and which one is a property of the parameter rather than of this shape."
                   },
                   "schema:value": {
-                    "description": "A value fixed by the procedure, where the parameter is NOT overridable. Both keys are declared because both occur: measured across the geochemBuildingBlocks corpus on 2026-10-09, of 369 PropertyValueSpecification entries under schema:instrument, 203 carry schema:defaultValue and 166 carry schema:value. A specification that pins a value rather than defaulting one is still a specification."
+                    "description": "A value fixed by the procedure, where the parameter is NOT overridable. Both keys are declared because both occur. A specification that pins a value rather than defaulting one is still a specification."
                   },
                   "schema:description": {
                     "description": "Guidance text for the parameter, e.g. shown beside a form control.",
@@ -1108,9 +1114,9 @@
         },
         "schema:relatedLink": {
           "type": "array",
-          "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore; before 2026-09-23 this property was a labeled link here and a LinkRole there.",
+          "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore.",
           "items": {
-            "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile (where it lived until 2026-09-23) so that more than one consumer can reuse it. While it was inline in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink as a labeled link instead -- the same property carrying two different shapes depending on which node held it.",
+            "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile so that more than one consumer can reuse it.",
             "type": "object",
             "properties": {
               "@type": {
@@ -1175,7 +1181,7 @@
                                 "type": "string"
                               },
                               {
-                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                                 "type": "object",
                                 "properties": {
                                   "@type": {
@@ -1218,6 +1224,7 @@
                                   "schema:url": {
                                     "type": "string",
                                     "format": "uri",
+                                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                     "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                                   }
                                 },
@@ -1246,7 +1253,7 @@
                             ]
                           },
                           "schema:inDefinedTermSet": {
-                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                             "anyOf": [
                               {
                                 "type": "string"
@@ -1353,14 +1360,15 @@
                   },
                   "schema:url": {
                     "type": "string",
-                    "format": "uri"
+                    "format": "uri",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                   },
                   "schema:encodingFormat": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "description": "registered MIME types are expected; an array of strings since 2026-12-14"
+                    "description": "registered MIME types are expected; an array of strings"
                   }
                 },
                 "required": [
@@ -1517,7 +1525,7 @@
                             "type": "string"
                           },
                           {
-                            "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                            "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                             "type": "object",
                             "properties": {
                               "@type": {
@@ -1560,6 +1568,7 @@
                               "schema:url": {
                                 "type": "string",
                                 "format": "uri",
+                                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                 "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                               }
                             },
@@ -1588,7 +1597,7 @@
                         ]
                       },
                       "schema:inDefinedTermSet": {
-                        "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                        "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                         "anyOf": [
                           {
                             "type": "string"
@@ -1857,7 +1866,7 @@
                   "type": "string"
                 },
                 {
-                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                   "type": "object",
                   "properties": {
                     "@type": {
@@ -1900,6 +1909,7 @@
                     "schema:url": {
                       "type": "string",
                       "format": "uri",
+                      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                       "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                     }
                   },
@@ -1928,7 +1938,7 @@
               ]
             },
             "schema:inDefinedTermSet": {
-              "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+              "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
               "anyOf": [
                 {
                   "type": "string"
@@ -2021,7 +2031,7 @@
       ]
     },
     "Identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
       "type": "object",
       "properties": {
         "@type": {
@@ -2064,6 +2074,7 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
         }
       },
@@ -2096,24 +2107,13 @@
           "type": "string"
         },
         "@type": {
+          "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
           "default": [
             "schema:Organization"
           ],
           "type": "array",
           "items": {
-            "type": "string",
-            "enum": [
-              "schema:Organization",
-              "schema:FundingAgency",
-              "schema:Consortium",
-              "schema:Corporation",
-              "schema:EducationalOrganization",
-              "schema:FundingScheme",
-              "schema:GovernmentOrganization",
-              "schema:NGO",
-              "schema:Project",
-              "schema:ResearchOrganization"
-            ]
+            "type": "string"
           },
           "contains": {
             "const": "schema:Organization"
@@ -2131,7 +2131,7 @@
           "description": "string label for organization that is meaningful for human users"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "description": "other labels by which the organization might be known, as an array of strings.",
           "type": "array",
           "items": {
             "type": "string"
@@ -2145,7 +2145,7 @@
           "description": "identifier for organization",
           "anyOf": [
             {
-              "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+              "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
               "type": "object",
               "properties": {
                 "@type": {
@@ -2188,6 +2188,7 @@
                 "schema:url": {
                   "type": "string",
                   "format": "uri",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                   "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                 }
               },
@@ -2758,7 +2759,7 @@
         },
         "schema:name": {
           "type": "string",
-          "minLength": 3
+          "minLength": 1
         },
         "schema:description": {
           "type": "string"
@@ -2856,7 +2857,7 @@
                                       "type": "string"
                                     },
                                     {
-                                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                                       "type": "object",
                                       "properties": {
                                         "@type": {
@@ -2899,6 +2900,7 @@
                                         "schema:url": {
                                           "type": "string",
                                           "format": "uri",
+                                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                           "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                                         }
                                       },
@@ -2927,7 +2929,7 @@
                                   ]
                                 },
                                 "schema:inDefinedTermSet": {
-                                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                                   "anyOf": [
                                     {
                                       "type": "string"
@@ -3062,7 +3064,7 @@
                                 "type": "string"
                               },
                               {
-                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                                 "type": "object",
                                 "properties": {
                                   "@type": {
@@ -3105,6 +3107,7 @@
                                   "schema:url": {
                                     "type": "string",
                                     "format": "uri",
+                                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                     "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                                   }
                                 },
@@ -3133,7 +3136,7 @@
                             ]
                           },
                           "schema:inDefinedTermSet": {
-                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                             "anyOf": [
                               {
                                 "type": "string"
@@ -3217,6 +3220,7 @@
                   }
                 },
                 "required": [
+                  "@type",
                   "schema:name",
                   "schema:value"
                 ]
@@ -3224,7 +3228,7 @@
               {
                 "type": "object",
                 "title": "additionalProperty PropertyValueSpecification",
-                "description": "A parameter specification (an overridable default) declared on a procedure / plan instrument, typed schema:PropertyValueSpecification; the default sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue), the concrete-value form carried by an analysis-event instrument.\nUntil 2026-10-09 this declared only '@type' and schema:name, so the description named schema:defaultValue as the point of the shape while the schema did not declare it. The object is open, so nothing failed -- 203 entries in geochemBuildingBlocks carried a default that no schema described, and a placement path ending in schema:defaultValue could not be told from a misspelling.\nA domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType and ada:fieldScope on every one of these entries). Those stay out of this block: it is a generic schema.org shape with several consumers, and only the schema.org properties are its to declare.",
+                "description": "A parameter specification (an overridable default) declared on a procedure / plan instrument, typed schema:PropertyValueSpecification; the default sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue), the concrete-value form carried by an analysis-event instrument.\nA domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType and ada:fieldScope on every one of these entries). Those stay out of this block: it is a generic schema.org shape with several consumers, and only the schema.org properties are its to declare.",
                 "properties": {
                   "@type": {
                     "type": "array",
@@ -3248,7 +3252,7 @@
                     "description": "The overridable default this specification carries -- the value that applies unless the analysis overrides it. Left untyped: a default may be a string, a number or a boolean, and which one is a property of the parameter rather than of this shape."
                   },
                   "schema:value": {
-                    "description": "A value fixed by the procedure, where the parameter is NOT overridable. Both keys are declared because both occur: measured across the geochemBuildingBlocks corpus on 2026-10-09, of 369 PropertyValueSpecification entries under schema:instrument, 203 carry schema:defaultValue and 166 carry schema:value. A specification that pins a value rather than defaulting one is still a specification."
+                    "description": "A value fixed by the procedure, where the parameter is NOT overridable. Both keys are declared because both occur. A specification that pins a value rather than defaulting one is still a specification."
                   },
                   "schema:description": {
                     "description": "Guidance text for the parameter, e.g. shown beside a form control.",
@@ -3434,7 +3438,7 @@
               "description": "identifier for person, recommend ORCID",
               "anyOf": [
                 {
-                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                   "type": "object",
                   "properties": {
                     "@type": {
@@ -3477,6 +3481,7 @@
                     "schema:url": {
                       "type": "string",
                       "format": "uri",
+                      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                       "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                     }
                   },
@@ -3508,82 +3513,308 @@
               ]
             },
             "schema:alternateName": {
-              "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+              "description": "other labels by which the person might be known, as an array of strings.",
               "type": "array",
               "items": {
                 "type": "string"
               }
             },
             "schema:affiliation": {
-              "type": "object",
-              "properties": {
-                "@id": {
-                  "type": "string"
-                },
-                "@type": {
-                  "default": [
-                    "schema:Organization"
-                  ],
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "schema:Organization",
-                      "schema:FundingAgency",
-                      "schema:Consortium",
-                      "schema:Corporation",
-                      "schema:EducationalOrganization",
-                      "schema:FundingScheme",
-                      "schema:GovernmentOrganization",
-                      "schema:NGO",
-                      "schema:Project",
-                      "schema:ResearchOrganization"
-                    ]
-                  },
-                  "contains": {
-                    "const": "schema:Organization"
-                  },
-                  "minItems": 1
-                },
-                "schema:additionalType": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/$defs/additionalTypeValue"
-                  }
-                },
-                "schema:name": {
-                  "type": "string",
-                  "description": "string label for organization that is meaningful for human users"
-                },
-                "schema:alternateName": {
-                  "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "schema:description": {
-                  "type": "string",
-                  "description": "additional information about the agent or their relation to the described resource"
-                },
-                "schema:identifier": {
-                  "description": "identifier for organization",
-                  "anyOf": [
-                    {
-                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
-                      "type": "object",
-                      "properties": {
-                        "@type": {
-                          "type": "array",
-                          "items": {
+              "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string"
+                    },
+                    "@type": {
+                      "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+                      "default": [
+                        "schema:Organization"
+                      ],
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "const": "schema:Organization"
+                      },
+                      "minItems": 1
+                    },
+                    "schema:additionalType": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/additionalTypeValue"
+                      }
+                    },
+                    "schema:name": {
+                      "type": "string",
+                      "description": "string label for organization that is meaningful for human users"
+                    },
+                    "schema:alternateName": {
+                      "description": "other labels by which the organization might be known, as an array of strings.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "schema:description": {
+                      "type": "string",
+                      "description": "additional information about the agent or their relation to the described resource"
+                    },
+                    "schema:identifier": {
+                      "description": "identifier for organization",
+                      "anyOf": [
+                        {
+                          "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
+                          "type": "object",
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "contains": {
+                                "const": "schema:PropertyValue"
+                              },
+                              "minItems": 1
+                            },
+                            "schema:propertyID": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "title": "Object Reference",
+                                  "description": "A reference to a node defined elsewhere, by its @id.",
+                                  "type": "object",
+                                  "properties": {
+                                    "@id": {
+                                      "type": "string",
+                                      "description": "resolvable @id of the referenced node"
+                                    }
+                                  },
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ],
+                              "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                            },
+                            "schema:value": {
+                              "type": "string",
+                              "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                            },
+                            "schema:url": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+                              "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                            }
+                          },
+                          "allOf": [
+                            {
+                              "required": [
+                                "@type"
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "required": [
+                                    "schema:value"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "schema:url"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "schema:sameAs": {
+                      "type": "array",
+                      "description": "other identifiers for the organization",
+                      "items": {
+                        "anyOf": [
+                          {
                             "type": "string"
                           },
-                          "contains": {
-                            "const": "schema:PropertyValue"
-                          },
-                          "minItems": 1
+                          {
+                            "title": "Object Reference",
+                            "description": "A reference to a node defined elsewhere, by its @id.",
+                            "type": "object",
+                            "properties": {
+                              "@id": {
+                                "type": "string",
+                                "description": "resolvable @id of the referenced node"
+                              }
+                            },
+                            "required": [
+                              "@id"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "schema:name"
+                          ]
                         },
-                        "schema:propertyID": {
+                        {
+                          "required": [
+                            "schema:identifier"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "type": "string"
+                      },
+                      "@type": {
+                        "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+                        "default": [
+                          "schema:Organization"
+                        ],
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "contains": {
+                          "const": "schema:Organization"
+                        },
+                        "minItems": 1
+                      },
+                      "schema:additionalType": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/additionalTypeValue"
+                        }
+                      },
+                      "schema:name": {
+                        "type": "string",
+                        "description": "string label for organization that is meaningful for human users"
+                      },
+                      "schema:alternateName": {
+                        "description": "other labels by which the organization might be known, as an array of strings.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "schema:description": {
+                        "type": "string",
+                        "description": "additional information about the agent or their relation to the described resource"
+                      },
+                      "schema:identifier": {
+                        "description": "identifier for organization",
+                        "anyOf": [
+                          {
+                            "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "const": "schema:PropertyValue"
+                                },
+                                "minItems": 1
+                              },
+                              "schema:propertyID": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "title": "Object Reference",
+                                    "description": "A reference to a node defined elsewhere, by its @id.",
+                                    "type": "object",
+                                    "properties": {
+                                      "@id": {
+                                        "type": "string",
+                                        "description": "resolvable @id of the referenced node"
+                                      }
+                                    },
+                                    "required": [
+                                      "@id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                              },
+                              "schema:value": {
+                                "type": "string",
+                                "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                              },
+                              "schema:url": {
+                                "type": "string",
+                                "format": "uri",
+                                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+                                "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                              }
+                            },
+                            "allOf": [
+                              {
+                                "required": [
+                                  "@type"
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "schema:value"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "schema:url"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "schema:sameAs": {
+                        "type": "array",
+                        "description": "other identifiers for the organization",
+                        "items": {
                           "anyOf": [
                             {
                               "type": "string"
@@ -3603,99 +3834,38 @@
                               ],
                               "additionalProperties": false
                             }
-                          ],
-                          "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
-                        },
-                        "schema:value": {
-                          "type": "string",
-                          "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
-                        },
-                        "schema:url": {
-                          "type": "string",
-                          "format": "uri",
-                          "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
-                        }
-                      },
-                      "allOf": [
-                        {
-                          "required": [
-                            "@type"
-                          ]
-                        },
-                        {
-                          "anyOf": [
-                            {
-                              "required": [
-                                "schema:value"
-                              ]
-                            },
-                            {
-                              "required": [
-                                "schema:url"
-                              ]
-                            }
                           ]
                         }
-                      ]
+                      }
                     },
-                    {
-                      "type": "string"
-                    }
-                  ]
-                },
-                "schema:sameAs": {
-                  "type": "array",
-                  "description": "other identifiers for the organization",
-                  "items": {
-                    "anyOf": [
+                    "allOf": [
                       {
-                        "type": "string"
+                        "required": [
+                          "@type"
+                        ]
                       },
                       {
-                        "title": "Object Reference",
-                        "description": "A reference to a node defined elsewhere, by its @id.",
-                        "type": "object",
-                        "properties": {
-                          "@id": {
-                            "type": "string",
-                            "description": "resolvable @id of the referenced node"
+                        "anyOf": [
+                          {
+                            "required": [
+                              "schema:name"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "schema:identifier"
+                            ]
                           }
-                        },
-                        "required": [
-                          "@id"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     ]
                   }
                 }
-              },
-              "allOf": [
-                {
-                  "required": [
-                    "@type"
-                  ]
-                },
-                {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "schema:name"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "schema:identifier"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "description": "if affiliation is present, value must be a schema:Organization."
+              ]
             },
             "schema:contactPoint": {
               "type": "object",
-              "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+              "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so email is not required.",
               "properties": {
                 "@type": {
                   "default": [
@@ -3716,7 +3886,8 @@
                 },
                 "schema:url": {
                   "type": "string",
-                  "format": "uri"
+                  "format": "uri",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                 }
               },
               "required": [
@@ -3791,24 +3962,13 @@
               "type": "string"
             },
             "@type": {
+              "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
               "default": [
                 "schema:Organization"
               ],
               "type": "array",
               "items": {
-                "type": "string",
-                "enum": [
-                  "schema:Organization",
-                  "schema:FundingAgency",
-                  "schema:Consortium",
-                  "schema:Corporation",
-                  "schema:EducationalOrganization",
-                  "schema:FundingScheme",
-                  "schema:GovernmentOrganization",
-                  "schema:NGO",
-                  "schema:Project",
-                  "schema:ResearchOrganization"
-                ]
+                "type": "string"
               },
               "contains": {
                 "const": "schema:Organization"
@@ -3826,7 +3986,7 @@
               "description": "string label for organization that is meaningful for human users"
             },
             "schema:alternateName": {
-              "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+              "description": "other labels by which the organization might be known, as an array of strings.",
               "type": "array",
               "items": {
                 "type": "string"
@@ -3840,7 +4000,7 @@
               "description": "identifier for organization",
               "anyOf": [
                 {
-                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                   "type": "object",
                   "properties": {
                     "@type": {
@@ -3883,6 +4043,7 @@
                     "schema:url": {
                       "type": "string",
                       "format": "uri",
+                      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                       "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                     }
                   },

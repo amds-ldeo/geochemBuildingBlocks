@@ -35,7 +35,7 @@ VOCAB = os.path.join(ROOT, "_sources", "registry", "vocab")
 # the 2.0 line. gBB's 2.0 line has no release tag to pin to. See docs/RELEASE_LINES.md, which
 # has the two-parallel-snapshot-lines story, and agents.md.
 CODELIST_SCHEMA = ("https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/"
-                   "metadataBuildingBlocks/refs/tags/snapshot-2026-12-15/"
+                   "metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/"
                    "_sources/profiles/cdifProfile/cdifCodelist/schema.yaml")
 CONTEXT = {"skos": "http://www.w3.org/2004/02/skos/core#",
            "schema": "http://schema.org/",

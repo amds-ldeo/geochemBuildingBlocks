@@ -71,13 +71,14 @@ class Leaf:
 #
 # dqv:isMeasurementOf IS NOT ONE OF THEM, and belongs here only as the reason not to add it.
 # Upstream cdifQualityMeasure made it an array (type: array, minItems: 1, required) at the
-# snapshot-2026-12-15 pin, so adding it here is the obvious mechanical fix and it was briefly
-# made. It is WRONG: the array was an upstream error, confirmed by its author 2026-12-15, and
-# a measurement is of ONE quality measure. gBB therefore keeps the single value and stays red
-# against -12-15 on this one property until a corrected mBB tag restores it -- see
-# docs/RELEASE_LINES.md. Adding the key here would push 542 occurrences across 129 example
-# files into a shape already known to be wrong, and this repo's rule is that the corpus moves
-# first and only toward where the model is actually going.
+# snapshot-2026-12-15 pin, so adding it here was the obvious mechanical fix and it was briefly
+# made. It was WRONG: the array was an upstream error, confirmed by its author 2026-12-15, and
+# a measurement is of ONE quality measure, which is what pairs it with the single dqv:value.
+# snapshot-2026-12-16 restored the single value, so nothing here is red any more -- but DO NOT
+# add the key on the strength of a future pin either. gBB held three gates red for a day rather
+# than push 542 occurrences across 129 example files into a shape already known to be wrong and
+# then push them back, and that was the right trade: see docs/RELEASE_LINES.md. The repo's rule
+# is that the corpus moves first and only toward where the model is actually going.
 ARRAY_VALUED = {"schema:additionalType", "@type"}
 
 

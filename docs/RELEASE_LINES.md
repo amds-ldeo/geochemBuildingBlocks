@@ -19,8 +19,9 @@ was cut.** Read the declared version, never the name:
     snapshot-2026-11-23b                2026-11-23   core/2.0
     snapshot-2026-11-24                 2026-11-24   core/2.0
     snapshot-2026-12-08                 2026-12-08   core/2.0
-    snapshot-2026-12-15                 2026-12-15   core/2.0   <- gBB main's pin
-    origin/main                         2026-12-15   core/2.0
+    snapshot-2026-12-15                 2026-12-15   core/2.0
+    snapshot-2026-12-16                 2026-12-16   core/2.0   <- gBB main's pin
+    origin/main                         2026-12-16   core/2.0
 
 So the `-16*` series is mBB's 1.1 maintenance line and the `-23*`/`-24` series is its 2.0
 line, and the two interleave by date: `snapshot-2026-11-23` was cut on the 21st, BEFORE
@@ -50,24 +51,62 @@ BACK to `cdif:isDefinedByRepresentedVariable`, undoing the rename gBB had adopte
 and `dqv:value` stopped accepting a number. The previous entry in this rule at least had SOME
 version movement to notice. This one has none at all.
 
-**gBB IS DELIBERATELY RED AGAINST `snapshot-2026-12-15` ON ONE PROPERTY, and that is not a bug to
-fix here.** The same pin also made `dqv:isMeasurementOf` an array (`type: array`, `minItems: 1`,
-`required`). That was an UPSTREAM ERROR, confirmed by its author on 2026-12-15: a quality
-measurement is of ONE quality measure, and the property keeps a single value. So:
+**gBB WAS DELIBERATELY RED AGAINST `snapshot-2026-12-15` ON ONE PROPERTY, AND WAITING WAS THE
+FIX.** That pin also made `dqv:isMeasurementOf` an array (`type: array`, `minItems: 1`,
+`required`). It was an UPSTREAM ERROR, confirmed by its author on 2026-12-15: a quality
+measurement is of ONE quality measure, which is what pairs it with the single `dqv:value`. gBB
+held the single value across three gates -- `validate_examples` at 617/658, `validate_counterexamples`
+at 27 of 45 (every one a base example blocked before its mutation, so no constraint had stopped
+biting) and `audit_building_blocks` with zero distinct non-`isMeasurementOf` messages -- rather than
+churn 542 occurrences across 129 example files into a shape already known to be wrong and then
+churn them back. `snapshot-2026-12-16` restored the single value and the hold ended in a pin move.
 
-- gBB keeps the single value. 542 occurrences across 129 example files would otherwise be churned
-  into a shape already known to be wrong, and then churned back.
-- `schema_path_emitter.ARRAY_VALUED` does NOT list the key. The one-line addition there is the
-  obvious mechanical fix, it was briefly made, and the comment in that file now exists to stop the
+Two things that held through it are worth keeping:
+
+- `docs/audit_baseline.json` was NOT accepted while red. Writing a known-temporary failure into a
+  baseline makes the next reader remove it again, and in the window between, the baseline asserts
+  something nobody believes.
+- `schema_path_emitter.ARRAY_VALUED` does NOT list the key. The one-line addition there was the
+  obvious mechanical fix, it was briefly made, and the comment in that file exists to stop the
   next reader re-making it.
-- The resolution is a corrected mBB tag restoring the single value, then a small pin move. It is
-  NOT a relaxation in gBB and NOT a local override of the vendored schema.
 
 The general rule this instance sharpens: **a vendored schema is evidence of what upstream currently
 SAYS, not of what the model MEANS.** When the two disagree, the corpus follows the model and waits
 for the schema to catch up -- the same ordering as "the corpus moves first, then the schema", read
 from the other end. Migrating to a known-wrong shape to turn a gate green is the failure mode, not
 the fix.
+
+**`snapshot-2026-12-15` -> `snapshot-2026-12-16` is the THIRD CONSECUTIVE BUMP WITH NO VERSION
+MOVEMENT, and it reads as a documentation release while carrying real tightenings.** All six
+declared profile versions are byte-identical again. 74 of the 86 vendored files changed, which
+looks alarming, and most of it IS prose: upstream swept dated change-history notes ("until
+2026-12-14", "review G6") out of its descriptions and reworded them as timeless statements. The
+way to tell the difference is to parse both revisions and compare them with `description`, `title`
+and `$comment` STRIPPED -- 27 of the 47 vendored `schema.yaml` are then byte-identical and 20 are
+not. Do that before reading 1,884 diff lines by hand; a line-count diff cannot separate a reworded
+sentence from a new `required` entry.
+
+What the 20 actually carry, in two themes plus three one-offs:
+
+- **`@type` became `required` in nine places**, including two class ROOTS that gBB emits
+  everywhere: `schemaorgProperties/additionalProperty` (now `[@type, schema:name, schema:value]`)
+  and `cdifDataType/cdifPhysicalMapping`. Also `actionResult`, `monetaryGrant`, the
+  `includedInDataCatalog` node, the codelist identifier branch, `action`'s `schema:object`,
+  `schema:target` and `schema:query-input` items, and the manifest's and dataDownload's
+  `schema:height`/`schema:width`.
+- **Every url-ish property gained an absolute-IRI `pattern`** (`^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$`
+  -- a scheme, a colon, no whitespace) at fourteen nodes: `schema:url` on cdifCore, identifier,
+  instrument, codelist, the three `cdifProvActivity` plan types, `person`'s contactPoint and
+  `linkRole`'s target; `schema:contentUrl` on dataDownload and the manifest's resourcePartItem;
+  plus `dcterms:relation`, `time:hasTRS` and `variableMeasured`'s url. A relative path or a bare
+  placeholder in any of those now fails.
+- **`labeledLink` was restructured**: `@type` went from an `anyOf` over `schema:CreativeWork` or
+  `dcat:Relationship` to `contains: schema:CreativeWork`, and `schema:url` moved out of a
+  conditional into unconditional `required`. A `dcat:Relationship`-only link is now rejected.
+- Two RELAXATIONS, which a bump narrative that only looks for tightenings will miss:
+  `schema:name` `minLength` on instruments and instrument components went 3 -> 1, and
+  `organization`'s ten-member `@type` enum was removed outright.
+- `person`'s `schema:affiliation` now also accepts an array.
 
 **`snapshot-2026-11-16b` is therefore the NEWEST 1.1-conformance snapshot**, which is what
 makes it the right pin for gBB's 1.1 line. The compromise this file documents is narrow —

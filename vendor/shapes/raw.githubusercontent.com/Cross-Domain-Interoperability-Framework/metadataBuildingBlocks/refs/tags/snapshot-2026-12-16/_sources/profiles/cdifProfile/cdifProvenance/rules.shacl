@@ -1,0 +1,89 @@
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:          <http://www.w3.org/ns/shacl#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:      <http://schema.org/>.
+@prefix prov:        <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
+
+
+# Provenance building block: datasets declaring provenance/1.0 conformance
+# must have at least one prov:wasGeneratedBy activity.
+
+cdifd:CDIFProvenanceShape
+	a sh:NodeShape ;
+	sh:target [
+	  a sh:SPARQLTarget ;
+    sh:select """
+       PREFIX schema: <http://schema.org/>
+            SELECT ?this
+            WHERE {
+              ?this a schema:Dataset .
+              MINUS {
+                ?this schema:additionalType ?at .
+                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
+              }
+              # Not a file inside a packaged download: the same exclusion as
+              # cdifCore's CDIFDatasetMandatoryShape. A schema:hasPart of a
+              # distribution may be typed schema:Dataset, but it is a component of
+              # the download, not a documented dataset. At any depth, and below a
+              # part typed schema:DataDownload as well.
+              FILTER NOT EXISTS {
+                ?bundle schema:hasPart+ ?this .
+                { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+              }
+              # Not a member dataset of a collection: cdifManifest's CDIFCollectionMemberShape
+              # states what a member needs.
+              FILTER NOT EXISTS {
+                ?coll schema:hasPart ?this .
+                { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+                FILTER NOT EXISTS { ?coll a schema:DataDownload }
+                FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+              }
+            }
+          """ ;
+	] ;
+	sh:property [
+		sh:path prov:wasGeneratedBy ;
+		sh:minCount 1 ;
+		sh:severity sh:Warning ;
+		sh:message "A dataset declaring CDIF provenance conformance should have at least one prov:wasGeneratedBy activity." ;
+	] ;
+	.
+
+# The target is a dataset that USES the profile: it has a prov:wasGeneratedBy
+# activity typed both prov:Activity and schema:Action that carries
+# schema:instrument, schema:object or schema:actionProcess. That is the
+# cdifProvActivity form, and the presence test detect_conformance uses for
+# provenance; the minimal prov:Activity with prov:used belongs to cdifCore and
+# does not select. A dataset with no such activity is not told to declare a
+# profile it does not use. The JSON Schema still pins the URI for a record
+# validated against a composite that includes this module.
+cdifd:CDIFProvenanceConformsToShape a sh:NodeShape ;
+    sh:target [
+      a sh:SPARQLTarget ;
+        sh:select  """
+            PREFIX schema: <http://schema.org/>
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a schema:Dataset ;
+                      schema:additionalType dcat:CatalogRecord .
+                { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+                ?resource a schema:Dataset .
+                ?resource prov:wasGeneratedBy ?activity .
+                ?activity a prov:Activity, schema:Action .
+                { ?activity schema:instrument ?used }
+                UNION { ?activity schema:object ?used }
+                UNION { ?activity schema:actionProcess ?used }
+            }
+        """;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path dcterms:conformsTo ;
+        sh:hasValue <https://w3id.org/cdif/provenance/1.0> ;
+        sh:message "Metadata record must declare conformance to the CDIF provenance profile (https://w3id.org/cdif/provenance/1.0)" ;
+    sh:severity sh:Violation ;
+    ] .

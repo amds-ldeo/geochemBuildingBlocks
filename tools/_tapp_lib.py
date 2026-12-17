@@ -646,7 +646,7 @@ def slugify_term_code(t: str) -> str:
 # gBB's 2.0 line has no release tag to pin to; docs/RELEASE_LINES.md has the two-line story.
 # See the note on CODELIST_SCHEMA in build_instrument_codelist.py and agents.md.
 CODELIST_SCHEMA_URI = ("https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/"
-                       "metadataBuildingBlocks/refs/tags/snapshot-2026-12-15/"
+                       "metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/"
                        "_sources/profiles/cdifProfile/cdifCodelist/schema.yaml")
 CODELIST_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 CODELIST_DATE_MODIFIED = "2026-07-31"

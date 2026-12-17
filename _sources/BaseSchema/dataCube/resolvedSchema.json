@@ -72,7 +72,7 @@
     },
     {
       "title": "Data Cube Type",
-      "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as ada:dataCube and cdi:StructuredDataSet per CDIF 2026 alignment.",
+      "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as cdi:StructuredDataSet per CDIF 2026 alignment.",
       "type": "object",
       "properties": {
         "@type": {
@@ -87,7 +87,7 @@
         "cdif:hasPhysicalMapping": {
           "type": "array",
           "minItems": 1,
-          "description": "Links variables to their physical representation in this dataset. Required, with at least one mapping (review A2, 2026-12-03).",
+          "description": "Links variables to their physical representation in this dataset. Required, with at least one mapping.",
           "items": {
             "allOf": [
               {
@@ -167,6 +167,9 @@
                     "additionalProperties": false
                   }
                 },
+                "required": [
+                  "@type"
+                ],
                 "allOf": [
                   {
                     "if": {
@@ -311,6 +314,9 @@
                           "additionalProperties": false
                         }
                       },
+                      "required": [
+                        "@type"
+                      ],
                       "allOf": [
                         {
                           "if": {
@@ -390,7 +396,7 @@
                               }
                             ]
                           },
-                          "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                          "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                         }
                       }
                     }
@@ -491,6 +497,9 @@
                           "additionalProperties": false
                         }
                       },
+                      "required": [
+                        "@type"
+                      ],
                       "allOf": [
                         {
                           "if": {
@@ -618,7 +627,7 @@
                       "type": "string"
                     },
                     {
-                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
                       "type": "object",
                       "properties": {
                         "@type": {
@@ -661,6 +670,7 @@
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                           "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
                         }
                       },
@@ -689,7 +699,7 @@
                   ]
                 },
                 "schema:inDefinedTermSet": {
-                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
                   "anyOf": [
                     {
                       "type": "string"
