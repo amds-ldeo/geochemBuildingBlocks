@@ -1089,6 +1089,60 @@ its own conformance, ask which check's glob or walk REACHES it; "every per-block
 is the expected answer for anything that is not a block, and that answer is not a gap in one
 check but the absence of any.
 
+## 22. The documented step 1 reported success, and it silently undid module ownership
+
+`CLAUDE.md` lists `bootstrap_schemapaths.py <table.csv>` as **step 1** of "Regenerate a TAPP
+technique from its source table", described as "seed/refresh docs/<wb>.schemapaths.csv (the source
+of truth)". Run on a SETTLED sidecar it prints a clean summary -- `EPMA_TAPP_v96.csv: 72/102
+placed, 0 flagged`, exit 0 -- and quietly rewrites 43 rows it was never asked to touch.
+
+Measured on `EPMA_TAPP_v96` at `90452725de`, with the route table UNCHANGED (so none of this is
+attributable to a new route):
+
+| what it did | rows |
+|---|---|
+| re-routed module-owned blanks to concrete paths | 10 |
+| dropped an authored/inferred `$Dataset` row from a DUAL-HOMED item | 4 |
+| rewrote `Source=authored` to `Source=keyed` | 30+ |
+| total rows lost / gained | 43 / 47 |
+
+Three separate losses, all from one cause. The `if it in keep:` branch treats a keyed route as
+authoritative -- its own comment says so, "the workbook Keyed By is authoritative for template
+families: re-route this row to its canonical path (overriding whatever the sidecar had)" -- and
+the sidecars have deliberately drifted AWAY from the route table since they were seeded:
+
+- **`simplify_sidecars` blanks a row a module covers**, leaving `Schema Path` empty with
+  `Source=module`. The route table knows nothing about module ownership, so it fills the blank
+  back in. That is the exact defect `CLAUDE.md` warns about from the other direction -- "the shared
+  field is defined twice and the technique's copy silently wins on any divergence" -- reached by
+  re-seeding instead of by editing.
+- **A dual-homed row is TWO rows** (a `$MethodDefinition` default and its `$Dataset` counterpart).
+  The branch emits one row per path of the ROUTE, and a route carries one path, so the second home
+  is dropped. `Beam Diameter` lost an AUTHORED
+  `$Dataset.prov:wasGeneratedBy.schema:instrument[...].schema:additionalProperty[...]` placement.
+- **`Source=authored` is the only protection `--reseed` honours**, and a re-route overwrites it
+  with `keyed`. So one unnecessary run makes the NEXT `--reseed` destructive over rows that were
+  safe before it -- the SEM-FIBSEM incident (21 authored paths flattened) re-armed.
+
+Nothing fails. `validate_examples` cannot see it: a module-owned field filled back in is a field
+PRESENT twice, and a lost `$Dataset` home only makes instances smaller, which is more permissively
+valid. `constraint_census` sees a constraint ARRIVE, not a placement decision reversed.
+
+**The tool is an INTAKE tool, not a refresh tool, whatever step 1 calls it.** Its safe use is a
+sidecar that does not exist yet, or one whose workbook version just changed -- and for that second
+case `migrate_sidecar` is the tool, because it carries authored placements forward by Metadata Item.
+To apply a NEW route to settled sidecars, apply it to the rows it was written for and leave every
+other row alone; then prove it, by comparing the sidecar as a SET of (item, path, source) triples
+against the committed version and asserting the only differences are the ones intended. That is how
+the 84 standards rows of tapp#22 were placed: 84 lost, 84 gained, 0 unexpected.
+
+One trap inside the measurement itself. `git show HEAD:<sidecar>` returns the file WITH its
+utf-8-sig BOM -- `schemapath_io.write` writes one deliberately, so Excel reads the superscripts --
+so a `csv.DictReader` over that text sees a first column named `\ufeffMetadata Item` and every
+`row['Metadata Item']` comes back empty. The first comparison run therefore reported **116 lost,
+120 gained, every item blank**: a total-loss signature produced entirely by the reader. Strip the
+BOM, or the measurement you brought to catch silent damage invents some of its own.
+
 ## The common thread
 
 In all of them, the failure was invisible from the outside because the signal said "success". What
@@ -1117,6 +1171,7 @@ exposed each one:
 | 19 | running the tool in the FOREGROUND and reading `$?`, then reading the orchestrator's own exit path before blaming it |
 | 20 | reading the required workflow's `run:` steps instead of a prose list of gates, and asking which OTHER committed baseline the change moves |
 | 21 | running the derivation and diffing its output against the workflow's real steps, then asking which check's glob REACHES a self-declaring file class |
+| 22 | comparing the sidecar as a SET of (item, path, source) against the committed copy -- after stripping the BOM that made the comparison itself report total loss |
 
 None of these needed cleverness. They needed looking at the thing itself instead of the badge on
 top of it.

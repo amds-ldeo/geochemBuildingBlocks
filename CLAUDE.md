@@ -250,7 +250,7 @@ the field. Never hand-edit it; a missing manifest means "compose nothing".
 Regenerate a TAPP technique from its source table (a CSV in the `tapp/` submodule's `Current TAPPs/`) — never hand-edit generated output; fix the table (upstream in amds-ldeo/tapp), the sidecar, or a tool and regenerate:
 
 ```
-python tools/bootstrap_schemapaths.py <table.csv>  # 1. seed/refresh docs/<wb>.schemapaths.csv (the source of truth)
+python tools/bootstrap_schemapaths.py <table.csv>  # 1. SEED a sidecar that does not exist yet -- NOT a refresh (see below)
 python tools/build_tapp.py         <TAPP_NAME>  # 2. registry catalogs + vocab
 python tools/build_pathdriven.py   <TAPP_NAME>  # 3. tapp/ + detail/ schemas from the sidecar
 python tools/build_profile.py      <TAPP_NAME>  # 4. profile/ schema
@@ -258,6 +258,18 @@ python tools/build_tapp_examples.py <TAPP_NAME> # 5. publication-derived example
 python tools/resolve_schema.py --all            # 6. resolve
 python tools/validate_examples.py               # 7. verify
 ```
+
+**STEP 1 IS A SEED, NOT A REFRESH, AND RUNNING IT ON A SETTLED SIDECAR SILENTLY UNDOES MODULE
+OWNERSHIP.** It called itself "seed/refresh ... (the source of truth)" until 2026-12-17. Measured on
+`EPMA_TAPP_v96` with the route table unchanged, one run prints `72/102 placed, 0 flagged` and exit 0
+while rewriting **43 rows nobody asked it to touch**: it fills in 10 blanks that `simplify_sidecars`
+had deliberately emptied because a module owns them (re-creating the double definition where "the
+technique's copy silently wins"), drops the `$Dataset` half of 4 DUAL-HOMED rows because it emits one
+row per route path, and overwrites `Source=authored` with `keyed` on 30+, which re-arms `--reseed`
+over rows that were protected before. No gate sees any of it. Use it on a sidecar that does not
+exist yet; use `migrate_sidecar` when a workbook VERSION changes; and to apply a new route to settled
+sidecars, write the rows it was written for and prove the diff is only those rows, comparing as a SET
+of (item, path, source). `docs/SILENT_SUCCESS.md` #22.
 
 **Step 5 is easy to skip and its omission is silent.** The publication examples (`example<TAPP>-<Pub>.json`, one per column after `Literature Assessment`) are NOT rebuilt by `build_pathdriven`, so a sidecar change moves the schema while they keep the placement they were last generated with. Nothing complains until `validate_examples` runs, and the failure reads as a schema bug rather than a stale artifact — moving `Detection Limit` off `targetSpeciesColumns[]` produced 125 such failures that regeneration alone cleared. `build_tapp_examples` is not a second generator: it reads the workbook's publication columns for CONTENT and calls `schema_path_example_emitter.build_example(tapp, values=...)` -- the same emitter that writes the `-P0` files -- for PLACEMENT.
 
