@@ -77,6 +77,37 @@ STAGES = [
     #   no annotations at all, silently, with every example still green.
     ("instrument-vocab", "ada:vocab/instrumentType + instrumentComponentType from the sidecars",
      False),
+    # adaProduct's schema:additionalType enum, generated from ada:vocab/productType.
+    #
+    # ADDED AS A STAGE 2026-12-17, the last of the four schemes build_vocab_catalog PROTECTS to
+    # become one. Only `apply_componentType_enums.py` remains hand-run, and it CANNOT be a stage:
+    # it reads ADA-AnalyticalMethodsAndAttributes.xlsx from outside the repo, so wiring it would
+    # make the chain depend on a file CI does not have.
+    #
+    # NO UPSTREAM DEPENDENCY, which is what distinguishes it from `instrument-vocab` above.
+    # That stage GENERATES its two schemes from the sidecars, so it must sit after `simplify`.
+    # This one only READS registry/vocab/productType.json, which is AUTHORED -- no tool writes it,
+    # and `vocab` protects it rather than rebuilding it -- so no stage has to precede this.
+    #
+    # BEFORE `resolve` IS THE WHOLE CONSTRAINT, and it is not visible from this file. Nothing in
+    # the chain reads adaProduct/schema.yaml directly: build_pathdriven and build_profile only
+    # EMIT `$ref`s to it, and the "adaProduct's controlled list" remarks in build_profile are
+    # comments recording where its labels came from, not reads. What does read it is resolution --
+    # every technique profile carries `allOf: [$ref ../adaProduct/schema.yaml]`
+    # (_tapp_lib.py:2872), so `resolve` INLINES this enum into all 34 of them, and `mirrors` then
+    # copies the schema to adaProductSchema.json. Run after `resolve`, the stage would leave 34
+    # resolved profiles pinning the PREVIOUS run's product types -- the same one-iteration lag
+    # documented for modules and the example sampler, and just as invisible: a stale enum is a
+    # SUPERSET or a near-miss of the right one, so the examples that should newly fail keep
+    # passing. Anywhere between `simplify` and `resolve` is correct; here, beside the other
+    # vocabulary applier, is where a reader will look for it.
+    #
+    # The enum is a `contains` pin, so it genuinely gates: unlike componentType, which is
+    # annotation-only and needed check_componentType.py written to restore the enforcement, an
+    # unknown product type is rejected at validation time. check_productType.py stays -- it also
+    # checks the examples, which this generator does not touch.
+    ("producttype-enum", "adaProduct's schema:additionalType enum from ada:vocab/productType",
+     False),
     ("pathdriven", "tapp/ and detail/ schemas from the sidecar, per technique", True),
     ("profile-1", "profile/ schema, per technique", True),
     ("resolve", "resolvedSchema.json everywhere", False),
@@ -207,6 +238,10 @@ def main():
         elif stage == "instrument-vocab":
             fail += [(stage, "")] if run(["", os.path.join(TOOLS,
                                           "build_instrument_codelist.py"),
+                                          "--write"], a.dry_run) else []
+        elif stage == "producttype-enum":
+            fail += [(stage, "")] if run(["", os.path.join(TOOLS,
+                                          "apply_productType_enum.py"),
                                           "--write"], a.dry_run) else []
         elif stage == "mirrors":
             fail += [(stage, "")] if run(["", os.path.join(TOOLS, "regenerate_schema_json.py")],
