@@ -601,6 +601,28 @@
       },
       "expect": "maxItems",
       "why": "EPMA's *Map Dimensions* is a `Numeric pair (pixels x pixels)` placed on $Dataset only, so the record side is its ONLY home, and pair_leaf's array branch is what lets a record write the pair as [1024, 768] rather than as prose. This case pins that branch by the one thing only it can produce: `maxItems`. A three-element array is rejected either way -- the point is WHY. With the array branch present the rejection is maxItems; if the value side reverts to anyOf[number, string] (which is what #328 left it as, while the template side already accepted the array) the rejection becomes a type error and this case reports failing-for-the-wrong-reason. That is how a must-fail manifest pins an ACCEPTANCE: no positive example can, because every generated example emits a scalar here, which exercises neither branch -- the gap itself was invisible to 658/658 for exactly that reason."
+    },
+    {
+      "id": "standards-certified-value-column-is-pinned",
+      "example": "_sources/techniqueProfile/geochemProfile/EPMA/tapp/exampleepmaTAPP-Hu2020.json",
+      "mutate": {
+        "op": "set",
+        "pointer": "/ada:standardTemplate/ada:standardColumns/4/schema:valueName",
+        "value": "referenceValueX"
+      },
+      "expect": "'referenceValue' was expected",
+      "why": "The certified-value columns arrived in tapp 2a96259 and are placed on ada:standardColumns by 84 sidecar rows across the 12 composition tables (2026-12-17). A technique narrows ada:standardColumns.items to an anyOf over its OWN generated column defs, so this asserts the referenceValue column is still one of them. Losing the placement is invisible to validate_examples: the sidecar row and the generated example come from the SAME sidecar, so the column would vanish from the schema and from every example together and the corpus would stay green. Note the top-level rejection here is the generic anyOf collapse -- 'is not valid under any of the given schemas' with 23 sub-errors -- so `expect` deliberately names a SUB-error message rather than the surfaced one; see the anyOf-message rule in CLAUDE.md."
+    },
+    {
+      "id": "standards-certified-value-column-id-is-pinned",
+      "example": "_sources/techniqueProfile/geochemProfile/EPMA/tapp/exampleepmaTAPP-Hu2020.json",
+      "mutate": {
+        "op": "set",
+        "pointer": "/ada:standardTemplate/ada:standardColumns/4/@id",
+        "value": "ada:standardColumn/epmaTAPP/notAColumn"
+      },
+      "expect": "'ada:standardColumn/epmaTAPP/referenceValue' was expected",
+      "why": "Each generated column mints a per-TAPP identity, ada:standardColumn/<TAPP>/<name>, which is what lets a certified value be cited from outside the table. This needle is globally unique (1 occurrence), unlike a bare type message: if the referenceValue column were lost from the schema, the pointer at index 4 would address a DIFFERENT column and a generic needle such as \"'number' was expected\" could still match from a neighbouring numeric column, passing for the wrong reason. Pinning the @id makes that impossible."
     }
   ]
 }

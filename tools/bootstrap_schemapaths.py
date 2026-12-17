@@ -237,9 +237,32 @@ def keyed_path(row):
     # A few items are not generic members of their domain: they map onto a first-class property of
     # the sample rather than onto an additionalProperty bag keyed by their own name. Checked before
     # the domain routes so the specific rule wins.
+    _STANDARD_COLUMNS = "$MethodDefinition.ada:standardTemplate.ada:standardColumns[]"
     item_routes = {
         "sample persistent identifier":
             [f"$Dataset.prov:wasGeneratedBy.schema:object[@type='{_ISAMPLE}'].schema:identifier"],
+        # The certified value of a standard, delivered by tapp 2a96259 (tapp#22) and keyed
+        # `standard x reported property` -- the standards table's own key, since a standard has one
+        # accepted value per reported property.
+        #
+        # ITEM-ROUTED RATHER THAN KEY-ROUTED, AND THAT IS THE WHOLE POINT. `standard x reported
+        # property` has TWO legitimate destinations and the key alone cannot choose between them:
+        # a PROPERTY OF THE STANDARD (its accepted value) belongs on the procedure's standards
+        # table, while a MEASUREMENT AGAINST the standard (achieved precision, achieved accuracy)
+        # belongs on the record at
+        # $Dataset.dqv:hasQualityMeasurement[dqv:isMeasurementOf=...].dqv:value. Both are the same
+        # key by design -- tapp Rule 14.1 makes those fields two-level, expected at the procedure
+        # and achieved at the session.
+        #
+        # Measured before writing this: 69 sidecar rows carry that key -- 36 empty (these three
+        # items) and 33 ALREADY PLACED on dqv:hasQualityMeasurement, of which 26 are
+        # Source=authored. A generic `routes` entry would re-route all 33, because the `if it in
+        # keep:` branch below treats a keyed route as authoritative and overrides whatever the
+        # sidecar had, authored included. That is the SEM-FIBSEM failure -- 21 authored paths
+        # flattened -- reached through the route table instead of through --reseed.
+        "reference value": [_STANDARD_COLUMNS],
+        "reference value uncertainty": [_STANDARD_COLUMNS],
+        "reference value uncertainty basis": [_STANDARD_COLUMNS],
     }
     special = item_routes.get(_norm_item(it))
     if special:
@@ -294,6 +317,16 @@ def keyed_path(row):
         # target material is PROCEDURE-side: it is what the procedure declares it can analyse
         # (Basic/Read-Only), and the five electron-beam conditions plus Primary Calibration
         # Standard Name are keyed by it, so the per-material values ride on these rows.
+        # The standards table, delivered by tapp 2a96259 (tapp#22). `defines: standard` is the row
+        # list, `standard` the per-standard column family -- the same definer/column split every
+        # other domain uses. Safe to route generically, unlike `standard x reported property`
+        # above: measured before writing, ALL 48 rows carrying these two keys are empty
+        # (Source=flagged) in all 12 composition sidecars, so an authoritative route has nothing
+        # to override. `Reference Materials` was renamed from `Secondary Reference Materials`,
+        # which is why its old $Dataset placement is gone and only the procedure side survives.
+        "defines: standard": ["$MethodDefinition.ada:standardTemplate.ada:defaultStandards[]"],
+        "standard": [_STANDARD_COLUMNS],
+
         "defines: target material": ["$MethodDefinition.ada:targetMaterialTemplate.ada:defaultTargetMaterials[]"],
         "target material": ["$MethodDefinition.ada:targetMaterialTemplate.ada:targetMaterialColumns[]"],
         # Primary Calibration Standard Name, 12 tables, module-owned by CompositionQC. Same
