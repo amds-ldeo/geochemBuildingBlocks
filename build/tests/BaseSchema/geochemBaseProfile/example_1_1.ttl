@@ -1,6 +1,6 @@
 @prefix ada: <https://ada.astromat.org/metadata/> .
 @prefix bios: <https://bioschemas.org/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -198,11 +198,11 @@ ex:struct-geochem-001 a cdi:DimensionalDataStructure ;
     schema1:description "Dimensional structure: one measure addressed by the analysis it was made in." ;
     schema1:name "Analysis result data structure" ;
     cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable ex:geochemBaseProfile-var-001 ;
-            cdif:name "analysis_id" ],
+            schema1:name "analysis_id" ;
+            cdif:isDefinedByRepresentedVariable ex:geochemBaseProfile-var-001 ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByVariable ex:geochemProduct-var-001 ;
-            cdif:name "concentration" ] .
+            schema1:name "concentration" ;
+            cdif:isDefinedByRepresentedVariable ex:geochemProduct-var-001 ] .
 
 <https://example.org/geochemProduct-example-001/sample/RP-123> a schema1:Thing ;
     schema1:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample>,

@@ -18,7 +18,7 @@ detail instance derived from Zhang et al. 2022 (GCA 323) Iron meteorites Raster 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -310,7 +310,7 @@ detail instance derived from Zhang et al. 2022 (GCA 323) Iron meteorites Raster 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -741,7 +741,7 @@ detail instance derived from Chernonozhkin et al. 2021 (Chem Geol 562) Pallasite
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -1112,7 +1112,7 @@ detail instance derived from Chernonozhkin et al. 2021 (Chem Geol 562) Pallasite
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -1663,7 +1663,7 @@ detail instance derived from Chernonozhkin et al. 2021 (Chem Geol 562) Pallasite
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -2086,7 +2086,7 @@ detail instance derived from Chernonozhkin et al. 2021 (Chem Geol 562) Pallasite
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -2714,7 +2714,7 @@ detail instance derived from Chernonozhkin et al. 2021 (Chem Geol 562) Pallasite
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -3061,7 +3061,7 @@ detail instance derived from Chernonozhkin et al. 2021 (Chem Geol 562) Pallasite
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -3578,7 +3578,7 @@ detail instance derived from Mittlefehldt 2024 Appendix A Pallasite olivine Spot
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -3961,7 +3961,7 @@ detail instance derived from Mittlefehldt 2024 Appendix A Pallasite olivine Spot
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -4525,7 +4525,7 @@ detail instance derived from Navarro et al. 2024 (ACS ESC 8) Iron meteorites Spo
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -4891,7 +4891,7 @@ detail instance derived from Navarro et al. 2024 (ACS ESC 8) Iron meteorites Spo
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -5435,7 +5435,7 @@ detail instance derived from Navarro et al. 2024 (ACS ESC 8) Iron meteorites Ras
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -5779,7 +5779,7 @@ detail instance derived from Navarro et al. 2024 (ACS ESC 8) Iron meteorites Ras
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -7154,7 +7154,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.LA-SF-ICPMS-UPb.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -7173,7 +7173,7 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "nxs": "https://manual.nexusformat.org/classes/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "bios": "https://bioschemas.org/",
     "spdx": "http://spdx.org/rdf/terms#",

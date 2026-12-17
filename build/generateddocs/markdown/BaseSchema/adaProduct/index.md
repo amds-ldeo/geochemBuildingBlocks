@@ -33,7 +33,7 @@ Mock data for validation and testing.
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -466,7 +466,7 @@ Mock data for validation and testing.
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "prov": "http://www.w3.org/ns/prov#",
       "dcterms": "http://purl.org/dc/terms/"
     },
@@ -474,7 +474,7 @@ Mock data for validation and testing.
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "csvw": "http://www.w3.org/ns/csvw#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -903,7 +903,7 @@ Mock data for validation and testing.
 #### ttl
 ```ttl
 @prefix ada: <https://ada.astromat.org/metadata/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1118,7 +1118,7 @@ allOf:
         a JSON-LD IRI reference, which is what CDIF's schemaorgProperties/additionalProperty
         SHACL asks for.
       items:
-        $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+        $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
       schema:inDefinedTermSet: ada:vocab/productType
       contains:
         enum:
@@ -1373,7 +1373,7 @@ $defs:
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   csvw: http://www.w3.org/ns/csvw#
   prov: http://www.w3.org/ns/prov#
   bios: https://bioschemas.org/
@@ -1385,7 +1385,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.adaProduct
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -1402,7 +1402,7 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
     "bios": "https://bioschemas.org/",

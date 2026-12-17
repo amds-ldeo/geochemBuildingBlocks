@@ -18,7 +18,7 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -646,7 +646,7 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -655,7 +655,7 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -1632,7 +1632,7 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -2243,7 +2243,7 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -2252,7 +2252,7 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -3211,7 +3211,7 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -3822,7 +3822,7 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -3831,7 +3831,7 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -4793,7 +4793,7 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -5390,7 +5390,7 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -5399,7 +5399,7 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -6338,7 +6338,7 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -6963,7 +6963,7 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -6972,7 +6972,7 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -7943,7 +7943,7 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -8542,7 +8542,7 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -8551,7 +8551,7 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -9490,7 +9490,7 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -10083,7 +10083,7 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -10092,7 +10092,7 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -11018,7 +11018,7 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -11627,7 +11627,7 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -11636,7 +11636,7 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -12594,7 +12594,7 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -13025,7 +13025,7 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -13034,7 +13034,7 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -13705,7 +13705,7 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -14269,7 +14269,7 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -14278,7 +14278,7 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -15163,7 +15163,7 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -15762,7 +15762,7 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -15771,7 +15771,7 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -16708,7 +16708,7 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -17087,7 +17087,7 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -17096,7 +17096,7 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -17677,7 +17677,7 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -18271,7 +18271,7 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -18280,7 +18280,7 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -19215,7 +19215,7 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -19571,7 +19571,7 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -19580,7 +19580,7 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -20129,7 +20129,7 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -20768,7 +20768,7 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     },
@@ -20777,7 +20777,7 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -24576,7 +24576,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -24594,7 +24594,7 @@ Links to the schema:
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "prov": "http://www.w3.org/ns/prov#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "nxs": "https://manual.nexusformat.org/classes/",
     "dqv": "http://www.w3.org/ns/dqv#",

@@ -57,7 +57,7 @@ their delivery-packaging vocabulary (see adaProduct).
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -252,10 +252,8 @@ their delivery-packaging vocabulary (see adaProduct).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:name": [
-              "concentration"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "concentration",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemProduct-var-001"
             }
           },
@@ -263,10 +261,8 @@ their delivery-packaging vocabulary (see adaProduct).
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:name": [
-              "analysis_id"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "analysis_id",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemProduct-var-001"
             }
           }
@@ -330,14 +326,14 @@ their delivery-packaging vocabulary (see adaProduct).
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "prov": "http://www.w3.org/ns/prov#",
       "dcterms": "http://purl.org/dc/terms/"
     },
     "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemProduct/context.jsonld",
     {
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "csvw": "http://www.w3.org/ns/csvw#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -533,10 +529,8 @@ their delivery-packaging vocabulary (see adaProduct).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:name": [
-              "concentration"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "concentration",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemProduct-var-001"
             }
           },
@@ -544,10 +538,8 @@ their delivery-packaging vocabulary (see adaProduct).
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:name": [
-              "analysis_id"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "analysis_id",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemProduct-var-001"
             }
           }
@@ -605,7 +597,7 @@ their delivery-packaging vocabulary (see adaProduct).
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -699,11 +691,11 @@ ex:struct-geochem-001 a cdi:DimensionalDataStructure ;
     schema1:description "Dimensional structure: one measure addressed by the analysis it was made in." ;
     schema1:name "Analysis result data structure" ;
     cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable ex:geochemProduct-var-001 ;
-            cdif:name "analysis_id" ],
+            schema1:name "analysis_id" ;
+            cdif:isDefinedByRepresentedVariable ex:geochemProduct-var-001 ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByVariable ex:geochemProduct-var-001 ;
-            cdif:name "concentration" ] .
+            schema1:name "concentration" ;
+            cdif:isDefinedByRepresentedVariable ex:geochemProduct-var-001 ] .
 
 ex:geochemProduct-var-001 a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -738,7 +730,7 @@ description: 'Generic schema for JSON-LD metadata documenting an analytical prod
   (componentType) scheme, and delivery-packaging rules.'
 type: object
 allOf:
-- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifCore/schema.yaml
+- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifCore/schema.yaml
 - if:
     anyOf:
     - properties:
@@ -777,7 +769,7 @@ allOf:
       required:
       - schema:distribution
   then:
-    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataDescription/schema.yaml
+    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataDescription/schema.yaml
 - if:
     properties:
       schema:distribution:
@@ -792,13 +784,13 @@ allOf:
           required:
           - '@type'
   then:
-    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifManifest/schema.yaml
-- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifProvenance/schema.yaml
+    $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifManifest/schema.yaml
+- $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifProvenance/schema.yaml
 - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemBaseProfile/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   csvw: http://www.w3.org/ns/csvw#
   prov: http://www.w3.org/ns/prov#
   bios: https://bioschemas.org/
@@ -810,7 +802,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.geochemProduct
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -827,7 +819,7 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
     "bios": "https://bioschemas.org/",

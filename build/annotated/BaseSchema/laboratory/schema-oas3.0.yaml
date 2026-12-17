@@ -1,5 +1,5 @@
 x-defs:
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_spatialExtent_schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_spatialExtent_schema
   : description: 'Spatial Extent description for CDIF discovery profile.  Note required
       prefix declaration for geoSparql ( http://www.opengis.net/ont/geosparql#) and
       OGC simple features (sf: http://www.opengis.net/ont/sf#)'
@@ -20,25 +20,33 @@ x-defs:
           type,laboratory classification, feature type).
         type: array
         items:
-          $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_cdifConceptOrTermOrString_schema/$defs/additionalTypeValue
+          $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTermOrString_schema/$defs/additionalTypeValue
       schema:name:
-        description: A place name for the location, either as a string or a DefinedTerm
-          from a gazetteer.
-        anyOf:
-        - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_spatialExtent_schema/$defs/DefinedTerm
+        description: A place name for the location. A place is a thing in the world,
+          so the name may be a string or a vocabulary value, such as a gazetteer entry
+          (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared
+          cdifConceptOrTermOrString union). Other names go in schema:alternateName,
+          other identifiers in schema:sameAs.
+        allOf:
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTermOrString_schema
       schema:identifier:
         description: Formal identifier for this place (e.g. ROR identifier for a facility).
         anyOf:
         - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_spatialExtent_schema/$defs/Identifier
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_spatialExtent_schema/$defs/Identifier
       schema:alternateName:
-        description: Alternate or abbreviated name(s) for this place.
+        description: Alternate or abbreviated name(s) for this place, as plain strings.
+          An alternate identifier goes in schema:sameAs.
+        type: array
+        items:
+          type: string
+      schema:sameAs:
+        description: other identifiers for the place, e.g. its entries in other gazetteers
         type: array
         items:
           anyOf:
           - type: string
-          - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_spatialExtent_schema/$defs/DefinedTerm
+          - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
       schema:geo:
         description: Either a bounding box or a point location.
         anyOf:
@@ -191,13 +199,11 @@ x-defs:
     - required:
       - geosparql:hasGeometry
     $defs:
-      DefinedTerm:
-        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_definedTerm_schema
       Identifier:
-        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_identifier_schema
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/spatialExtent/schema.yaml
+        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_identifier_schema
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/spatialExtent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_cdifConceptOrTermOrString_schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTermOrString_schema
   : title: CDIF Concept-or-Term-or-String
     description: Shared shape for a CDIF property that carries either a controlled-vocabulary
       value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref,
@@ -205,23 +211,103 @@ x-defs:
       used for legacy or single-word labels not yet bound to a vocabulary.
     anyOf:
     - type: string
-    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_cdifConceptOrTerm_schema
+    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTerm_schema
     $defs:
       additionalTypeValue:
         description: A schema:additionalType value. As the union above, except that
           an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.
         anyOf:
         - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_definedTerm_schema
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_definedTerm_schema
         - allOf:
-          - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/Concept
+          - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/Concept
           - type: object
             required:
             - '@id'
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_definedTerm_schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
+  : title: Object Reference
+    description: A reference to a node defined elsewhere, by its @id.
+    type: object
+    properties:
+      '@id':
+        type: string
+        description: resolvable @id of the referenced node
+    required:
+    - '@id'
+    additionalProperties: false
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/objectReference/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_identifier_schema
+  : description: 'Properties for a schema.org identifier (schema:PropertyValue pattern).
+
+      **Union-type policy:** In CDIF profile UML models an attribute typed as
+
+      schema:Identifier / schema:PropertyValue is represented by a single attribute
+
+      of that class type. This block is the schema:PropertyValue object: @type and
+
+      schema:value or schema:url are required. A plain string is accepted only where
+
+      the using schema adds its own string branch, as cdifCore does for the
+
+      Dataset''s schema:identifier.
+
+      '
+    type: object
+    properties:
+      '@type':
+        type: array
+        items:
+          type: string
+        contains:
+          enum:
+          - schema:PropertyValue
+        minItems: 1
+      schema:propertyID:
+        anyOf:
+        - type: string
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
+        description: In this context for the schema:PropertyValue, this field is an
+          identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/
+          for interoperability. URI-shape values MUST be serialized as JSON-LD IRI
+          references ({"@id":"..."}) so they participate in RDF entailment; free-label
+          strings remain valid as strings.
+      schema:value:
+        type: string
+        description: the identifier string. E.g. 10.5066/F7VX0DMQ
+      schema:url:
+        type: string
+        format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
+        description: 'web-resolveable string for the identifier; host name part is
+          location of a resolver that will return some representation for the given
+          identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ '
+    allOf:
+    - required:
+      - '@type'
+    - anyOf:
+      - required:
+        - schema:value
+      - required:
+        - schema:url
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/identifier/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTerm_schema
+  : description: A SKOS concept identified by URI, a schema:DefinedTerm, or an inline
+      cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary
+      reference or an inline concept definition.
+    anyOf:
+    - description: reference to a skos concept for the data type
+      allOf:
+      - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
+    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_definedTerm_schema
+    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/Concept
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTerm/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_definedTerm_schema
   : description: "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF
       profile UML models an attribute typed as\nschema:DefinedTerm is represented
       by a single attribute of that class type.\nThe JSON Schema implementation permits
@@ -249,18 +335,15 @@ x-defs:
       schema:identifier:
         anyOf:
         - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_identifier_schema
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_identifier_schema
       schema:inDefinedTermSet:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
       schema:termCode:
         type: string
         description: A representative code for this keyword in the controlled vocabulary.
@@ -274,7 +357,7 @@ x-defs:
           level value'' for one that describes the source portal and not the dataset.'
         anyOf:
         - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
     allOf:
     - required:
       - '@type'
@@ -285,88 +368,9 @@ x-defs:
         - schema:identifier
       - required:
         - schema:termCode
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/definedTerm/schema.yaml
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/definedTerm/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_identifier_schema
-  : description: 'Properties for a schema.org identifier (schema:PropertyValue pattern).
-
-      **Union-type policy:** In CDIF profile UML models an attribute typed as
-
-      schema:Identifier / schema:PropertyValue is represented by a single attribute
-
-      of that class type. This block is the schema:PropertyValue object: @type and
-
-      schema:value or schema:url are required. A plain string is accepted only where
-
-      the using schema adds its own string branch, as cdifCore does for the
-
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
-
-      '
-    type: object
-    properties:
-      '@type':
-        type: array
-        items:
-          type: string
-        contains:
-          enum:
-          - schema:PropertyValue
-        minItems: 1
-      schema:propertyID:
-        anyOf:
-        - type: string
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
-        description: In this context for the schema:PropertyValue, this field is an
-          identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/
-          for interoperability. URI-shape values MUST be serialized as JSON-LD IRI
-          references ({"@id":"..."}) so they participate in RDF entailment; free-label
-          strings remain valid as strings.
-      schema:value:
-        type: string
-        description: the identifier string. E.g. 10.5066/F7VX0DMQ
-      schema:url:
-        type: string
-        format: uri
-        description: 'web-resolveable string for the identifier; host name part is
-          location of a resolver that will return some representation for the given
-          identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ '
-    allOf:
-    - required:
-      - '@type'
-    - anyOf:
-      - required:
-        - schema:value
-      - required:
-        - schema:url
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/identifier/schema.yaml
-    x-schema-version: https://json-schema.org/draft/2020-12/schema
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_cdifConceptOrTerm_schema
-  : description: A SKOS concept identified by URI, a schema:DefinedTerm, or an inline
-      cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary
-      reference or an inline concept definition.
-    anyOf:
-    - description: reference to a skos concept for the data type
-      allOf:
-      - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
-    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_definedTerm_schema
-    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/Concept
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTerm/schema.yaml
-    x-schema-version: https://json-schema.org/draft/2020-12/schema
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
-  : title: Object Reference
-    description: A reference to a node defined elsewhere, by its @id.
-    type: object
-    properties:
-      '@id':
-        type: string
-        description: resolvable @id of the referenced node
-    required:
-    - '@id'
-    additionalProperties: false
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/objectReference/schema.yaml
-    x-schema-version: https://json-schema.org/draft/2020-12/schema
-  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema
+  ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema
   : title: SKOS Concept
     description: JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought
       within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel),
@@ -374,7 +378,7 @@ x-defs:
       (related), cross-scheme mapping properties, scheme membership, and documentary
       notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).
     allOf:
-    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/Concept
+    - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/Concept
     $defs:
       Concept:
         type: object
@@ -406,31 +410,31 @@ x-defs:
               Each language should appear at most once.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:altLabel:
             description: Alternative lexical labels (acronyms, abbreviations, spelling
               variants).
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:hiddenLabel:
             description: Labels accessible to free-text search but not displayed.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:notation:
             description: Classification code for this concept within a scheme (a single
               notation string, consistent with CdifCodelistConcept).
@@ -439,102 +443,102 @@ x-defs:
             description: Formal explanation of the meaning of this concept.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:scopeNote:
             description: Note clarifying meaning and/or intended use.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:note:
             description: General note about this concept.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:historyNote:
             description: Note about past state or use.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:changeNote:
             description: Note documenting a change.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:editorialNote:
             description: Note for editors and maintainers.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:example:
             description: Example of the use of this concept.
             anyOf:
             - type: string
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
             - type: array
               items:
                 anyOf:
                 - type: string
-                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
+                - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/LanguageTaggedValue
           skos:inScheme:
             description: Concept scheme(s) this concept belongs to.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
           skos:topConceptOf:
             description: Concept scheme(s) for which this is a top concept.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
           skos:broader:
             description: Broader (parent) concepts in the hierarchy. Items are inline
               concept objects or @id references.
             type: array
             items:
               anyOf:
-              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
-              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/Concept
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/Concept
           skos:narrower:
             description: Narrower (child) concepts in the hierarchy. Items are inline
               concept objects or @id references.
             type: array
             items:
               anyOf:
-              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
-              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/Concept
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/Concept
           skos:related:
             description: Associative (non-hierarchical) relations. Items are inline
               concept objects or @id references. Shaped like skos:broader/skos:narrower
@@ -545,44 +549,44 @@ x-defs:
             type: array
             items:
               anyOf:
-              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
-              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/Concept
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/Concept
           skos:exactMatch:
             description: Concepts in other schemes with equivalent meaning, by @id.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
           skos:closeMatch:
             description: Concepts in other schemes with sufficiently similar meaning
               to be interchangeable in some applications, by @id.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
           skos:broadMatch:
             description: Broader concepts in other schemes, by @id.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
           skos:narrowMatch:
             description: Narrower concepts in other schemes, by @id.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
           skos:relatedMatch:
             description: Associatively related concepts in other schemes, by @id.
             anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
             - type: array
               items:
-                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_skosProperties_skosConcept_schema/$defs/ConceptRef
         required:
         - '@type'
         - skos:prefLabel
@@ -591,7 +595,7 @@ x-defs:
       ConceptRef:
         description: A reference to a SKOS Concept by URI.
         allOf:
-        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_objectReference_schema
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_objectReference_schema
       LanguageTaggedValue:
         type: object
         description: An RDF literal value with a language tag, serialized as a JSON-LD
@@ -608,7 +612,7 @@ x-defs:
         - '@value'
         - '@language'
         additionalProperties: false
-    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/skosProperties/skosConcept/schema.yaml
+    x-schema-source: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: ADA Analysis Laboratory
 description: ADA laboratory or facility building block. Extends the core CDIF spatialExtent
@@ -616,7 +620,7 @@ description: ADA laboratory or facility building block. Extends the core CDIF sp
   place name, identifier, alternateName, geo coordinates, and geosparql geometry from
   spatialExtent.
 allOf:
-- $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_schemaorgProperties_spatialExtent_schema
+- $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_spatialExtent_schema
 - type: object
   properties:
     schema:identifier:
@@ -650,7 +654,7 @@ allOf:
         describe the procedure and the run, not the place.'
       type: array
       items:
-        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-08__sources_cdifDataType_cdifConceptOrTermOrString_schema
+        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/laboratory/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTermOrString_schema
       contains:
         type: object
         additionalProperties: false
@@ -667,5 +671,5 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.laboratory
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

@@ -18,7 +18,7 @@ detail instance derived from ADA n=2 | King2024 | Natural History Museum | (NHM)
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -94,7 +94,7 @@ detail instance derived from ADA n=2 | King2024 | Natural History Museum | (NHM)
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -200,7 +200,7 @@ detail instance derived from ADA n=1 | King2024 | NASA Johnson Space Center | (J
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -276,7 +276,7 @@ detail instance derived from ADA n=1 | King2024 | NASA Johnson Space Center | (J
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -382,7 +382,7 @@ detail instance derived from ADA n=1 | King2023 | Natural History Museum | Rigak
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
     "ex": "https://example.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "bios": "https://bioschemas.org/",
     "prov": "http://www.w3.org/ns/prov#"
   },
@@ -458,7 +458,7 @@ detail instance derived from ADA n=1 | King2023 | Natural History Museum | Rigak
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
       "ex": "https://example.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "bios": "https://bioschemas.org/",
       "prov": "http://www.w3.org/ns/prov#"
     }
@@ -792,7 +792,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.XRD.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -811,7 +811,7 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "nxs": "https://manual.nexusformat.org/classes/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "bios": "https://bioschemas.org/",
     "spdx": "http://spdx.org/rdf/terms#",

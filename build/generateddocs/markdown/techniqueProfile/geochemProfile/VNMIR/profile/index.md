@@ -18,7 +18,7 @@ and technique component types on the archive distribution. Mock data for validat
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -465,7 +465,7 @@ and technique component types on the archive distribution. Mock data for validat
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Noise Uncertainty",
-      "dqv:value": 1.0,
+      "dqv:value": "1.0",
       "@type": [
         "dqv:QualityMeasurement"
       ]
@@ -485,7 +485,7 @@ and technique component types on the archive distribution. Mock data for validat
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "prov": "http://www.w3.org/ns/prov#",
       "dcterms": "http://purl.org/dc/terms/"
     },
@@ -493,7 +493,7 @@ and technique component types on the archive distribution. Mock data for validat
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "csvw": "http://www.w3.org/ns/csvw#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -941,7 +941,7 @@ and technique component types on the archive distribution. Mock data for validat
   "dqv:hasQualityMeasurement": [
     {
       "dqv:isMeasurementOf": "Noise Uncertainty",
-      "dqv:value": 1.0,
+      "dqv:value": "1.0",
       "@type": [
         "dqv:QualityMeasurement"
       ]
@@ -956,7 +956,7 @@ and technique component types on the archive distribution. Mock data for validat
 #### ttl
 ```ttl
 @prefix ada: <https://ada.astromat.org/metadata/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1044,7 +1044,7 @@ ex:adaVNMIR-example-001 a schema1:Dataset,
     schema1:version "1.0" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf "Noise Uncertainty" ;
-            dqv:value 1e+00 ] ;
+            dqv:value "1.0" ] ;
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:actionProcess ex:vnmirTAPP-P0 ;
@@ -1192,7 +1192,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.VNMIR.profile
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -1209,7 +1209,7 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
     "bios": "https://bioschemas.org/",

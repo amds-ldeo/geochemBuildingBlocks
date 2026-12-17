@@ -71,7 +71,7 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -540,10 +540,8 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:name": [
-              "concentration"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "concentration",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemProduct-var-001"
             }
           },
@@ -551,10 +549,8 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:name": [
-              "analysis_id"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "analysis_id",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemBaseProfile-var-001"
             }
           }
@@ -618,14 +614,14 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "prov": "http://www.w3.org/ns/prov#",
       "dcterms": "http://purl.org/dc/terms/"
     },
     "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemBaseProfile/context.jsonld",
     {
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "csvw": "http://www.w3.org/ns/csvw#",
       "prov": "http://www.w3.org/ns/prov#",
@@ -1095,10 +1091,8 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:name": [
-              "concentration"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "concentration",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemProduct-var-001"
             }
           },
@@ -1106,10 +1100,8 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:name": [
-              "analysis_id"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "analysis_id",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:geochemBaseProfile-var-001"
             }
           }
@@ -1169,7 +1161,7 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
 ```ttl
 @prefix ada: <https://ada.astromat.org/metadata/> .
 @prefix bios: <https://bioschemas.org/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1367,11 +1359,11 @@ ex:struct-geochem-001 a cdi:DimensionalDataStructure ;
     schema1:description "Dimensional structure: one measure addressed by the analysis it was made in." ;
     schema1:name "Analysis result data structure" ;
     cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable ex:geochemBaseProfile-var-001 ;
-            cdif:name "analysis_id" ],
+            schema1:name "analysis_id" ;
+            cdif:isDefinedByRepresentedVariable ex:geochemBaseProfile-var-001 ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByVariable ex:geochemProduct-var-001 ;
-            cdif:name "concentration" ] .
+            schema1:name "concentration" ;
+            cdif:isDefinedByRepresentedVariable ex:geochemProduct-var-001 ] .
 
 <https://example.org/geochemProduct-example-001/sample/RP-123> a schema1:Thing ;
     schema1:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample>,
@@ -1715,7 +1707,7 @@ properties:
                   pin.'
                 type: array
                 items:
-                  $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+                  $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
                 allOf:
                 - contains:
                     anyOf:
@@ -1950,21 +1942,21 @@ properties:
     description: Geographic extent of resource content.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/spatialExtent/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/spatialExtent/schema.yaml
     x-jsonld-id: http://schema.org/spatialCoverage
   schema:temporalCoverage:
     title: Temporal Coverage
     description: Temporal extent of resource content.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/schemaorgProperties/temporalExtent/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/schemaorgProperties/temporalExtent/schema.yaml
     x-jsonld-id: http://schema.org/temporalCoverage
   dqv:hasQualityMeasurement:
     title: Quality Measurements
     description: Quality measurements reported to assess the resource.
     type: array
     items:
-      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/qualityProperties/qualityMeasure/schema.yaml
+      $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/qualityProperties/qualityMeasure/schema.yaml
   schema:additionalProperty:
     title: Additional Properties
     description: PropertyValue entries describing the DELIVERED DATA rather than the
@@ -1996,10 +1988,10 @@ properties:
             upstream since cdif/data_structure at snapshot-2026-12-08 and never appears
             in a record.)
           anyOf:
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
-          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/objectReference/schema.yaml
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/DimensionalDataStructure
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/LongDataStructure
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/profiles/cdifProfile/cdifDataStructure/schema.yaml#/$defs/WideDataStructure
+          - $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/objectReference/schema.yaml
         schema:additionalType:
           description: Optional file-classification of this distribution (or, on a
             bundle, of the whole archive) drawn from the componentType vocabulary
@@ -2009,7 +2001,7 @@ properties:
             not hard-enumerated in JSON Schema.
           type: array
           items:
-            $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+            $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
           schema:inDefinedTermSet: ada:vocab/componentType
           x-jsonld-id: http://schema.org/additionalType
       allOf:
@@ -2108,7 +2100,7 @@ $defs:
           schema:instrument.'
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       '@type':
         type: array
@@ -2154,7 +2146,7 @@ $defs:
           activity''s schema:instrument.'
         type: array
         items:
-          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/additionalType
       '@type':
         type: array
@@ -2192,7 +2184,7 @@ $defs:
                 type: string
               minItems: 1
             schema:propertyID:
-              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+              $ref: https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/_sources/cdifDataType/cdifConceptOrTermOrString/schema.yaml
               x-jsonld-id: http://schema.org/propertyID
             schema:value:
               type: string
@@ -2311,7 +2303,7 @@ $defs:
 x-jsonld-prefixes:
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   csvw: http://www.w3.org/ns/csvw#
   prov: http://www.w3.org/ns/prov#
   bios: https://bioschemas.org/
@@ -2323,7 +2315,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.geochemBaseProfile
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -2340,7 +2332,7 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
     "bios": "https://bioschemas.org/",

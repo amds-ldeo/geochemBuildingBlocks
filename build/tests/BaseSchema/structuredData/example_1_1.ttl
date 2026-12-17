@@ -1,5 +1,5 @@
 @prefix ada: <https://ada.astromat.org/metadata/> .
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix schema1: <http://schema.org/> .
 
@@ -13,10 +13,10 @@
 
 <ex:struct-map-cube-001> a cdi:DimensionalDataStructure ;
     schema1:name "Elemental map cube structure" ;
-    cdif:hasDataStructureComponent [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-x> ],
+    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
+            schema1:name "intensity" ],
         [ a cdi:DimensionComponent ;
-            cdif:isDefinedByVariable <ex:struct-map-cube-001-var-y> ],
-        [ a cdi:MeasureComponent ;
-            cdif:name "intensity" ] .
+            cdif:isDefinedByRepresentedVariable <ex:struct-map-cube-001-var-x> ],
+        [ a cdi:DimensionComponent ;
+            cdif:isDefinedByRepresentedVariable <ex:struct-map-cube-001-var-y> ] .
 
