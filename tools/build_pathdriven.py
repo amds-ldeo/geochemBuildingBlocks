@@ -43,7 +43,12 @@ import schema_path_example_emitter as ex
 # TAPP's def and its @id const). It also strands any def that lives only in this run:
 # 24 refs across 4 schemas were dangling, including the per-TAPP AnalysisValue variants
 # that are generated in memory and never published to any registry file.
-_REG_RE = re.compile(r"/(parameterTemplates|parameterValues|targetSpeciesColumns|reportedPropertyColumns|monitoredPropertyColumns|targetMaterialColumns|standardColumns)/schema\.yaml#/\$defs/(.+)$")
+# The keyed registries come from schema_path_emitter.KEYED_TABLES; the two parameter registries
+# are not keyed tables and stay listed. Alternation order does not matter -- every alternative is a
+# whole directory name followed by "/schema.yaml", so none is a prefix of another.
+_PARAM_REGISTRIES = ("parameterTemplates", "parameterValues")
+_REG_RE = re.compile(r"/(%s)/schema\.yaml#/\$defs/(.+)$"
+                     % "|".join(_PARAM_REGISTRIES + e.KEYED_REGISTRIES))
 
 
 def _inline_registry_refs(node, registries, cache):
@@ -65,15 +70,10 @@ def _inline_registry_refs(node, registries, cache):
     return node
 
 
-_REGISTRY_ID_PREFIX = {
-    "targetSpeciesColumns": "ada:targetSpeciesColumn/",
-    "reportedPropertyColumns": "ada:reportedPropertyColumn/",
-    "monitoredPropertyColumns": "ada:monitoredPropertyColumn/",
-    "targetMaterialColumns": "ada:targetMaterialColumn/",
-    "standardColumns": "ada:standardColumn/",
-    "parameterTemplates": "ada:parameter/",
-    "parameterValues": "ada:parameter/",
-}
+# A keyed registry's @id prefix is its directory name minus the trailing plural "s":
+# targetSpeciesColumns -> ada:targetSpeciesColumn/. Both parameter registries share one prefix.
+_REGISTRY_ID_PREFIX = {reg: "ada:%s/" % reg[:-1] for reg in e.KEYED_REGISTRIES}
+_REGISTRY_ID_PREFIX.update({reg: "ada:parameter/" for reg in _PARAM_REGISTRIES})
 
 
 def _def_id(body):
@@ -260,9 +260,7 @@ def registry_diff(tapp):
 
     print(f"registry diff for {tapp} — what replace-by-ownership would do\n")
     total_del = 0
-    for reg_name in ("targetSpeciesColumns", "reportedPropertyColumns", "monitoredPropertyColumns",
-                     "targetMaterialColumns", "standardColumns", "parameterTemplates",
-                     "parameterValues"):
+    for reg_name in e.KEYED_REGISTRIES + _PARAM_REGISTRIES:
         path = os.path.join(b.ROOT, "_sources", "registry", reg_name, "schema.yaml")
         if not os.path.exists(path):
             continue
@@ -309,8 +307,7 @@ def build_pathdriven(tapp, write_registries=True):
     # path-driven route does not regenerate, so publishing there would add a second, namespaced
     # copy of everything alongside them — churn without a decision on converging the two routes.
     if write_registries:
-        for _reg in ("targetSpeciesColumns", "reportedPropertyColumns", "monitoredPropertyColumns",
-                     "targetMaterialColumns", "standardColumns"):
+        for _reg in e.KEYED_REGISTRIES:
             if registries.get(_reg):
                 _write_registry(_reg, registries[_reg], tapp)
 

@@ -210,9 +210,8 @@ BASE_OWNED_OBJECT_ARRAY = {"schema:instrument", "ada:combinedResults"}
 # string|DefinedTerm makes the base's row object unsatisfiable, and every mapped row fails with
 # "{'monitoredProperty': '11B'} is not valid under any of the given schemas" while the base reads
 # as though it allows exactly that.
-DEFAULT_ROW_ARRAYS = {"ada:defaultTargetSpecies", "ada:defaultMonitoredProperties",
-                      "ada:defaultTargetMaterials", "ada:defaultStandards",
-                      "ada:defaultReportedProperties"}
+# The set itself is DERIVED from KEYED_TABLES, immediately after that dict -- one home.
+# Referenced only from inside functions, so defining it below its first mention is safe.
 DEFAULT_ROW_ITEMS = {"anyOf": [{"type": "string"},
                                {"$ref": "../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm"},
                                {"type": "object"}]}
@@ -229,18 +228,28 @@ TARGET_SPECIES_IDENTIFIER_REF = {
 
 # Keyed tables: one row per member of a domain, one column per field whose value repeats over it
 # (the TAPP workbook's `Keyed By` column). Every domain has the same three parts — a template
-# object, a columns array, and a base-owned identifier column that must stay permissible once the
-# overlay narrows `items` to the technique's own columns. Only the names differ, so they are
-# table-driven rather than special-cased per domain.
+# object, a columns array, a default-ROW array, a shared-registry name, a human label, and a
+# base-owned identifier column that must stay permissible once the overlay narrows `items` to the
+# technique's own columns. Only the names differ, so they are table-driven rather than
+# special-cased per domain.
+#
+# `identifier_ref` is ONE ref, or a LIST of them where the key is a CROSS-PRODUCT: a row of the
+# standards table is a (standard, reported property) pair and a row of the calibration-assignment
+# table is a (target material, target species) pair, so each half needs its own key column and
+# both must stay permissible.
 KEYED_TABLES = {
     "ada:targetSpeciesColumns": {
         "template": "ada:targetSpeciesTemplate",
         "registry": "targetSpeciesColumns",
+        "rows": "ada:defaultTargetSpecies",
+        "domain": "target species",
         "identifier_ref": TARGET_SPECIES_IDENTIFIER_REF,
     },
     "ada:monitoredPropertyColumns": {
         "template": "ada:monitoredPropertyTemplate",
         "registry": "monitoredPropertyColumns",
+        "rows": "ada:defaultMonitoredProperties",
+        "domain": "monitored property",
         "identifier_ref": {
             "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
                     "#/$defs/MonitoredPropertyIdentifierColumn"
@@ -249,6 +258,8 @@ KEYED_TABLES = {
     "ada:targetMaterialColumns": {
         "template": "ada:targetMaterialTemplate",
         "registry": "targetMaterialColumns",
+        "rows": "ada:defaultTargetMaterials",
+        "domain": "target material",
         "identifier_ref": {
             "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
                     "#/$defs/TargetMaterialIdentifierColumn"
@@ -257,6 +268,8 @@ KEYED_TABLES = {
     "ada:reportedPropertyColumns": {
         "template": "ada:reportedPropertyTemplate",
         "registry": "reportedPropertyColumns",
+        "rows": "ada:defaultReportedProperties",
+        "domain": "reported property",
         "identifier_ref": {
             "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
                     "#/$defs/ReportedPropertyIdentifierColumn"
@@ -268,6 +281,8 @@ KEYED_TABLES = {
     "ada:standardColumns": {
         "template": "ada:standardTemplate",
         "registry": "standardColumns",
+        "rows": "ada:defaultStandards",
+        "domain": "standard",
         "identifier_ref": {
             "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
                     "#/$defs/StandardIdentifierColumn"
@@ -281,6 +296,31 @@ KEYED_TABLES = {
     # items that used to ride inside it are ordinary schema:additionalProperty entries on the
     # Collector part, the shape two of them already used.
 }
+
+# KEYED_TABLES IS THE SINGLE HOME for what the keyed domains are, and everything else derives from
+# it. Twelve sites across five files used to enumerate them independently -- two here, three in
+# schema_path_example_emitter, two in build_tapp_examples, four in build_pathdriven and one in
+# build_html_views -- so adding a domain took twelve edits and a missed one was a SILENT partial
+# addition. They had ALREADY drifted: build_html_views listed four domains and omitted the
+# standards table outright, so a procedure's standards table rendered nowhere. Add a domain by
+# adding an entry here; the derivations live beside the consumers that need them.
+DEFAULT_ROW_ARRAYS = {cfg["rows"] for cfg in KEYED_TABLES.values()}
+
+# Ordered views, for consumers whose output order matters. Taken from the dict (insertion-ordered)
+# rather than from the set above: set iteration order varies with PYTHONHASHSEED between processes,
+# which would make a generated artifact differ run to run and turn `Regenerate twice and compare`
+# red for a reason no diff explains.
+KEYED_COLUMN_ARRAYS = tuple(KEYED_TABLES)
+KEYED_TEMPLATES = tuple(cfg["template"] for cfg in KEYED_TABLES.values())
+KEYED_ROW_ARRAYS = tuple(cfg["rows"] for cfg in KEYED_TABLES.values())
+KEYED_REGISTRIES = tuple(cfg["registry"] for cfg in KEYED_TABLES.values())
+
+
+def identifier_refs(columns_key):
+    """The key column refs for a keyed domain, always a list -- one entry, or one per cross-product
+    half. Callers must not assume a single ref: `ada:standardColumns` has two."""
+    ref = KEYED_TABLES[columns_key]["identifier_ref"]
+    return list(ref) if isinstance(ref, list) else [ref]
 
 
 def normalize_path(p):
@@ -1325,8 +1365,14 @@ def build(tapp):
                 # keep the base's identifier column permissible under the narrowed `items`
                 arr = roots[parsed.root].props.get(cfg["template"])
                 arr = arr.props.get(parsed.segments[-1].prop) if isinstance(arr, Obj) else None
-                if isinstance(arr, Arr) and cfg["identifier_ref"] not in arr.extra_items:
-                    arr.extra_items.append(cfg["identifier_ref"])
+                # One ref per cross-product half, so a (standard, reported property) or
+                # (target material, target species) row can name both halves. extra_items PERMITS
+                # without `contains`ing, so adding a half widens `items` and cannot fail a
+                # technique whose generated table does not declare that column.
+                if isinstance(arr, Arr):
+                    for _idref in identifier_refs(parsed.segments[-1].prop):
+                        if _idref not in arr.extra_items:
+                            arr.extra_items.append(_idref)
                 continue
             if parsed.segments[-1].prop in DEFAULT_ROW_ARRAYS:
                 # a template's default-ROW array (defaultAnalytes/defaultChannels): the leaf is the

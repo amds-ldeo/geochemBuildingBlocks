@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build_tapp as bt  # noqa: E402
 import schemapath_io  # noqa: E402
 import schema_path_example_emitter as ex  # noqa: E402  (shared nested path interpreter)
+import schema_path_emitter as e  # noqa: E402  (KEYED_TABLES: the one home for the keyed domains)
 
 # schema.org-typed marker the instrument BB requires every instrument to carry -- the Wikidata
 # entity IRI, which is also the CDIF kind term. One definition, in the shared emitter.
@@ -349,11 +350,7 @@ _HASPART_SEL = re.compile(r"schema:instrument\[\s*schema:additionalType\s*=\s*'(
                           r"\.schema:hasPart\[\s*schema:additionalType\s*=\s*'([^']+)'")
 
 
-_TEMPLATE_COLS = {"ada:targetSpeciesTemplate": "ada:targetSpeciesColumns",
-                  "ada:monitoredPropertyTemplate": "ada:monitoredPropertyColumns",
-                  "ada:reportedPropertyTemplate": "ada:reportedPropertyColumns",
-                  "ada:targetMaterialTemplate": "ada:targetMaterialColumns",
-                  "ada:standardTemplate": "ada:standardColumns"}
+_TEMPLATE_COLS = {cfg["template"]: ckey for ckey, cfg in e.KEYED_TABLES.items()}
 
 
 def populate_template_columns(inst, tapp_res):
@@ -781,9 +778,7 @@ ORDINAL_FROM_PATH = {"schema:position"}
 # changes nothing now and stops the set being accidentally four-of-five when a technique starts
 # requiring it. (sentinel_for reaches the same answer from the schema; this list is for the fill
 # sites where the subschema is not locally inspectable.)
-EMPTY_ARRAY_SENTINEL = {"ada:defaultTargetSpecies", "ada:defaultMonitoredProperties",
-                        "ada:defaultReportedProperties", "ada:defaultTargetMaterials",
-                        "ada:defaultStandards"}
+EMPTY_ARRAY_SENTINEL = set(e.KEYED_ROW_ARRAYS)
 
 
 # A text sentinel that NAMES the field it stands in for. "missing" alone says a value was not
