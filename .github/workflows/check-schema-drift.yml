@@ -131,7 +131,7 @@ jobs:
       # The whole chain in dependency order, through regenerate.py rather than the individual
       # tools: the stages are a chain and running them out of order fails SILENTLY (modules
       # before simplify, resolve before build_profile's second pass -- both known incidents
-      # produced a green validate_examples). Nine stages, ~17 minutes measured locally, of
+      # produced a green validate_examples). Twelve stages, ~17 minutes measured locally, of
       # which resolve is ~6.
       - name: Regenerate everything from its sources
         run: |
@@ -352,7 +352,7 @@ jobs:
       #   * And both duplicate a check that already exists, more strictly.
       #     `resolved` compares only the TOP-LEVEL property keys of a fresh
       #     resolution against the committed resolvedSchema.json; the step above
-      #     regenerates all ten stages and byte-diffs the result. `examples`
+      #     regenerates all twelve stages and byte-diffs the result. `examples`
       #     validates example*.json against resolvedSchema.json, which is
       #     tools/validate_examples.py, run by check-examples.yml.
       #
