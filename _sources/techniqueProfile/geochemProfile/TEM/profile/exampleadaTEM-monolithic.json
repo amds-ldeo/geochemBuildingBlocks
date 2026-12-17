@@ -2,7 +2,7 @@
   "@context": {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -369,10 +369,8 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:name": [
-              "measurement_value"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "measurement_value",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:adaProduct-var-001"
             }
           },
@@ -380,10 +378,8 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:name": [
-              "position_x"
-            ],
-            "cdif:isDefinedByVariable": {
+            "schema:name": "position_x",
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:adaProduct-var-002"
             }
           }

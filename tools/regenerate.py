@@ -53,6 +53,30 @@ STAGES = [
     # the registries it reports against.
     ("vocab", "consolidated registry/vocab: one scheme per property, across all techniques",
      False),
+    # The two schemes build_vocab_catalog PROTECTS because this generator owns them:
+    # ada:vocab/instrumentType and ada:vocab/instrumentComponentType, minted from the instrument
+    # SELECTOR TOKENS in the wired sidecars. Shared, not per-technique, for the same reason as
+    # `vocab` above -- a scheme is the union across techniques.
+    #
+    # ADDED AS A STAGE 2026-12-16. It was run by hand before that, and the cost was exactly what
+    # a non-stage generator costs in this repo: its output went stale through every delivery
+    # import, drifting ~80 sidecar revisions (scope notes still naming EPMA_TAPP_v25 against a
+    # wired v96, LA-MC-ICPMS_TAPP_v13 against v97) and two mBB pin generations, with
+    # `Regenerate and diff` structurally unable to see any of it because drift only regenerates
+    # what the chain regenerates.
+    #
+    # ORDER IS LOAD-BEARING IN BOTH DIRECTIONS.
+    #   After `simplify`: that stage blanks the rows a module now covers, which changes which
+    #   selector tokens a technique's sidecar still carries, and so changes the scope notes and
+    #   potentially the term set itself.
+    #   Before `pathdriven`: schema_path_emitter._term_scheme READS these two files to decide
+    #   whether to annotate an emitted selector with schema:inDefinedTermSet, keyed on
+    #   skos:notation. Run after, it would read the PREVIOUS run's vocabulary -- the same
+    #   one-iteration lag documented for modules/resolve -- and it FAILS OPEN: the load is wrapped
+    #   in `except Exception: continue`, so a vocabulary that is absent or not yet written yields
+    #   no annotations at all, silently, with every example still green.
+    ("instrument-vocab", "ada:vocab/instrumentType + instrumentComponentType from the sidecars",
+     False),
     ("pathdriven", "tapp/ and detail/ schemas from the sidecar, per technique", True),
     ("profile-1", "profile/ schema, per technique", True),
     ("resolve", "resolvedSchema.json everywhere", False),
@@ -179,6 +203,10 @@ def main():
                                          stream=True) else []
         elif stage == "vocab":
             fail += [(stage, "")] if run(["", os.path.join(TOOLS, "build_vocab_catalog.py"),
+                                          "--write"], a.dry_run) else []
+        elif stage == "instrument-vocab":
+            fail += [(stage, "")] if run(["", os.path.join(TOOLS,
+                                          "build_instrument_codelist.py"),
                                           "--write"], a.dry_run) else []
         elif stage == "mirrors":
             fail += [(stage, "")] if run(["", os.path.join(TOOLS, "regenerate_schema_json.py")],

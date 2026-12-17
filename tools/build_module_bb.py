@@ -81,7 +81,7 @@ def dirname(name):
 PREFIX_IRI = {"schema": "http://schema.org/", "ada": "https://ada.astromat.org/metadata/",
               "prov": "http://www.w3.org/ns/prov#", "bios": "https://bioschemas.org/",
               "dqv": "http://www.w3.org/ns/dqv#",
-              "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"}
+              "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"}
 
 
 def is_composable(path):

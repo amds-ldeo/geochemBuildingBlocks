@@ -68,7 +68,46 @@ class Leaf:
 # keys whose value is always a JSON array (schema.org additionalType on a Thing). A selector on
 # such a key is modeled uniformly as an array that CONTAINS the token — never a scalar const — so
 # selector branches and any terminal on the same key compose (e.g. instrument ICP-MS Type appends).
+#
+# dqv:isMeasurementOf IS NOT ONE OF THEM, and belongs here only as the reason not to add it.
+# Upstream cdifQualityMeasure made it an array (type: array, minItems: 1, required) at the
+# snapshot-2026-12-15 pin, so adding it here was the obvious mechanical fix and it was briefly
+# made. It was WRONG: the array was an upstream error, confirmed by its author 2026-12-15, and
+# a measurement is of ONE quality measure, which is what pairs it with the single dqv:value.
+# snapshot-2026-12-16 restored the single value, so nothing here is red any more -- but DO NOT
+# add the key on the strength of a future pin either. gBB held three gates red for a day rather
+# than push 542 occurrences across 129 example files into a shape already known to be wrong and
+# then push them back, and that was the right trade: see docs/RELEASE_LINES.md. The repo's rule
+# is that the corpus moves first and only toward where the model is actually going.
 ARRAY_VALUED = {"schema:additionalType", "@type"}
+
+
+# Properties whose value upstream CDIF accepts as a string, an @id reference, a schema:DefinedTerm
+# or an inline skos:Concept, and NEVER as a number (the cdifConceptOrTermOrString union; dqv:value
+# since snapshot-2026-12-15, "Not a number (review S49)").
+#
+# The SCHEMA needs no narrowing: leaf_for emits anyOf[number, string] for a numeric Data Type, and
+# allOf-intersecting that with the upstream union already leaves the string branch as the only
+# satisfiable one. What has to change is the EMITTED VALUE, which both emitters derive from the
+# same Data Type cell. gBB has never carried a measured number at dqv:value -- all 25 occurrences
+# at the -12-08 pin were this generator's own placeholders (1.0) and numeric sentinels (-9999),
+# across EBSD Indexing Rate, EBSD Mean Angular Deviation and Noise Uncertainty -- so nothing is
+# lost by rendering them as text, and no modelling decision is being made here.
+STRING_ONLY_VALUE = {"dqv:value"}
+
+
+def string_only_value(prop, value):
+    """`value` rendered for `prop`, as text when `prop` admits no number upstream.
+
+    A numeric sentinel becomes the TEXT sentinel rather than its own digits: a string-only property
+    is string-typed as far as every consumer is concerned, and "-9999" is a fifth spelling of an
+    absence that the vocabulary filters already have four of.
+    """
+    if prop not in STRING_ONLY_VALUE or isinstance(value, (dict, list, bool)) or value is None:
+        return value
+    if isinstance(value, (int, float)):
+        return SENTINEL if value == -9999 else str(value)
+    return value
 
 # schema.org / PROV properties whose value is always a JSON array. A plain nav into one yields an
 # array-of-objects container; a bare terminal on one asserts array cardinality without constraining

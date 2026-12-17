@@ -641,10 +641,12 @@ def slugify_term_code(t: str) -> str:
 # skos:notation + skos:prefLabel + skos:inScheme). $schema points at the mbb cdifCodelist
 # profile schema. dateModified is a fixed constant (not "today") so regeneration is
 # deterministic; bump it when a vocabulary's content actually changes.
-# Pinned to the mBB release tag; see the note on CODELIST_SCHEMA in
-# build_instrument_codelist.py and agents.md.
+# Pinned to the mBB SNAPSHOT tag that gBB vendors -- NOT to the `profiles-v1.1` release tag,
+# which this comment claimed until 2026-12-15 while the URI below has only ever named a snapshot.
+# gBB's 2.0 line has no release tag to pin to; docs/RELEASE_LINES.md has the two-line story.
+# See the note on CODELIST_SCHEMA in build_instrument_codelist.py and agents.md.
 CODELIST_SCHEMA_URI = ("https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/"
-                       "metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/"
+                       "metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/"
                        "_sources/profiles/cdifProfile/cdifCodelist/schema.yaml")
 CODELIST_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 CODELIST_DATE_MODIFIED = "2026-07-31"
@@ -1815,7 +1817,7 @@ def example_for_pub(pub_index: int, pub_label: str, rows: list[dict],
     parts["@context"] = {
         "schema": "http://schema.org/",
         "ada": "https://ada.astromat.org/metadata/",
-        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
         "bios": "https://bioschemas.org/",
         "prov": "http://www.w3.org/ns/prov#",
     }
@@ -2332,7 +2334,7 @@ def profile_example_for_pub(pub_label: str, pub_citation: str,
     out["@context"] = OrderedDict([
         ("schema", "http://schema.org/"),
         ("ada", "https://ada.astromat.org/metadata/"),
-        ("cdi", "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"),
+        ("cdi", "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"),
         ("csvw", "http://www.w3.org/ns/csvw#"),
         ("prov", "http://www.w3.org/ns/prov#"),
         ("spdx", "http://spdx.org/rdf/terms#"),
@@ -2670,7 +2672,7 @@ def _write_examples_yaml(examples_yaml: list[tuple[str, str]]) -> None:
         e["prefixes"] = {
             "ada": "https://ada.astromat.org/metadata/",
             "schema": "http://schema.org/",
-            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
             "bios": "https://bioschemas.org/",
         "prov": "http://www.w3.org/ns/prov#",
         }
@@ -2965,7 +2967,7 @@ if __name__ == "__main__":
 _COMPANION_CONTEXT = {
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "prov": "http://www.w3.org/ns/prov#",
     "spdx": "http://spdx.org/rdf/terms#",
@@ -3102,7 +3104,7 @@ def _companion_examples_yaml(facts, example_name):
   prefixes:
     schema: http://schema.org/
     ada: https://ada.astromat.org/metadata/
-    cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+    cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
     prov: http://www.w3.org/ns/prov#
     dcterms: http://purl.org/dc/terms/
   snippets:

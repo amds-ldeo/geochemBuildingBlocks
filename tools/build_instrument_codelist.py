@@ -26,11 +26,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 VOCAB = os.path.join(ROOT, "_sources", "registry", "vocab")
-# Pinned to the mBB release tag the CDIF 1.1 profile family was emitted from, not the
-# Pages base: Pages serves mBB's main (the cutting edge), so a moving base would change
-# what these code lists validate against with no commit here. See agents.md.
+# Pinned to the mBB SNAPSHOT tag gBB vendors, not the Pages base: Pages serves mBB's main
+# (the cutting edge), so a moving base would change what these code lists validate against
+# with no commit here. That reason is the durable one and is unchanged.
+#
+# The ATTRIBUTION was wrong until 2026-12-15, in two ways at once: it said "release tag" of a
+# URI that has only ever named a snapshot, and "the CDIF 1.1 profile family" of a URI now on
+# the 2.0 line. gBB's 2.0 line has no release tag to pin to. See docs/RELEASE_LINES.md, which
+# has the two-parallel-snapshot-lines story, and agents.md.
 CODELIST_SCHEMA = ("https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/"
-                   "metadataBuildingBlocks/refs/tags/snapshot-2026-12-08/"
+                   "metadataBuildingBlocks/refs/tags/snapshot-2026-12-16/"
                    "_sources/profiles/cdifProfile/cdifCodelist/schema.yaml")
 CONTEXT = {"skos": "http://www.w3.org/2004/02/skos/core#",
            "schema": "http://schema.org/",
@@ -62,7 +67,32 @@ PREF_LABEL = {
     "ImagingDetector": "Imaging Detector",
     "Electron source": "Electron Source",
     "xrayLine": "X-ray Line",
+    "STEM": "Scanning Transmission Electron Microscope",
+    "EBSD Detector": "Electron Backscatter Diffraction Detector",
+    # A synchrotron beamline, classified by the NeXus base class rather than by a local acronym.
+    # The token is a bound CURIE (`nxs:` -> https://manual.nexusformat.org/classes/) and resolves,
+    # which is why it stays as the schema's pin; what it cannot do is serve as a LABEL, and without
+    # an entry here the scheme published the raw URL as its own skos:prefLabel.
+    "nxs:base_classes/NXinstrument.html": "Synchrotron Beamline",
 }
+
+
+# Same shape as check_additionaltype_policy.IRI_LIKE: a scheme/prefix, a colon, then a non-blank
+# reference. Tokens like "SEM" (no colon) and "Laser Ablation System" (spaces) are not IRIs.
+IRI_TOKEN = re.compile(r'^[A-Za-z][A-Za-z0-9+.\-]*:[^\s"]+$')
+
+
+def concept_id(scheme_id, token):
+    """The concept's identifier.
+
+    A token that is ITSELF a CURIE or IRI already identifies the concept -- it names the published
+    class the instrument is being classified as -- so it becomes the @id unchanged. Appending it to
+    the scheme nests one CURIE inside another's path, which was the state of
+    `ada:vocab/instrumentType/nxs:base_classes/NXinstrument.html` until 2026-12-15: a colon inside a
+    URL path segment once expanded, not a usable identifier in either form, and a concept ADA's
+    registry would upsert as something distinct from the class it means.
+    """
+    return token if IRI_TOKEN.match(token) else "%s/%s" % (scheme_id, token)
 
 
 def pref_label(token):
@@ -117,7 +147,7 @@ def scan():
 def concept(scheme_id, token, sidecars, hosts=None):
     label = pref_label(token)
     c = {
-        "@id": f"{scheme_id}/{token}",
+        "@id": concept_id(scheme_id, token),
         "@type": ["skos:Concept"],
         "skos:prefLabel": label,
         "skos:notation": token,
@@ -132,7 +162,8 @@ def concept(scheme_id, token, sidecars, hosts=None):
         # (SKOS reserves skos:relatedMatch for cross-scheme associations; skos:related is used here
         # as asked, and the two schemes are siblings of one ADA vocabulary rather than independent
         # published thesauri.)
-        c["skos:related"] = [{"@id": "ada:vocab/instrumentType/%s" % h} for h in sorted(hosts)]
+        c["skos:related"] = [{"@id": concept_id("ada:vocab/instrumentType", h)}
+                             for h in sorted(hosts)]
     c["skos:scopeNote"] = "Used by %d sidecar(s): %s." % (len(sidecars), ", ".join(sorted(sidecars)[:6]))
     return c
 
@@ -188,8 +219,17 @@ def main():
     # anomalies worth a human decision rather than silent blessing in a controlled vocabulary.
     # A single capitalised word (Torch, Collector, Monochromator) is NOT a style problem; only an
     # internal capital after a lowercase letter is run-together CamelCase.
-    camel = sorted(t for t in list(inst) + list(comp) if re.search(r"[a-z][A-Z]", t))
-    lower = sorted(t for t in list(inst) + list(comp) if t[:1].islower())
+    # An IRI-shaped token is EXEMPT from both style rules. It is not a name to be Title Cased --
+    # it is a published class identifier (`nxs:base_classes/NXinstrument.html`, the NeXus base
+    # class a synchrotron beamline is classified as), so reporting its lowercase prefix and its
+    # internal capitals as naming anomalies is a false positive that fires on every run. It fired
+    # on every run until 2026-12-15, and the standing warning is what led a reader to propose
+    # replacing a correct, bound, resolving identifier with a local acronym. Its readability is
+    # handled where readability belongs, by a PREF_LABEL entry; a token with no entry still reads
+    # as its raw self, so a NEW IRI token is caught by the scheme's own label rather than here.
+    styled = [t for t in list(inst) + list(comp) if not IRI_TOKEN.match(t)]
+    camel = sorted(t for t in styled if re.search(r"[a-z][A-Z]", t))
+    lower = sorted(t for t in styled if t[:1].islower())
     print("")
     print("ANOMALIES:")
     if camel:

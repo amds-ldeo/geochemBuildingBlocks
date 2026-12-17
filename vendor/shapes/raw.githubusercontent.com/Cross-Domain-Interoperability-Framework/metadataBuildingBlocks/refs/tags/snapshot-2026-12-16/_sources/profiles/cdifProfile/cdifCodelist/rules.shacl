@@ -1,0 +1,153 @@
+@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Codelist as a whole (skos:ConceptScheme constrained for CDIF use).
+# The properties a codelist shares with cdifCore (schema:identifier,
+# schema:dateModified, a licence or access conditions, the catalog record) are not
+# required here: the schema leaves them optional, and
+# conformance.shacl reports their absence on a standalone codelist at Info severity.
+# A schema:dateModified that is given is still checked for its form below.
+cdifd:CDIFCodelistShape a sh:NodeShape ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A CDIF codelist must have a resolvable IRI as @id." ;
+    sh:property
+        # SKOS integrity condition S14, as for concepts (prefLabelUniqueLangShape).
+        [ a sh:PropertyShape ;
+            sh:uniqueLang true ;
+            sh:message "A codelist should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
+            sh:path skos:prefLabel ] ,
+        [ a sh:PropertyShape ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" ;
+            sh:message "schema:dateModified must be one ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
+            sh:path schema:dateModified ] ,
+        [ a sh:PropertyShape ;
+            sh:class skos:Concept ;
+            sh:minCount 1 ;
+            sh:message "A codelist must declare at least one skos:hasTopConcept." ;
+            sh:path skos:hasTopConcept ] .
+
+# Concept inside a CDIF codelist (CdifCodelistConcept).
+# Required properties per the JSON schema's $defs/CdifCodelistConcept.
+cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:hasTopConcept ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A CDIF codelist concept must have a resolvable IRI as @id." ;
+    sh:property [ a sh:PropertyShape ;
+            sh:class skos:ConceptScheme ;
+            sh:minCount 1 ;
+            sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
+            sh:path skos:inScheme ] ,
+        [ a sh:PropertyShape ;
+            sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:message "skos:notation is required on every concept." ;
+            sh:path skos:notation ] ,
+        # A broader concept should be a skos:Concept. Warning:
+        # the schema types skos:broader as a bare @id reference, so it does not
+        # require this; every concept in a codelist is typed, so the
+        # parent of a narrower concept always satisfies it.
+        [ a sh:PropertyShape ;
+            sh:class skos:Concept ;
+            sh:severity sh:Warning ;
+            sh:message "skos:broader should reference a skos:Concept." ;
+            sh:path skos:broader ] .
+
+# skos:definition on a codelist concept. The schema leaves it optional
+# ($defs/CdifCodelistConcept; description.md), so absence is reported at Info
+# severity only, never as a violation. A separate node shape, so the message is not
+# mixed with those of CDIFCodelistConceptShape.
+cdifd:CDIFCodelistConceptDefinitionShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:hasTopConcept ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:property [ a sh:PropertyShape ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "Definitions should be included for codelist items (skos:definition)." ;
+            sh:path skos:definition ] .
+
+# narrower => broader. The schema requires skos:broader on
+# every concept given inline as a skos:narrower value. In RDF an inline concept
+# and a bare reference look alike, so carrying skos:inScheme (which the schema
+# requires of every inline codelist concept, and which a reference lacks) stands
+# in for "inline". The broader must point back at the parent, as the schema's
+# description says; 157 of 157 such concepts in the corpus already do.
+cdifd:CDIFCodelistNarrowerBroaderShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A concept given as a skos:narrower value must declare skos:broader pointing back to its parent ({?parent})." ;
+        sh:select """
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?parent
+            WHERE {
+                ?parent skos:narrower $this .
+                $this skos:inScheme ?scheme .
+                FILTER NOT EXISTS { $this skos:broader ?parent }
+            }
+        """ ;
+    ] .
+
+# prefLabel on a codelist concept, checked here only when the concept is NOT typed
+# skos:Concept. A typed concept is already held to prefLabel by
+# cdifd:conceptPrefLabelProperty (skosProperties/skosConcept), which reaches every
+# bundle this file reaches, so checking it here too reported one missing label
+# twice. Codelist concepts need not be typed, and for an untyped one this is the
+# only prefLabel check. A separate node shape, so the or-failure reports this
+# message rather than the IRI message above.
+cdifd:CDIFCodelistConceptPrefLabelShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:hasTopConcept ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:or ( [ sh:class skos:Concept ]
+            [ sh:path skos:prefLabel ;
+              sh:minCount 1 ] ) ;
+    sh:message "skos:prefLabel is required on every concept." .
+
+# ------------------------------------------------------------
+# dcat:CatalogRecord is never an rdf:type. A catalog record is a
+# schema:Dataset marked by schema:additionalType {"@id": "dcat:CatalogRecord"}; every
+# catalog-record rule selects it that way, so a node typed dcat:CatalogRecord instead
+# is checked by none of them. Selected by class, so it fires on any node in the graph.
+# Declared identically in cdifCatalogRecord, cdifCodelist and cdifConceptScheme; change
+# all three.
+# ------------------------------------------------------------
+cdifd:catalogRecordNotAClassShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:CatalogRecord ;
+    sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:severity sh:Violation ;
+    sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
+    .
+
+# ------------------------------------------------------------
+# Every schema:additionalType of a catalog record is an IRI reference (R-CORE-11):
+# a label string is rejected here, though other nodes may carry one.
+# Declared identically in cdifCatalogRecord, cdifCodelist and cdifConceptScheme; change
+# all three.
+# ------------------------------------------------------------
+cdifd:catalogRecordAdditionalTypeIRIShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this <http://schema.org/additionalType> <http://www.w3.org/ns/dcat#CatalogRecord> .
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path <http://schema.org/additionalType> ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Violation ;
+        sh:message "Every schema:additionalType of a catalog record must be an IRI reference, written {\"@id\": ...}."
+    ] .

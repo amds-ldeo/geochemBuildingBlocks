@@ -18,8 +18,10 @@ was cut.** Read the declared version, never the name:
     snapshot-2026-11-23                 2026-11-21   core/2.0
     snapshot-2026-11-23b                2026-11-23   core/2.0
     snapshot-2026-11-24                 2026-11-24   core/2.0
-    snapshot-2026-12-08                 2026-12-08   core/2.0   <- gBB main's pin
-    origin/main                         2026-12-08   core/2.0
+    snapshot-2026-12-08                 2026-12-08   core/2.0
+    snapshot-2026-12-15                 2026-12-15   core/2.0
+    snapshot-2026-12-16                 2026-12-16   core/2.0   <- gBB main's pin
+    origin/main                         2026-12-16   core/2.0
 
 So the `-16*` series is mBB's 1.1 maintenance line and the `-23*`/`-24` series is its 2.0
 line, and the two interleave by date: `snapshot-2026-11-23` was cut on the 21st, BEFORE
@@ -36,6 +38,75 @@ still removed `$defs/DataStructure` and renamed its whole property set. So an UN
 version is not evidence a bump is safe; it only means the version carries no signal. Diff the
 content. The grep that answers it per profile:
 `git grep -hoE 'w3id\.org/cdif/[a-z_]+/[0-9.]+' <tag> -- '_sources/**/schema.yaml' | sort -u`.
+
+**`snapshot-2026-12-08` -> `snapshot-2026-12-15` is the LIMIT CASE of that rule: all ELEVEN
+declared versions are byte-identical across the two tags, and the content still changed in five
+ways that each fail validation outright.** Run the grep above against both tags and the outputs
+are indistinguishable, so there is no version to read -- yet `cdi:` was rebound from
+DDI-CDI/1.0/RDF/ to /1.1/RDF/ (a `const` in cdifCore, so a record left on 1.0 fails the context
+pin AND goes unselected by every class-targeted shape); `cdif:name` was retired for `schema:name`
+as ONE PLAIN STRING on five component and variable types; `cdif:isDefinedByVariable` was rolled
+BACK to `cdif:isDefinedByRepresentedVariable`, undoing the rename gBB had adopted one pin earlier
+(#342) -- so a rename can reverse, and "we already migrated that" is not a reason to skip it;
+and `dqv:value` stopped accepting a number. The previous entry in this rule at least had SOME
+version movement to notice. This one has none at all.
+
+**gBB WAS DELIBERATELY RED AGAINST `snapshot-2026-12-15` ON ONE PROPERTY, AND WAITING WAS THE
+FIX.** That pin also made `dqv:isMeasurementOf` an array (`type: array`, `minItems: 1`,
+`required`). It was an UPSTREAM ERROR, confirmed by its author on 2026-12-15: a quality
+measurement is of ONE quality measure, which is what pairs it with the single `dqv:value`. gBB
+held the single value across three gates -- `validate_examples` at 617/658, `validate_counterexamples`
+at 27 of 45 (every one a base example blocked before its mutation, so no constraint had stopped
+biting) and `audit_building_blocks` with zero distinct non-`isMeasurementOf` messages -- rather than
+churn 542 occurrences across 129 example files into a shape already known to be wrong and then
+churn them back. `snapshot-2026-12-16` restored the single value and the hold ended in a pin move.
+
+Two things that held through it are worth keeping:
+
+- `docs/audit_baseline.json` was NOT accepted while red. Writing a known-temporary failure into a
+  baseline makes the next reader remove it again, and in the window between, the baseline asserts
+  something nobody believes.
+- `schema_path_emitter.ARRAY_VALUED` does NOT list the key. The one-line addition there was the
+  obvious mechanical fix, it was briefly made, and the comment in that file exists to stop the
+  next reader re-making it.
+
+The general rule this instance sharpens: **a vendored schema is evidence of what upstream currently
+SAYS, not of what the model MEANS.** When the two disagree, the corpus follows the model and waits
+for the schema to catch up -- the same ordering as "the corpus moves first, then the schema", read
+from the other end. Migrating to a known-wrong shape to turn a gate green is the failure mode, not
+the fix.
+
+**`snapshot-2026-12-15` -> `snapshot-2026-12-16` is the THIRD CONSECUTIVE BUMP WITH NO VERSION
+MOVEMENT, and it reads as a documentation release while carrying real tightenings.** All six
+declared profile versions are byte-identical again. 74 of the 86 vendored files changed, which
+looks alarming, and most of it IS prose: upstream swept dated change-history notes ("until
+2026-12-14", "review G6") out of its descriptions and reworded them as timeless statements. The
+way to tell the difference is to parse both revisions and compare them with `description`, `title`
+and `$comment` STRIPPED -- 27 of the 47 vendored `schema.yaml` are then byte-identical and 20 are
+not. Do that before reading 1,884 diff lines by hand; a line-count diff cannot separate a reworded
+sentence from a new `required` entry.
+
+What the 20 actually carry, in two themes plus three one-offs:
+
+- **`@type` became `required` in nine places**, including two class ROOTS that gBB emits
+  everywhere: `schemaorgProperties/additionalProperty` (now `[@type, schema:name, schema:value]`)
+  and `cdifDataType/cdifPhysicalMapping`. Also `actionResult`, `monetaryGrant`, the
+  `includedInDataCatalog` node, the codelist identifier branch, `action`'s `schema:object`,
+  `schema:target` and `schema:query-input` items, and the manifest's and dataDownload's
+  `schema:height`/`schema:width`.
+- **Every url-ish property gained an absolute-IRI `pattern`** (`^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$`
+  -- a scheme, a colon, no whitespace) at fourteen nodes: `schema:url` on cdifCore, identifier,
+  instrument, codelist, the three `cdifProvActivity` plan types, `person`'s contactPoint and
+  `linkRole`'s target; `schema:contentUrl` on dataDownload and the manifest's resourcePartItem;
+  plus `dcterms:relation`, `time:hasTRS` and `variableMeasured`'s url. A relative path or a bare
+  placeholder in any of those now fails.
+- **`labeledLink` was restructured**: `@type` went from an `anyOf` over `schema:CreativeWork` or
+  `dcat:Relationship` to `contains: schema:CreativeWork`, and `schema:url` moved out of a
+  conditional into unconditional `required`. A `dcat:Relationship`-only link is now rejected.
+- Two RELAXATIONS, which a bump narrative that only looks for tightenings will miss:
+  `schema:name` `minLength` on instruments and instrument components went 3 -> 1, and
+  `organization`'s ten-member `@type` enum was removed outright.
+- `person`'s `schema:affiliation` now also accepts an array.
 
 **`snapshot-2026-11-16b` is therefore the NEWEST 1.1-conformance snapshot**, which is what
 makes it the right pin for gBB's 1.1 line. The compromise this file documents is narrow —

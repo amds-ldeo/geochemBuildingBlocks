@@ -743,7 +743,7 @@ def _generate_context_jsonld() -> str:
         "@context": {
             "schema": "http://schema.org/",
             "ada": "https://ada.astromat.org/metadata/",
-            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
             "csvw": "http://www.w3.org/ns/csvw#",
             "prov": "http://www.w3.org/ns/prov#",
             "spdx": "http://spdx.org/rdf/terms#",
@@ -858,7 +858,7 @@ def _generate_examples_yaml(cfg: dict, profile_name: str) -> str:
   prefixes:
     schema: http://schema.org/
     ada: https://ada.astromat.org/metadata/
-    cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+    cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
     prov: http://www.w3.org/ns/prov#
     dcterms: http://purl.org/dc/terms/
   snippets:

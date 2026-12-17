@@ -40,7 +40,7 @@ _TAPP_TYPE = ["prov:Plan", "schema:Action", "ada:TAPPDefinition", "bios:LabProto
 # declare it already use (and RFC 2606 reserves it for documentation); one prefix, one IRI.
 _CTX = {"schema": "http://schema.org/", "ada": "https://ada.astromat.org/metadata/",
         "ex": "https://example.org/",
-        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "prov": "http://www.w3.org/ns/prov#",
+        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/", "prov": "http://www.w3.org/ns/prov#",
         "bios": "https://bioschemas.org/", "dqv": "http://www.w3.org/ns/dqv#"}
 
 
@@ -434,8 +434,34 @@ def numify(raw, dtype):
     return raw, None
 
 
-def placeholder(m, item, sidecar):
-    """A schema-satisfying placeholder value for a direct/scalar terminal."""
+# Terminal properties whose value upstream CDIF constrains to an ABSOLUTE IRI
+# (`pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$`, added at the snapshot-2026-12-16 pin). A text
+# sentinel cannot satisfy that, so these take the nil-reason IRI instead -- the same
+# _tapp_lib.SENTINEL_URL that fill_structural_gaps and build_tapp_examples already use, not a new
+# spelling.
+#
+# KEYED ON THE TERMINAL PROPERTY, NOT ON THE DATA TYPE, and that distinction is the whole point.
+# build_tapp_examples.sentinel_by_jtype keys on the workbook Data Type (`jtype == "uri"`), which is
+# right where it is called with the leaf's own schema in hand; reused here it would be far too
+# broad. `URI / DOI`, `URI / IGSN` and `URI / DOI / Text` all map to jtype "uri" and cover 499
+# sidecar rows, whose terminals include `schema:identifier` (Laboratory ID) and
+# `schema:target.schema:name` (Procedure Reference(s)) -- a nil IRI in a NAME slot is simply wrong.
+# Exactly ONE row in the whole corpus terminates at a patterned node: Module Core's
+# `Coupled Procedure DOI`, at
+# `$Dataset.schema:relatedLink[schema:linkRelationship='coupledProcedure'].schema:target.schema:url`.
+# schema:contentUrl is listed because upstream patterns it identically and a sidecar could
+# terminate there; dcterms:relation and time:hasTRS are patterned too but are reachable by no
+# schema path, so they are not guessed at here.
+IRI_VALUED_TERMINALS = frozenset({"schema:url", "schema:contentUrl"})
+
+
+def placeholder(m, item, sidecar, prop=None):
+    """A schema-satisfying placeholder value for a direct/scalar terminal.
+
+    `prop` is the terminal property the value is being written to, which the caller already has as
+    `parsed.segments[-1].prop`. It is what decides the IRI case above; without it this function
+    cannot tell a url slot from a name slot carrying the same Data Type.
+    """
     name = sidecar.get(item, {}).get("name") or b.camel(item)
     dl = (m.get("dt") or "").lower()
     if "controlled" in dl:
@@ -466,6 +492,11 @@ def placeholder(m, item, sidecar):
         return 1
     if "numeric" in dl or "number" in dl:
         return 1.0
+    # An absolute-IRI slot cannot take a text sentinel: the named form is not a URI and fails the
+    # pattern, and linkRole's target then satisfies NEITHER branch of its `anyOf` (schema:url or
+    # schema:name), so the node fails outright. 62 -P0 examples carried exactly that.
+    if prop in IRI_VALUED_TERMINALS:
+        return _sent.SENTINEL_URL
     # The fifth spelling of the text sentinel, and the one no consumer was filtering: "example
     # <name>" looked like an illustrative value rather than an absent one. A synthetic -P0 has no
     # source at all, so "no value available" is the honest reading, and sharing the prefix means
@@ -1203,7 +1234,10 @@ def build_example(tapp, values=None, emit_reported_property=False):
                 e.insert(roots[parsed.root], trunc, element=e.Leaf(elem))
                 continue
             if not pub:
-                e.insert(roots[parsed.root], parsed, placeholder(m, item, sidecar))
+                e.insert(roots[parsed.root], parsed,
+                         e.string_only_value(parsed.segments[-1].prop,
+                                             placeholder(m, item, sidecar,
+                                                         prop=parsed.segments[-1].prop)))
                 continue
             val = strip_annotation(values[item], m)
             # The same ruling placeholder() records above, now for a TRANSCRIBED value. A
@@ -1224,7 +1258,11 @@ def build_example(tapp, values=None, emit_reported_property=False):
                     qv = quantitative_placeholder(m.get("dt"))
                     qv["schema:value"] = num
                     val = qv
-            e.insert(roots[parsed.root], parsed, val)
+            # dqv:value admits no number upstream; a numeric Data Type there still yields one
+            # from numify/placeholder, so it is rendered as text at the point of insertion. One
+            # rule, read from schema_path_emitter by both branches.
+            e.insert(roots[parsed.root], parsed,
+                     e.string_only_value(parsed.segments[-1].prop, val))
     out = {r: e.to_instance(o) for r, o in roots.items()}
     for v in out.values():
         normalize_instrument_tree(v)

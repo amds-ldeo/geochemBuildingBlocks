@@ -34,7 +34,7 @@ WIKIDATA_INSTRUMENT = ex.WIKIDATA_INSTRUMENT
 # which is how 537 examples ended up missing this one. Worth consolidating.
 CTX = {"schema": "http://schema.org/", "ada": "https://ada.astromat.org/metadata/",
        "ex": "https://example.org/",
-       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "bios": "https://bioschemas.org/", "prov": "http://www.w3.org/ns/prov#"}
+       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/", "bios": "https://bioschemas.org/", "prov": "http://www.w3.org/ns/prov#"}
 SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
        "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9"}
 

@@ -1,0 +1,46 @@
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:          <http://www.w3.org/ns/shacl#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:      <http://schema.org/>.
+@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
+
+
+cdifd:CDIFOrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Organization ;
+    sh:or (
+		[sh:property cdifd:organizationNameProperty ;]
+		[sh:property [
+			sh:path schema:identifier;
+			sh:minCount 1 ;
+			sh:nodeKind sh:IRIOrLiteral ;
+			# sh:severity sh:Info ;
+			sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ; 
+			]
+		]
+	);
+	# The value check lives OUTSIDE the sh:or above: inside it, the datatype on
+	# schema:name runs only when name is the branch that satisfies the or, so an
+	# organization with an IRI @id would pass with `schema:name: 42`. No minCount --
+	# presence is the or's business.
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:message "schema:name of an Organization, if given, must be a string."
+	];
+#	sh:minCount 1;
+#	sh:severity sh:Info;
+    sh:message "Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this." 
+	.
+	
+cdifd:organizationNameProperty
+# names must be a literal, .
+    a sh:PropertyShape ;
+    sh:path schema:name;
+	sh:minCount 1 ;
+    sh:datatype xsd:string ;
+	sh:minLength 1 ;
+	# sh:severity sh:Warning ;
+    sh:message "a label (schema:name) for the Organization must be provided, and must not be empty"
+    .

@@ -1039,6 +1039,56 @@ snapshot and this one was already stale. And when a change moves one committed b
 what OTHER baselines exist -- `git grep -l census docs/` costs nothing, and a second baseline
 that nobody updated fails exactly like a real regression.
 
+## 21. The fix for #20 was a lossy grep, and 92 files were validated by nothing
+
+#20 ended with a rule: the authority on what gates is the WORKFLOW, never a tool list in prose,
+so **re-derive it, never quote it**. `CLAUDE.md` duly shipped the derivation as a command. The
+command was wrong:
+
+    grep -hoE "python tools/[a-z_]+\.py" .github/workflows/*.yml | sort -u
+
+A lowercase character class cannot match a camelCase filename. `check_productType.py` is a step
+of `check-examples.yml` and was **invisible to every re-derivation of the gate set**, so the
+eleven gates I ran during the `snapshot-2026-12-15` bump, and reported on, were not the gate set.
+The replacement authority had the same defect as the prose list it replaced, one layer down --
+and it was more dangerous, because a command LOOKS measured. I reported "the real gate set is 11"
+with the confidence of someone who had just derived it.
+
+It also mislabels in the other direction. Of the 15 strings the corrected grep returns, two
+appear only inside an `echo` remediation hint, and **both WRITE when run**
+(`make_draft_xlsx_twin.py --refresh`, `apply_productType_enum.py --write`). Running the grep's
+output as a checklist dirties the tree with the command meant to verify it.
+
+The second finding came from the same session and is the larger one. The 92 files in
+`_sources/registry/vocab/` each declare conformance to the CDIF codelist profile in their own
+`$schema`, and **nothing validated them, ever**. Not by oversight in any one check, but by
+construction in all of them: `validate_examples` globs `example*.json`, `audit_building_blocks`
+walks building-block directories, and `registry/vocab` holds no `schema.yaml` and no
+`bblock.json`. Every per-block tool skipped the directory because the directory is not a block.
+
+The pin bump made a concept's `@type` required (review G2). All 92 files satisfied it -- the
+generators were already right -- and that is the point: **the corpus was correct and the repo
+was asserting nothing about it.** The next upstream tightening would have surfaced in ADA's
+registry ingest, which is the one place in this ecosystem where a failure is someone else's
+afternoon.
+
+`tools/check_vocab_codelists.py` now validates all 92 against the VENDORED profile, and its
+first run found a third thing: four files still naming `snapshot-2026-11-16b`, two pin
+generations stale. `build_vocab_catalog.py` deliberately PROTECTS the four schemes other
+generators own, and **none of those generators was a stage of `regenerate.py`** -- so a pin bump
+stranded their artifacts in a place `Regenerate and diff` structurally cannot see, because drift
+only regenerates what the chain regenerates. The pin was the visible half; the scope notes of
+those two schemes still named `EPMA_TAPP_v25` against a wired `v96`, so they had drifted roughly
+80 sidecar revisions through every delivery import since. `build_instrument_codelist.py` became
+the `instrument-vocab` stage on 2026-12-16, which closes it for two of the four.
+
+**The rule.** A derivation is only an authority if you check what it FAILS to return -- run it,
+then diff its output against the workflow's actual `run:` steps, because a command that returns
+a plausible list reads as measurement whether or not it is one. And when a file class declares
+its own conformance, ask which check's glob or walk REACHES it; "every per-block tool skips it"
+is the expected answer for anything that is not a block, and that answer is not a gap in one
+check but the absence of any.
+
 ## The common thread
 
 In all of them, the failure was invisible from the outside because the signal said "success". What
@@ -1066,6 +1116,7 @@ exposed each one:
 | 18 | calling the function that uses the new name, instead of importing the module that contains it |
 | 19 | running the tool in the FOREGROUND and reading `$?`, then reading the orchestrator's own exit path before blaming it |
 | 20 | reading the required workflow's `run:` steps instead of a prose list of gates, and asking which OTHER committed baseline the change moves |
+| 21 | running the derivation and diffing its output against the workflow's real steps, then asking which check's glob REACHES a self-declaring file class |
 
 None of these needed cleverness. They needed looking at the thing itself instead of the badge on
 top of it.
