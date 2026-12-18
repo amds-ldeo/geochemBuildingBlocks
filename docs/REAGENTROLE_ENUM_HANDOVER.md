@@ -27,17 +27,24 @@ step-level standards still gain `ada:defaultStandards` rows, so their certified 
 `blankMaterial`, `coatingMaterial` and `reagent` are genuine non-standard materials and were never in
 scope.
 
-## THE ENUM HAS FOUR COPIES IN TWO REPOS
+## THE ENUM HAD FOUR COPIES IN TWO REPOS -- NOW IT HAS ONE
 
-This is the whole reason this file exists. gBB owns two of them; the other two are yours:
+**RESOLVED 2026-12-18**, both repos the same day. The forms app stopped restating the enum and now
+READS it from gBB's resolved `adaProduct` and `tappDefinition` (metadata `f6c74a2`); gBB collapsed
+its own two copies into one authored home. The table is kept as the record of what was there:
 
-| # | file | shape |
-|---|---|---|
-| 1 | `gBB/_sources/BaseSchema/geochemBaseProfile/schema.yaml` (~line 790) | YAML `enum` |
-| 2 | `gBB/_sources/BaseSchema/tappDefinition/schema.yaml` (~line 2012) | YAML `enum` |
-| 3 | `metadata/ada_metadata_forms/core/services/prov_activity.py` | `REAGENT_ROLES` tuple |
-| 4 | `metadata/ada_metadata_forms/templates/core/record_form_tabs.html` ~3273 | JS `REAGENT_ROLES` array |
-| 4b | the same template, ~5633 | a SEPARATELY hardcoded `<option>` list |
+| # | file | shape | now |
+|---|---|---|---|
+| 1 | `gBB/_sources/BaseSchema/geochemBaseProfile/schema.yaml` (~line 790) | YAML `enum` | **`$ref` into 2** |
+| 2 | `gBB/_sources/BaseSchema/tappDefinition/schema.yaml` (~line 2012) | YAML `enum` | **THE ONE HOME** |
+| 3 | `metadata/ada_metadata_forms/core/services/prov_activity.py` | `REAGENT_ROLES` tuple | reads gBB |
+| 4 | `metadata/ada_metadata_forms/templates/core/record_form_tabs.html` ~3273 | JS `REAGENT_ROLES` array | reads gBB |
+| 4b | the same template, ~5633 | a SEPARATELY hardcoded `<option>` list | reads gBB |
+
+**This table UNDERCOUNTED the forms side.** It found three copies there by grepping for the two
+shapes it already knew; the forms session reports **five** -- those three plus the new-TAPP dialog
+and the method editor's selects, and a sixth free-text field. Enumerating a field's readers by the
+code shape you have already found is `SILENT_SUCCESS` #17, arriving here in the handover itself.
 
 4 and 4b are two copies inside one file, so the template can drift against itself. `prov_activity.py`
 says it plainly: values outside these sets *"make the document invalid, so the form offers them as
@@ -62,13 +69,30 @@ resulting record. That is the failure the mirror exists to prevent, arriving bac
    copy; fixing only `REAGENT_ROLES` leaves the `<option>` list offering them.
 4. **Then** gBB removes them from homes 1 and 2, regenerates, and runs the gates.
 
-Steps 1-3 are `amds-ldeo/metadata`'s. Step 4 is gBB's. This session read your repo but did not edit
-it -- sibling-repo boundary.
+Steps 1-3 were `amds-ldeo/metadata`'s and are **DONE** (2026-12-18). Step 1 measured **0 uses** of
+either term: `method_registry.method_definitions` 511 rows (which uses `secondaryStandard` 72,
+`primaryStandard` 6, `coatingMaterial` 1), and `ada2` and `ada_subjects` `json_table` 7,447 rows
+each, whose corpus generator writes no `ada:reagentRole` at all. So step 2 had nothing to migrate,
+and step 3 fell out of the consolidation -- the copies are gone, so the form stops offering a term
+the moment gBB drops it. Step 4 is gBB's and is **DONE** in this change.
+
+The forms' reader pools both schemas and requires exactly one distinct enum array, raising
+`ValueError` naming each variant if they disagree. It SKIPS a node with no `enum`, which is why
+gBB's `$ref` is safe: resolution promotes rather than inlines at the point of use, so one node
+carries a bare internal `$ref` -- idiomatic here, 145 of them already -- while `adaProduct` still
+yields the one array the reader needs. Do not "fix" that node by restating the enum: that would
+recreate copy 1.
 
 ## What gBB has done, and what is still PENDING
 
-**PENDING as of this writing (2026-12-18).** `Module_CompositionQC`'s *Secondary Reference
-Materials* row is gBB's ONLY live use of `referenceMaterial`:
+**DONE 2026-12-18.** `Module_CompositionQC`'s *Secondary Reference Materials* row was gBB's only
+live use of `referenceMaterial` in a sidecar, and has been re-selected to `secondaryStandard`. One
+further use was found in a STATIC example that no generator rewrites --
+`geochemBaseProfile/examplegeochemBaseProfile.json`, a "Multi-element tuning solution, 1 ug/L" --
+and became `reagent` on Stephen's call, a tuning solution being a consumable rather than a material
+whose accepted values are used. A bare substring grep for `referenceMaterial` reads 297 files and
+is useless here: it matches the enum DECLARATION inlined into every resolved schema. Count uses as
+a VALUE, in `example*.json`, or you will measure the schema and call it the corpus. The row was:
 
 ```
 $Dataset.prov:wasGeneratedBy.schema:instrument[ada:reagentRole='referenceMaterial'].schema:name
