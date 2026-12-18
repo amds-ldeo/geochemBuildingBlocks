@@ -708,12 +708,7 @@ $defs:
         'schema:description':
           type: string
         'ada:toolRole':
-          type: string
-          enum:
-            - acquisition
-            - dataReduction
-            - processing
-            - visualization
+          $ref: ../tappDefinition/schema.yaml#/$defs/RoleTool
       required:
         - '@type'
         - schema:name
@@ -786,15 +781,7 @@ $defs:
                 'schema:name':
                   type: string
         'ada:reagentRole':
-          type: string
-          enum:
-            - primaryStandard
-            - secondaryStandard
-            - interferenceStandard
-            - blankMaterial
-            - coatingMaterial
-            - referenceMaterial
-            - reagent
+          $ref: ../tappDefinition/schema.yaml#/$defs/RoleReagent
       required:
         - '@type'
         - schema:name

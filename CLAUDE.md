@@ -762,6 +762,16 @@ only as a mis-profiled record in ADA. Key rules, detailed in `docs/CONFORMANCE_S
     `tappDefinition#/$defs/Kind*`. The plan and its steps carry their resources the same way
     (`tappDefinition#/$defs/PlanResource`), so plan and run match key for key; `ada:toolRole` and
     `ada:reagentRole` stay as geochem additions.
+  - **Each role enum is authored ONCE, in `tappDefinition`, and `geochemBaseProfile` `$ref`s it**
+    (2026-12-18). `$defs/ComputationalTool/properties/ada:toolRole` and
+    `$defs/Reagent/properties/ada:reagentRole` are the homes; do NOT restate either enum in
+    `geochemBaseProfile`, which is where the second copy used to live. The forms app READS them out
+    of gBB's resolved `adaProduct` and `tappDefinition` and raises `ValueError` on any disagreement,
+    so a re-added copy breaks a sibling repo rather than this one -- it has no copy of its own left
+    to disagree with. Resolution PROMOTES rather than inlines at the point of use, so one resolved
+    node carries a bare internal `$ref` and no `enum`; that is correct and their reader skips it.
+    `interferenceStandard` and `referenceMaterial` were retired the same day, against 0 uses in all
+    three ADA stores; `docs/REAGENTROLE_ENUM_HANDOVER.md` is the record.
   - The TAPP link is `schema:actionProcess {"@id": <tapp>}` when the activity records no workflow,
     and otherwise `schema:isBasedOn {"@id": <tapp>}` on its inline `schema:HowTo` — one path finds
     it either way, `prov:wasGeneratedBy/schema:actionProcess/schema:isBasedOn?`. Both references are

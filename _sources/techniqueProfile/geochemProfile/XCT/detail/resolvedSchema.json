@@ -408,13 +408,7 @@
                             "type": "string"
                           },
                           "ada:toolRole": {
-                            "type": "string",
-                            "enum": [
-                              "acquisition",
-                              "dataReduction",
-                              "processing",
-                              "visualization"
-                            ]
+                            "$ref": "#/$defs/RoleTool"
                           }
                         },
                         "required": [
@@ -921,16 +915,7 @@
                             ]
                           },
                           "ada:reagentRole": {
-                            "type": "string",
-                            "enum": [
-                              "primaryStandard",
-                              "secondaryStandard",
-                              "interferenceStandard",
-                              "blankMaterial",
-                              "coatingMaterial",
-                              "referenceMaterial",
-                              "reagent"
-                            ]
+                            "$ref": "#/$defs/RoleReagent"
                           }
                         },
                         "required": [
@@ -4029,13 +4014,7 @@
                             "type": "string"
                           },
                           "ada:toolRole": {
-                            "type": "string",
-                            "enum": [
-                              "acquisition",
-                              "dataReduction",
-                              "processing",
-                              "visualization"
-                            ]
+                            "$ref": "#/$defs/RoleTool"
                           }
                         },
                         "required": [
@@ -4542,16 +4521,7 @@
                             ]
                           },
                           "ada:reagentRole": {
-                            "type": "string",
-                            "enum": [
-                              "primaryStandard",
-                              "secondaryStandard",
-                              "interferenceStandard",
-                              "blankMaterial",
-                              "coatingMaterial",
-                              "referenceMaterial",
-                              "reagent"
-                            ]
+                            "$ref": "#/$defs/RoleReagent"
                           }
                         },
                         "required": [
@@ -8401,14 +8371,7 @@
                           }
                         },
                         "ada:toolRole": {
-                          "type": "string",
-                          "enum": [
-                            "acquisition",
-                            "dataReduction",
-                            "processing",
-                            "visualization"
-                          ],
-                          "description": "Role this software plays in the analytical workflow."
+                          "$ref": "#/$defs/RoleTool"
                         }
                       },
                       "required": [
@@ -8916,17 +8879,7 @@
                           }
                         },
                         "ada:reagentRole": {
-                          "type": "string",
-                          "enum": [
-                            "primaryStandard",
-                            "secondaryStandard",
-                            "interferenceStandard",
-                            "blankMaterial",
-                            "coatingMaterial",
-                            "referenceMaterial",
-                            "reagent"
-                          ],
-                          "description": "Role of this material in the method."
+                          "$ref": "#/$defs/RoleReagent"
                         },
                         "schema:citation": {
                           "description": "Publication reference for the standard's accepted values.",
@@ -11852,6 +11805,27 @@
         "@language"
       ],
       "additionalProperties": false
+    },
+    "RoleTool": {
+      "type": "string",
+      "enum": [
+        "acquisition",
+        "dataReduction",
+        "processing",
+        "visualization"
+      ],
+      "description": "Role this software plays in the analytical workflow. THE ONE HOME for this enum: geochemBaseProfile $refs it rather than restating it, and the ada_metadata_forms app READS it from the resolved output. Do not inline a copy anywhere."
+    },
+    "RoleReagent": {
+      "type": "string",
+      "enum": [
+        "primaryStandard",
+        "secondaryStandard",
+        "blankMaterial",
+        "coatingMaterial",
+        "reagent"
+      ],
+      "description": "Role of this material in the method. THE ONE HOME for this enum, as RoleTool above. interferenceStandard and referenceMaterial were retired 2026-12-18 against 0 uses in ada2, ada_subjects and method_registry."
     },
     "WorkflowHowTo": {
       "type": "object",
