@@ -306,7 +306,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.adaProduct
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/adaProduct/schema.yaml
     x-schema-id: https://w3id.org/adaJSONLD/schema/3.0
     x-schema-version: https://json-schema.org/draft/2020-12/schema
@@ -399,7 +399,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.geochemProduct
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemProduct/schema.yaml
     x-schema-id: https://w3id.org/geochem/schema/geochemProduct/1.0
     x-schema-version: https://json-schema.org/draft/2020-12/schema
@@ -2679,13 +2679,9 @@ x-defs:
             type: string
             x-jsonld-id: http://schema.org/description
           ada:toolRole:
-            type: string
-            enum:
-            - acquisition
-            - dataReduction
-            - processing
-            - visualization
             x-jsonld-id: https://ada.astromat.org/metadata/toolRole
+            allOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/adaProfile/FTICRMS/profile-ada/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/RoleTool
         required:
         - '@type'
         - schema:name
@@ -2767,16 +2763,9 @@ x-defs:
                   x-jsonld-id: http://schema.org/name
             x-jsonld-id: http://schema.org/inDefinedTermSet
           ada:reagentRole:
-            type: string
-            enum:
-            - primaryStandard
-            - secondaryStandard
-            - interferenceStandard
-            - blankMaterial
-            - coatingMaterial
-            - referenceMaterial
-            - reagent
             x-jsonld-id: https://ada.astromat.org/metadata/reagentRole
+            allOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/adaProfile/FTICRMS/profile-ada/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/RoleReagent
         required:
         - '@type'
         - schema:name
@@ -2873,7 +2862,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.geochemBaseProfile
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemBaseProfile/schema.yaml
     x-schema-id: https://w3id.org/geochem/schema/geochemBaseProfile/1.0
     x-schema-version: https://json-schema.org/draft/2020-12/schema
@@ -7884,6 +7873,28 @@ x-defs:
     - schema:name
     - schema:measurementTechnique
     $defs:
+      RoleTool:
+        type: string
+        enum:
+        - acquisition
+        - dataReduction
+        - processing
+        - visualization
+        description: 'Role this software plays in the analytical workflow. THE ONE
+          HOME for this enum: geochemBaseProfile $refs it rather than restating it,
+          and the ada_metadata_forms app READS it from the resolved output. Do not
+          inline a copy anywhere.'
+      RoleReagent:
+        type: string
+        enum:
+        - primaryStandard
+        - secondaryStandard
+        - blankMaterial
+        - coatingMaterial
+        - reagent
+        description: Role of this material in the method. THE ONE HOME for this enum,
+          as RoleTool above. interferenceStandard and referenceMaterial were retired
+          2026-12-18 against 0 uses in ada2, ada_subjects and method_registry.
       WorkflowHowTo:
         type: object
         description: The method's standard workflow expressed as a schema:HowTo. Contains
@@ -8935,14 +8946,9 @@ x-defs:
               $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/adaProfile/FTICRMS/profile-ada/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTermOrString_schema
             x-jsonld-id: http://schema.org/additionalType
           ada:toolRole:
-            type: string
-            enum:
-            - acquisition
-            - dataReduction
-            - processing
-            - visualization
-            description: Role this software plays in the analytical workflow.
             x-jsonld-id: https://ada.astromat.org/metadata/toolRole
+            allOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/adaProfile/FTICRMS/profile-ada/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/RoleTool
         required:
         - '@type'
         - schema:name
@@ -9027,17 +9033,9 @@ x-defs:
               $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/adaProfile/FTICRMS/profile-ada/schema-oas3.0.yaml#/x-defs/Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_cdifDataType_cdifConceptOrTermOrString_schema
             x-jsonld-id: http://schema.org/additionalType
           ada:reagentRole:
-            type: string
-            enum:
-            - primaryStandard
-            - secondaryStandard
-            - interferenceStandard
-            - blankMaterial
-            - coatingMaterial
-            - referenceMaterial
-            - reagent
-            description: Role of this material in the method.
             x-jsonld-id: https://ada.astromat.org/metadata/reagentRole
+            allOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/adaProfile/FTICRMS/profile-ada/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/RoleReagent
           schema:citation:
             description: Publication reference for the standard's accepted values.
             anyOf:
@@ -12117,5 +12115,5 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.adaProfile.FTICRMS.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-17'
+  dateOfLastChange: '2026-12-18'
 x-schema-version: https://json-schema.org/draft/2020-12/schema
