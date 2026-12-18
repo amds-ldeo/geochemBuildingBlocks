@@ -62,6 +62,22 @@ ex:labxctTAPP-Genge2025 a schema1:Action,
     ada:analyticalMode "Single-volume" ;
     ada:applicableSampleDimensionRange "no value available: ada:applicableSampleDimensionRange" ;
     ada:beamHardeningCorrectionMethod "Hardware filter (LE4 inbuilt)" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ] ] ;
     ada:detectorType "2000 × 2000 CCD plane (16-bit)" ;
     ada:minimumSubVolumeOverlap -9999 ;
     ada:outputDataFormatDefault "missing" ;
@@ -70,7 +86,8 @@ ex:labxctTAPP-Genge2025 a schema1:Action,
                 "object abundance",
                 "particle volume",
                 "shape factor" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -81,7 +98,8 @@ ex:labxctTAPP-Genge2025 a schema1:Action,
     ada:samplingUnitSelectionCriteriaDefault "no value available: ada:samplingUnitSelectionCriteriaDefault" ;
     ada:samplingUnitType "Sub-volume > Grain (sub-samples A0180-A and A0180-B; size and shape factor reported per microchondrule / sulphide-silicate object)" ;
     ada:targetFeature "Microchondrules (SSOs); 3D volume fraction" ;
-    ada:targetMaterialTemplate [ ada:targetMaterialColumns [ schema1:name "no value available: schema:name" ;
+    ada:targetMaterialTemplate [ ada:targetMaterialColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "targetMaterial" ;
                     schema1:valueRequired true ;

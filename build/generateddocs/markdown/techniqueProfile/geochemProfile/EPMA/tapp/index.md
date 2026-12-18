@@ -344,16 +344,6 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -612,6 +602,18 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -705,6 +707,54 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
       "schema:HowTo"
     ],
     "schema:name": "EPMA analytical workflow"
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
   },
   "schema:variableMeasured": [
     {
@@ -1063,16 +1113,6 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -1331,6 +1371,18 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -1425,6 +1477,54 @@ epmaTAPP instance derived from Ma+2015 | Caltech GPS | WDS Point Analysis (JEOL 
     ],
     "schema:name": "EPMA analytical workflow"
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -1501,6 +1601,24 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
     ada:analyticalMode "WDS Point Analysis" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "CITZAF (Armstrong 1995)" ;
@@ -1560,6 +1678,14 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -1589,7 +1715,6 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -1616,6 +1741,18 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -1748,12 +1885,6 @@ ex:epmaTAPP-Ma2015 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -2162,16 +2293,6 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -2433,6 +2554,18 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -2516,6 +2649,54 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -2862,16 +3043,6 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -3133,6 +3304,18 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -3216,6 +3399,54 @@ epmaTAPP instance derived from Hu+2020 | IGGCAS | WDS Point Analysis (JEOL JXA-8
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -3285,6 +3516,24 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
             schema1:url "https://doi.org/10.1016/j.gca.2019.06.012" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "Bence-Albee" ;
@@ -3347,6 +3596,14 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -3376,7 +3633,6 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ;
             ada:targetMaterialDeclaration "maskelynite; melt inclusion glasses; silica glasses; coesite aggregates; mesostasis — 'Quantitative analyses of maskelynite, melt inclusion glasses, silica glasses, coesite aggregates, and mesostasis were conducted by EPMA' (p.2)" ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
@@ -3404,6 +3660,18 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -3536,12 +3804,6 @@ ex:epmaTAPP-Hu2020 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -3955,16 +4217,6 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -4224,6 +4476,54 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -4576,16 +4876,6 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -4845,6 +5135,54 @@ epmaTAPP instance derived from Liu+2016_UT | Cameca SX100 | WDS Mapping (U.Tenne
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -4910,6 +5248,24 @@ ex:epmaTAPP-Liu2016 a schema1:Action,
             schema1:url "https://doi.org/10.1111/maps.12726" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -4980,7 +5336,6 @@ ex:epmaTAPP-Liu2016 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -5009,6 +5364,18 @@ ex:epmaTAPP-Liu2016 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -5118,12 +5485,6 @@ ex:epmaTAPP-Liu2016 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -5523,16 +5884,6 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -5792,6 +6143,54 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -6130,16 +6529,6 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -6399,6 +6788,54 @@ epmaTAPP instance derived from Liu+2016_Cal | JEOL JXA-8200 | WDS Point Analysis
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -6463,6 +6900,24 @@ ex:epmaTAPP-Liu2016-2 a schema1:Action,
             schema1:url "https://doi.org/10.1111/maps.12726" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -6533,7 +6988,6 @@ ex:epmaTAPP-Liu2016-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -6562,6 +7016,18 @@ ex:epmaTAPP-Liu2016-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -6663,12 +7129,6 @@ ex:epmaTAPP-Liu2016-2 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -7087,16 +7547,6 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -7354,6 +7804,18 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -7447,6 +7909,54 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
       "schema:HowTo"
     ],
     "schema:name": "EPMA analytical workflow"
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
   },
   "schema:variableMeasured": [
     {
@@ -7804,16 +8314,6 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -8071,6 +8571,18 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -8165,6 +8677,54 @@ epmaTAPP instance derived from Ma+2017 | JEOL 8200 | WDS Point Analysis (Caltech
     ],
     "schema:name": "EPMA analytical workflow"
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -8241,6 +8801,24 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
     ada:analyticalMode "WDS Point Analysis" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "CITZAF (Armstrong 1995)" ;
@@ -8299,6 +8877,14 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -8327,7 +8913,6 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -8354,6 +8939,18 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -8486,12 +9083,6 @@ ex:epmaTAPP-Ma2017 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -8889,16 +9480,6 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -9164,6 +9745,18 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -9238,6 +9831,54 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
         ],
         "schema:position": 2,
         "ada:detectionLimitMethod": "no value available: ada:detectionLimitMethod"
+      }
+    ]
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -9577,16 +10218,6 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -9852,6 +10483,18 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -9929,6 +10572,54 @@ epmaTAPP instance derived from Frank+2023 | Cameca SX100 | WDS Point Analysis (A
       }
     ]
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -9993,6 +10684,24 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
             schema1:url "https://doi.org/10.1111/maps.14083" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -10051,6 +10760,14 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -10079,7 +10796,6 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -10110,6 +10826,18 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -10242,12 +10970,6 @@ ex:epmaTAPP-Frank2023 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -10677,16 +11399,6 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -10912,6 +11624,54 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
       "schema:HowTo"
     ],
     "schema:name": "EPMA analytical workflow"
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
   },
   "schema:variableMeasured": [
     {
@@ -11280,16 +12040,6 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -11516,6 +12266,54 @@ epmaTAPP instance derived from Broussard+2026 | JEOL JXA-8200 | WDS Mapping (Was
     ],
     "schema:name": "EPMA analytical workflow"
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -11589,6 +12387,24 @@ ex:epmaTAPP-Broussard2026 a schema1:Action,
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
     ada:analyticalMode "WDS Point Analysis" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "CITZAF (Armstrong 1995)" ;
@@ -11643,7 +12459,6 @@ ex:epmaTAPP-Broussard2026 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "CO2",
                 "F",
@@ -11664,6 +12479,18 @@ ex:epmaTAPP-Broussard2026 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -11765,12 +12592,6 @@ ex:epmaTAPP-Broussard2026 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -12181,16 +13002,6 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -12455,6 +13266,18 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -12538,6 +13361,54 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -12882,16 +13753,6 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -13156,6 +14017,18 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -13239,6 +14112,54 @@ epmaTAPP instance derived from Seifert+2026 | JEOL 8530 | WDS Point Analysis (AR
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -13306,6 +14227,24 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
             schema1:url "https://doi.org/10.1111/maps.70167" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -13371,6 +14310,14 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -13397,7 +14344,6 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Ca",
                 "Cl",
@@ -13425,6 +14371,18 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -13564,12 +14522,6 @@ ex:epmaTAPP-Seifert2026 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -13950,16 +14902,6 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -14072,6 +15014,54 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
       "schema:HowTo"
     ],
     "schema:name": "EPMA analytical workflow"
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
   },
   "schema:variableMeasured": [
     {
@@ -14391,16 +15381,6 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -14514,6 +15494,54 @@ epmaTAPP instance derived from Pang+2016 | JEOL JXA-8100 | WDS Point Analysis (N
     ],
     "schema:name": "EPMA analytical workflow"
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -14578,6 +15606,24 @@ ex:epmaTAPP-Pang2016 a schema1:Action,
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
     ada:analyticalMode "WDS Point Analysis" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "ZAF" ;
@@ -14610,7 +15656,6 @@ ex:epmaTAPP-Pang2016 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ;
             ada:targetMaterialDeclaration "plagioclase and its polymorphs — 'Measurements of most minerals were performed with a focused beam ... whereas measurements of plagioclase and its polymorphs were performed with a defocused beam'; the other minerals are not listed (EPMA data in Supplementary Table 4)" ] ;
     ada:targetSpeciesTemplate [ ada:targetSpeciesColumns [ a schema1:PropertyValueSpecification ;
@@ -14629,6 +15674,18 @@ ex:epmaTAPP-Pang2016 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ;
             ada:targetSpeciesDeclaration "N — no element is named in the paper; the analysed elements are in Supplementary Table 4, which is not in the archived PDF" ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/module/SamplingUnitSelection/preAnalysisImagingAndScreeningDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "SEM petrography — \"The petrographic texture of NWA 8003 was observed using a JEOL 7000F field emission gun scanning electron microscope (FEG-SEM) at Hokkaido University\" (p.7); phase identifications also rest on Raman spectra and EBSD patterns (p.4)" ;
@@ -14675,12 +15732,6 @@ ex:epmaTAPP-Pang2016 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -15068,16 +16119,6 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -15318,6 +16359,18 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -15401,6 +16454,54 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -15727,16 +16828,6 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -15977,6 +17068,18 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -16060,6 +17163,54 @@ epmaTAPP instance derived from McCoy+2025_SI | JEOL 8530F+ | WDS Point Analysis 
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -16126,6 +17277,24 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
             schema1:url "https://doi.org/10.1038/s41586-024-08495-6" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -16179,6 +17348,14 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -16207,7 +17384,6 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Ca",
                 "Fe",
@@ -16228,6 +17404,18 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -16360,12 +17548,6 @@ ex:epmaTAPP-McCoy2025 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -16761,16 +17943,6 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -17036,6 +18208,18 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -17121,6 +18305,54 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
       "schema:HowTo"
     ],
     "schema:name": "EPMA analytical workflow"
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
   },
   "schema:variableMeasured": [
     {
@@ -17456,16 +18688,6 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -17731,6 +18953,18 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -17817,6 +19051,54 @@ epmaTAPP instance derived from McCoy+2025_UA | Cameca SX-100 | WDS Point Analysi
     ],
     "schema:name": "EPMA analytical workflow"
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -17884,6 +19166,24 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
     ada:analyticalMode "WDS Point Analysis" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -17946,6 +19246,14 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -17974,7 +19282,6 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -18003,6 +19310,18 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -18135,12 +19454,6 @@ ex:epmaTAPP-McCoy2025-2 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -18465,16 +19778,6 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -18588,6 +19891,54 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
         ],
         "schema:position": 2,
         "ada:detectionLimitMethod": "no value available: ada:detectionLimitMethod"
+      }
+    ]
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -18854,16 +20205,6 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -18980,6 +20321,54 @@ epmaTAPP instance derived from Zega+2025 | Cameca SX-100 Ultra | WDS Point Analy
       }
     ]
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -19050,6 +20439,24 @@ ex:epmaTAPP-Zega2025 a schema1:Action,
             schema1:url "https://doi.org/10.1038/s41561-025-01741-0" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -19086,9 +20493,20 @@ ex:epmaTAPP-Zega2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/module/SamplingUnitSelection/preAnalysisImagingAndScreeningDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "SEM imaging and EDS mapping before the probe — particles were characterized by SE and BSE imaging and by EDS mapping of \"The compositional heterogeneity of the particles\" (p.9), and the paper's Fig. 1 pairs those BSE images with the EMPA data (p.2); the Methods list SEM before electron microprobe analysis without stating an explicit order" ;
@@ -19135,12 +20553,6 @@ ex:epmaTAPP-Zega2025 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -19502,16 +20914,6 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -19780,6 +21182,18 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -19857,6 +21271,54 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -20188,16 +21650,6 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -20466,6 +21918,18 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -20543,6 +22007,54 @@ epmaTAPP instance derived from Barnes+2025 | JEOL JXA-8230 | WDS Point Analysis 
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -20607,6 +22119,24 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
             schema1:url "https://doi.org/10.1038/s41550-025-02631-6" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -20674,6 +22204,14 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -20700,7 +22238,6 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -20728,6 +22265,18 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -20860,12 +22409,6 @@ ex:epmaTAPP-Barnes2025 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -21175,16 +22718,6 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -21293,6 +22826,54 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -21541,16 +23122,6 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -21659,6 +23230,54 @@ epmaTAPP instance derived from Barnes+2025 | Cameca SX100 | WDS Point Analysis (
       "schema:termCode": "epma"
     }
   ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -21723,6 +23342,24 @@ ex:epmaTAPP-Barnes2025-2 a schema1:Action,
             schema1:url "https://doi.org/10.1038/s41550-025-02631-6" ] ;
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "N/A" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "missing" ;
@@ -21756,9 +23393,20 @@ ex:epmaTAPP-Barnes2025-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/module/SamplingUnitSelection/preAnalysisImagingAndScreeningDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "SEM characterisation at the NHM — \"Olivine and pyroxene grains were identified and characterized at the NHM\" and \"Following characterization by SEM/EPMA, an additional carbon coat was added for a total thickness of ~30 nm\" (p.13); additional quantitative data came from a Zeiss EVO 15LS analytical SEM with an Oxford X-Max80 EDS (p.13)" ;
@@ -21805,12 +23453,6 @@ ex:epmaTAPP-Barnes2025-2 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -22223,16 +23865,6 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -22489,6 +24121,54 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
       "schema:HowTo"
     ],
     "schema:name": "EPMA analytical workflow"
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
   },
   "schema:variableMeasured": [
     {
@@ -22872,16 +24552,6 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/epmaTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -23139,6 +24809,54 @@ epmaTAPP instance derived from Neuman+2025 | WashU St. Louis | WDS Mapping (JEOL
     ],
     "schema:name": "EPMA analytical workflow"
   },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -23215,6 +24933,24 @@ ex:epmaTAPP-Neuman2025 a schema1:Action,
     schema1:variableMeasured [ schema1:defaultValue "no value available: schema:defaultValue" ;
             schema1:name "Calibration Factor and Determination Method" ] ;
     ada:analyticalMode "WDS Mapping" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> ] ;
     ada:edsAcquisitionMode "missing" ;
     ada:massAbsorptionCoefficients "missing" ;
     ada:matrixCorrectionMethod "ZAF" ;
@@ -23277,7 +25013,6 @@ ex:epmaTAPP-Neuman2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamDiameter>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamMode>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/beamRasterDimensions>,
-                <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard>,
                 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
@@ -23304,6 +25039,18 @@ ex:epmaTAPP-Neuman2025 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/timeDependentIntensityCorrection>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/epmaTAPP/xRayLineOverlapCorrectionsApplied> ] ;
     ada:wdsDeadTimeCorrection "missing" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/epmaTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/epmaTAPP/backgroundPosition> a schema1:PropertyValueSpecification ;
     schema1:name "Background Position(s)" ;
@@ -23413,12 +25160,6 @@ ex:epmaTAPP-Neuman2025 a schema1:Action,
     schema1:name "Beam Raster Dimensions" ;
     schema1:valueName "beamRasterDimensions" ;
     ada:dataType "number" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetMaterialColumn/epmaTAPP/peakCountingTime> a schema1:PropertyValueSpecification ;
     schema1:defaultValue -9999 ;
@@ -25178,42 +26919,6 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - title: Calibration Standard
-              description: "The reference material against which each target species
-                is calibrated in each target material, converting raw signal intensities
-                to concentrations, or anchoring an isotope ratio as the bracketing
-                standard. Name an entry in Reference Materials. Where calibration
-                instead uses the vendor's stored library or theoretical response factors
-                rather than measured reference materials \u2014 'standardless' or
-                'semi-quantitative' quantification \u2014 record that here, naming
-                the library or model used. 'None' means no calibration was performed
-                at all, which is a different answer."
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/epmaTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
           allOf:
           - contains:
               title: Background Counting Time
@@ -25456,45 +27161,6 @@ allOf:
                   anyOf:
                   - type: number
                   - type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
-            minContains: 0
-            maxContains: 1
-          - contains:
-              title: Calibration Standard
-              description: "The reference material against which each target species
-                is calibrated in each target material, converting raw signal intensities
-                to concentrations, or anchoring an isotope ratio as the bracketing
-                standard. Name an entry in Reference Materials. Where calibration
-                instead uses the vendor's stored library or theoretical response factors
-                rather than measured reference materials \u2014 'standardless' or
-                'semi-quantitative' quantification \u2014 record that here, naming
-                the library or model used. 'None' means no calibration was performed
-                at all, which is a different answer."
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/epmaTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
               required:
               - '@id'
               - '@type'
@@ -26277,6 +27943,156 @@ allOf:
       - type: string
       schema:inDefinedTermSet: ada:vocab/matrix-correction-method
       readOnly: true
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
+            - title: Calibration Standard
+              description: "The reference material against which each target species
+                is calibrated in each target material, converting raw signal intensities
+                to concentrations, or anchoring an isotope ratio as the bracketing
+                standard. Name an entry in Reference Materials. Where calibration
+                instead uses the vendor's stored library or theoretical response factors
+                rather than measured reference materials \u2014 'standardless' or
+                'semi-quantitative' quantification \u2014 record that here, naming
+                the library or model used. 'None' means no calibration was performed
+                at all, which is a different answer."
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the
+                results for each target species in each target material, assessing
+                accuracy independently of the calibration and monitoring drift. Name
+                one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains:
+              title: Calibration Standard
+              description: "The reference material against which each target species
+                is calibrated in each target material, converting raw signal intensities
+                to concentrations, or anchoring an isotope ratio as the bracketing
+                standard. Name an entry in Reference Materials. Where calibration
+                instead uses the vendor's stored library or theoretical response factors
+                rather than measured reference materials \u2014 'standardless' or
+                'semi-quantitative' quantification \u2014 record that here, naming
+                the library or model used. 'None' means no calibration was performed
+                at all, which is a different answer."
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the
+                results for each target species in each target material, assessing
+                accuracy independently of the calibration and monitoring drift. Name
+                one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
     ada:wdsDeadTimeCorrection:
       description: "Method used to correct for WDS proportional counter dead time
         at high count rates. Unlike EDS dead time \u2014 which is hardware-managed
@@ -26317,6 +28133,7 @@ allOf:
           items:
             anyOf:
             - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
             - title: Reference Material Type
               description: The kind of material each reference material is (mineral,
                 glass, metal, solution, gas or reference scale), with the mineral
@@ -26726,7 +28543,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-17'
+  dateOfLastChange: '2026-12-18'
 
 ```
 

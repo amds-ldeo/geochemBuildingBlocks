@@ -72,6 +72,24 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
     ada:analyticalMode "Transect" ;
     ada:backgroundCountTimeDefault "30 cycles × 0.524 s ≈ 15.7 s (first 30 cycles of the 120-cycle block with no laser ablation)" ;
     ada:blankBackgroundCorrectionMethod "First 30 cycles (no laser ablation) used for background collection; background Kr⁺ signals removed by correction; no additional Kr peak stripping applied" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laMcicpmsTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laMcicpmsTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "no value available: ada:calibrationMeasurementFrequency" ;
     ada:carrierGasFlowRateDefault "He, 0.90 l min⁻¹ (two-volume cell)" ;
     ada:elementalFractionationCorrection "all: Rb/Sr fractionation corrected externally with a series of reference glasses, with no explicit downhole correction — the femtosecond laser substantially reduces elemental fractionation; the exponential law corrects Sr isotope mass bias (⁸⁸Sr/⁸⁶Sr = 8.37521)" ;
@@ -88,7 +106,8 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
                 [ ],
                 [ ],
                 [ ] ;
-            ada:monitoredPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:monitoredPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "monitoredProperty" ;
                     schema1:valueRequired true ;
@@ -133,6 +152,14 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
@@ -151,8 +178,7 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laMcicpmsTAPP/calibrationStandard> ;
+                    ada:tier "M" ] ;
             ada:targetMaterialDeclaration "lunar meteorite silicates (plagioclase, pyroxene, ilmenite, glass)" ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Rb",
                 "Sr" ;
@@ -167,6 +193,18 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laMcicpmsTAPP/calibrationStrategyPerTargetSpecies>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laMcicpmsTAPP/massResolutionAssignment> ] ;
     ada:uncertaintyLevel "2SD for reference-material mean values (Table 2); within-run repeatability quoted as U_SD and U_SE at 95% confidence (Eqs. 1-2, p.5); isochron ages quoted with IsoplotR and Monte Carlo uncertainties (Table 3)" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laMcicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laMcicpmsTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/module/Core/constantsReferenceValuesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "⁸⁷Rb decay constant 1.393 ± 0.004 x 10⁻¹¹ yr⁻¹ (Nebel et al. 2011), p.1; ⁸⁸Sr/⁸⁶Sr = 8.37520933 for mass fractionation correction (p.4); ⁸⁷Rb/⁸⁵Rb = 0.385706 and ⁸⁶Sr/⁸⁸Sr = 0.119351 for the ⁸⁷Rb/⁸⁶Sr calculation (p.4); natural ⁸⁷Rb/⁸⁵Rb of 0.38571 cited for the interference-correction principle (p.1)" ;
@@ -347,12 +385,6 @@ ex:laMcicpmsTAPP-Zhang2022 a schema1:Action,
 <https://ada.astromat.org/metadata/standardColumn/laMcicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
     schema1:name "Reference Value Uncertainty Basis" ;
     schema1:valueName "referenceValueUncertaintyBasis" ;
-    ada:dataType "string" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/laMcicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laMcicpmsTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;

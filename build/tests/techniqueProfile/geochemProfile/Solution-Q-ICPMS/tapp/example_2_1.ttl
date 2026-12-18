@@ -66,6 +66,24 @@ ex:solutionQicpmsTAPP-P1 a schema1:Action,
     ada:analysisSequenceDefault "8 external calibration standards, then 50–80 samples interspersed with drift correction standards every 3 samples — 6–10 hours (§3.4)" ;
     ada:analyticalMode "Solution nebulisation (continuous) -- quartz cyclonic spray chamber and \"glass micro-concentric nebulizer Micromist FM005 ... producing an uptake rate of ~60 ul/min at a pump rate of 12 rpm\"; Cetac ASX100 autosampler" ;
     ada:blankBackgroundCorrectionMethod "Average blank subtracted from the average raw intensities of 6 replicate scans — blanks in the same acid as used for dissolution and dilution (§3.2)" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "8 calibration standards per run, drift monitors every 3 samples — §3.4" ;
     ada:chromatographicSeparationApplied "None" ;
     ada:driftCorrectionMethod "N/A" ;
@@ -101,7 +119,8 @@ ex:solutionQicpmsTAPP-P1 a schema1:Action,
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Li/Ca, B/Ca, Mn/Ca, Zn/Ca, Cd/Ca (µmol/mol)",
                 "Mg/Ca, Sr/Ca, Al/Ca (mmol/mol)",
                 "U/Ca (nmol/mol)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -120,8 +139,7 @@ ex:solutionQicpmsTAPP-P1 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "B",
                 "Cd",
@@ -144,6 +162,18 @@ ex:solutionQicpmsTAPP-P1 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/solutionQicpmsTAPP/internalAnalyticalPrecisionAndAssessmentMethod> ] ;
     ada:uncertaintyLevel "RSD% -- \"RSD% (relative standard deviation) = [SD of measurements/average ratio]*100%\"" ;
     ada:washTimeBetweenSamples "60 s — Table 1; uptake time 65 s" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/monitoredPropertyColumn/solutionQicpmsTAPP/dwellTimePerMass> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -286,12 +316,6 @@ ex:solutionQicpmsTAPP-P1 a schema1:Action,
     schema1:valueName "sprayChamberTypeAndCoolingTemperature" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/solutionQicpmsTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;

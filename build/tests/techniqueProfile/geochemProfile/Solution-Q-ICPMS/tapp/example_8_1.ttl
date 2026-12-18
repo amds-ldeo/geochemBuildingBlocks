@@ -52,6 +52,24 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
     ada:analysisSequenceDefault "no value available: ada:analysisSequenceDefault" ;
     ada:analyticalMode "Solution nebulisation (continuous)" ;
     ada:blankBackgroundCorrectionMethod "no value available: ada:blankBackgroundCorrectionMethod" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "no value available: ada:calibrationMeasurementFrequency" ;
     ada:chromatographicSeparationApplied "no value available: ada:chromatographicSeparationApplied" ;
     ada:driftCorrectionMethod "missing" ;
@@ -64,7 +82,8 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
     ada:oxideProductionMethodAndThreshold "no value available: ada:oxideProductionMethodAndThreshold" ;
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Se (µg/L)",
                 "Te" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -78,6 +97,14 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
     ada:standardTemplate [ ada:defaultStandards "CRM-TMDW",
                 "NIST 1643f" ;
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
@@ -99,8 +126,7 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Se",
                 "Te" ;
             ada:targetSpeciesColumns [ a schema1:PropertyValueSpecification ;
@@ -116,6 +142,18 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/solutionQicpmsTAPP/internalAnalyticalPrecisionAndAssessmentMethod> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" ;
     ada:washTimeBetweenSamples -9999 .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/solutionQicpmsTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/module/CollisionCell/collisionGasType> a schema1:PropertyValueSpecification ;
     schema1:name "Collision Gas Type" ;
@@ -167,12 +205,6 @@ ex:solutionQicpmsTAPP-P7 a schema1:Action,
 <https://ada.astromat.org/metadata/standardColumn/solutionQicpmsTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
     schema1:name "Reference Value Uncertainty Basis" ;
     schema1:valueName "referenceValueUncertaintyBasis" ;
-    ada:dataType "string" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/solutionQicpmsTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;

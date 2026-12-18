@@ -46,16 +46,6 @@
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/solutionQicpmsTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -709,6 +699,9 @@
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -807,6 +800,18 @@
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -836,6 +841,54 @@
   "ada:uncertaintyLevel": "RSD% -- \"The RSD is the relative standard deviation in percent\"; n = 4-7 per reference material",
   "ada:oxideProductionMethodAndThreshold": "CeO+/Ce+ and Ce2+/Ce+ below 2.5%, with the nebulizer gas flow optimised for maximum Mg, Co, Rh, Ce, Pb and U signals \u2014 \u00a73.1",
   "ada:internalStandardElement": "all: Rh \u2014 \u00a73.1, \u00a73.3",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/solutionQicpmsTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/solutionQicpmsTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",

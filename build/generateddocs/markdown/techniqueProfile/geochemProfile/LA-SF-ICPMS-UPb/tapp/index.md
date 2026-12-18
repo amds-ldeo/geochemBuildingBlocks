@@ -46,16 +46,6 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -406,6 +396,9 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -558,6 +551,18 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -622,6 +627,54 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
   ],
   "ada:inheritedOrInitialSignalCorrectionDefault": "N — the procedure reports no date",
   "ada:internalStandardElement": "N — not stated; standardization follows Humayun (2012)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -705,16 +758,6 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -1065,6 +1108,9 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -1217,6 +1263,18 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -1281,6 +1339,54 @@ laSficpmsUPbTAPP instance derived from Zhang et al. 2022 (GCA 323) Iron meteorit
   ],
   "ada:inheritedOrInitialSignalCorrectionDefault": "N \u2014 the procedure reports no date",
   "ada:internalStandardElement": "N \u2014 not stated; standardization follows Humayun (2012)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -1400,6 +1506,24 @@ ex:laSficpmsUPbTAPP-Zhang2022 a schema1:Action,
     ada:analysisSequenceDefault "no value available: ada:analysisSequenceDefault" ;
     ada:backgroundCountTimeDefault -9999 ;
     ada:blankBackgroundCorrectionMethod "no value available: ada:blankBackgroundCorrectionMethod" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "no value available: ada:calibrationMeasurementFrequency" ;
     ada:carrierGasFlowRateDefault "no value available: ada:carrierGasFlowRateDefault" ;
     ada:elementalFractionationCorrection "N — 'Standardization techniques followed those of Humayun (2012)' (§2.2); the standards are under Primary Calibration Standard Name" ;
@@ -1414,7 +1538,8 @@ ex:laSficpmsUPbTAPP-Zhang2022 a schema1:Action,
     ada:reportedDateType "N — the procedure reports no date" ;
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "P, Fe, Co, Ni (mg/g)",
                 "V, Cr, Mn, Cu, Ga, Ge, As, Mo, Ru, Rh, Pd, Sn, Sb, W, Re, Os, Ir, Pt, Au (µg/g)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -1429,6 +1554,14 @@ ex:laSficpmsUPbTAPP-Zhang2022 a schema1:Action,
     ada:standardTemplate [ ada:defaultStandards "Hoba",
                 "North Chile" ;
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
@@ -1449,8 +1582,7 @@ ex:laSficpmsUPbTAPP-Zhang2022 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ;
+                    ada:tier "M" ] ;
             ada:targetMaterialDeclaration "Iron meteorite metal (kamacite + taenite); pyroxene-bearing pallasite metal" ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "As",
                 "Au",
@@ -1493,6 +1625,18 @@ ex:laSficpmsUPbTAPP-Zhang2022 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -1586,12 +1730,6 @@ ex:laSficpmsUPbTAPP-Zhang2022 a schema1:Action,
 <https://ada.astromat.org/metadata/standardColumn/laSficpmsUPbTAPP/referenceValueUncertaintyBasis> a schema1:PropertyValueSpecification ;
     schema1:name "Reference Value Uncertainty Basis" ;
     schema1:valueName "referenceValueUncertaintyBasis" ;
-    ada:dataType "string" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
     ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
@@ -1739,16 +1877,6 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -2213,6 +2341,9 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -2364,6 +2495,54 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
   "ada:calibrationMeasurementFrequency": "N — the glasses were 'measured in the same analytical session' (§2.1)",
   "ada:blankBackgroundCorrectionMethod": "Gas blank before each string of pixels; the average background preceding each analysis subtracted — App. C5",
   "ada:internalStandardElement": "all: none — a virtual internal standard from the oxide sum (App. C1)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -2442,16 +2621,6 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -2916,6 +3085,9 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -3067,6 +3239,54 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
   "ada:calibrationMeasurementFrequency": "N \u2014 the glasses were 'measured in the same analytical session' (\u00a72.1)",
   "ada:blankBackgroundCorrectionMethod": "Gas blank before each string of pixels; the average background preceding each analysis subtracted \u2014 App. C5",
   "ada:internalStandardElement": "all: none \u2014 a virtual internal standard from the oxide sum (App. C1)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -3178,6 +3398,24 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021 a schema1:Action,
     ada:analysisSequenceDefault "N — the glasses were 'measured in the same analytical session' (§2.1); the sequence is not described" ;
     ada:backgroundCountTimeDefault "10 gas-blank scans before each line, 80 during ablation — Table B1" ;
     ada:blankBackgroundCorrectionMethod "Gas blank before each string of pixels; the average background preceding each analysis subtracted — App. C5" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "N — the glasses were 'measured in the same analytical session' (§2.1)" ;
     ada:carrierGasFlowRateDefault "He: MFC-1 (cell) 0.200–0.260 l min⁻¹; MFC-2 (cup) 0.220–0.385 l min⁻¹" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -3192,7 +3430,8 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021 a schema1:Action,
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Fa#",
                 "Mg, Al, Si, P, Sc, V, Cr, Mn, Fe, Ni, Ga, La, Eu, Pt (concentration maps, µg/g)",
                 "principal-component scores" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -3212,8 +3451,7 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Cr",
                 "Eu",
@@ -3246,6 +3484,18 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -3390,12 +3640,6 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -3552,16 +3796,6 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -4131,6 +4365,9 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -4195,6 +4432,54 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
   "ada:calibrationMeasurementFrequency": "Start and end of each analytical session — 'MPI-DING and USGS reference materials were measured at the start and end of each analytical session' (§2.2.3)",
   "ada:blankBackgroundCorrectionMethod": "Gas blank before each line analysis; the average background preceding each analysis subtracted — App. C5",
   "ada:internalStandardElement": "run 1: none (oxide sum); run 2: Cr (concentration from run 1) — §2.2.3",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -4273,16 +4558,6 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -4852,6 +5127,9 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -4916,6 +5194,54 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
   "ada:calibrationMeasurementFrequency": "Start and end of each analytical session \u2014 'MPI-DING and USGS reference materials were measured at the start and end of each analytical session' (\u00a72.2.3)",
   "ada:blankBackgroundCorrectionMethod": "Gas blank before each line analysis; the average background preceding each analysis subtracted \u2014 App. C5",
   "ada:internalStandardElement": "run 1: none (oxide sum); run 2: Cr (concentration from run 1) \u2014 \u00a72.2.3",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -5028,6 +5354,24 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
     ada:analysisSequenceDefault "MPI-DING and USGS reference materials at the start and end of each analytical session; every analysis carried out 3 times — §2.2.3" ;
     ada:backgroundCountTimeDefault "5 gas-blank scans and 24 ablation scans per analysis, both runs; 10 s of blank per run — Table B1" ;
     ada:blankBackgroundCorrectionMethod "Gas blank before each line analysis; the average background preceding each analysis subtracted — App. C5" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "Start and end of each analytical session — 'MPI-DING and USGS reference materials were measured at the start and end of each analytical session' (§2.2.3)" ;
     ada:carrierGasFlowRateDefault "He: MFC-1 0.19 l min⁻¹; MFC-2 0.22 l min⁻¹" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -5041,7 +5385,8 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
     ada:reportedDateType "N — the procedure reports no date" ;
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Fa#",
                 "Mg, Si, P, Ca, Cr, Mn, Fe, Li, Sc, V, Co, Ni, Cu, Zn, Y, Zr, Nb, Cs, Ba, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Hf, Ta, W, Re, Ir, Pt, Au, Th, U (µg/g)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -5061,8 +5406,7 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Au",
                 "Ba",
                 "Ca",
@@ -5123,6 +5467,18 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -5260,12 +5616,6 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -5421,16 +5771,6 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -5901,6 +6241,9 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -6040,6 +6383,54 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
   "ada:calibrationMeasurementFrequency": "Beginning and repeatedly at the end of each analytical session — App. C3",
   "ada:blankBackgroundCorrectionMethod": "Gas blank before each spot; the average background preceding each analysis subtracted — App. C5",
   "ada:internalStandardElement": "all: none — oxide-sum normalisation (App. C3)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -6120,16 +6511,6 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -6600,6 +6981,9 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -6739,6 +7123,54 @@ laSficpmsUPbTAPP instance derived from Chernonozhkin et al. 2021 (Chem Geol 562)
   "ada:calibrationMeasurementFrequency": "Beginning and repeatedly at the end of each analytical session \u2014 App. C3",
   "ada:blankBackgroundCorrectionMethod": "Gas blank before each spot; the average background preceding each analysis subtracted \u2014 App. C5",
   "ada:internalStandardElement": "all: none \u2014 oxide-sum normalisation (App. C3)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -6850,6 +7282,24 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-3 a schema1:Action,
     ada:analysisSequenceDefault "MPI-DING and USGS glasses at the beginning and repeatedly at the end of each analytical session — App. C3" ;
     ada:backgroundCountTimeDefault "8 gas blank scans; 11 ablation scans (25 cycles measurement: 15 s blank + 20 s ablation + 10 s washout)" ;
     ada:blankBackgroundCorrectionMethod "Gas blank before each spot; the average background preceding each analysis subtracted — App. C5" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "Beginning and repeatedly at the end of each analytical session — App. C3" ;
     ada:carrierGasFlowRateDefault "He: MFC-1 0.270 l min⁻¹; MFC-2 0.250 l min⁻¹" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -6863,7 +7313,8 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-3 a schema1:Action,
     ada:reportedDateType "N — the procedure reports no date" ;
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Na, Mg, Al, Si, P, K, Ca, Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Rb, Sr, Y, Zr, Nb, Cs, Ba, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Hf, Ta, Pb, Th, U (µg/g)",
                 "phosphate mineral (nominal)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -6884,8 +7335,7 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-3 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ba",
                 "Ca",
@@ -6947,6 +7397,18 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-3 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -7070,12 +7532,6 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-3 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
@@ -7230,16 +7686,6 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -7774,6 +8220,9 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -7853,6 +8302,18 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -7907,6 +8368,54 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
   "ada:oxideProductionMethodAndThreshold": "N — parameters lost",
   "ada:internalStandardElement": "all: Mg (²⁵Mg) — §3.3",
   "ada:signalIntegrationIntervalMethod": "Time steps with enhanced count rates from inclusions or heterogeneity excluded — 'Analysis time steps that had enhanced count rates due to inclusions or heterogeneity were excluded from the data reduction'; inclusions show as 'time steps with enhanced P, Ca, Co, Ni and/or Zn count rates' (§3.3)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -7984,16 +8493,6 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -8528,6 +9027,9 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -8607,6 +9109,18 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -8661,6 +9175,54 @@ laSficpmsUPbTAPP instance derived from Mittlefehldt 2024 Appendix A Pallasite ol
   "ada:oxideProductionMethodAndThreshold": "N \u2014 parameters lost",
   "ada:internalStandardElement": "all: Mg (\u00b2\u2075Mg) \u2014 \u00a73.3",
   "ada:signalIntegrationIntervalMethod": "Time steps with enhanced count rates from inclusions or heterogeneity excluded \u2014 'Analysis time steps that had enhanced count rates due to inclusions or heterogeneity were excluded from the data reduction'; inclusions show as 'time steps with enhanced P, Ca, Co, Ni and/or Zn count rates' (\u00a73.3)",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -8771,6 +9333,24 @@ ex:laSficpmsUPbTAPP-Mittlefehldt2024 a schema1:Action,
     ada:analysisSequenceDefault "N — the Marjalahti control belongs to the EMPA work (§3.1)" ;
     ada:backgroundCountTimeDefault "N — the analysis parameters were lost (§3.3)" ;
     ada:blankBackgroundCorrectionMethod "no value available: ada:blankBackgroundCorrectionMethod" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "N — parameters lost" ;
     ada:carrierGasFlowRateDefault "N — parameters lost" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -8794,7 +9374,8 @@ ex:laSficpmsUPbTAPP-Mittlefehldt2024 a schema1:Action,
                 "Ti",
                 "V",
                 "Zn" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -8810,6 +9391,14 @@ ex:laSficpmsUPbTAPP-Mittlefehldt2024 a schema1:Action,
                 "BHVO-2g",
                 "BIR-1g" ;
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
@@ -8831,8 +9420,7 @@ ex:laSficpmsUPbTAPP-Mittlefehldt2024 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Al",
                 "Ca",
                 "Co",
@@ -8863,6 +9451,18 @@ ex:laSficpmsUPbTAPP-Mittlefehldt2024 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -9021,12 +9621,6 @@ ex:laSficpmsUPbTAPP-Mittlefehldt2024 a schema1:Action,
     schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
-
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
     schema1:name "Calibration Strategy per Target Species" ;
@@ -9176,16 +9770,6 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -9709,6 +10293,9 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -9786,6 +10373,18 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -9847,6 +10446,54 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
   "ada:calibrationMeasurementFrequency": "Every ten unknowns (about every 15 min) — calibration blocks bracket blocks of ten unknowns; 'every 15 min calibration block'",
   "ada:blankBackgroundCorrectionMethod": "20 s blank before each spot, laser firing with the shutter closed; LODs calculated per acquisition in iolite 4 — Experimental section",
   "ada:internalStandardElement": "all: none — Fe + Ni + Co sum normalisation",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -9923,16 +10570,6 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -10456,6 +11093,9 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -10533,6 +11173,18 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -10594,6 +11246,54 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
   "ada:calibrationMeasurementFrequency": "Every ten unknowns (about every 15 min) \u2014 calibration blocks bracket blocks of ten unknowns; 'every 15 min calibration block'",
   "ada:blankBackgroundCorrectionMethod": "20 s blank before each spot, laser firing with the shutter closed; LODs calculated per acquisition in iolite 4 \u2014 Experimental section",
   "ada:internalStandardElement": "all: none \u2014 Fe + Ni + Co sum normalisation",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -10705,6 +11405,24 @@ ex:laSficpmsUPbTAPP-Navarro2024 a schema1:Action,
     ada:analysisSequenceDefault "3 × NIST SRM 612 and 3 × North Chile, then blocks of ten unknowns, each followed by 2 × NIST SRM 612 and 2 × North Chile — Experimental section" ;
     ada:backgroundCountTimeDefault "20 s — laser firing with the shutter closed, before each ablation" ;
     ada:blankBackgroundCorrectionMethod "20 s blank before each spot, laser firing with the shutter closed; LODs calculated per acquisition in iolite 4 — Experimental section" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "Every ten unknowns (about every 15 min) — calibration blocks bracket blocks of ten unknowns; 'every 15 min calibration block'" ;
     ada:carrierGasFlowRateDefault "He: 0.6 l min⁻¹ (MFC 1) + 0.7 l min⁻¹ (MFC 2) in HelEx II cell; combined with Ar makeup via T-piece near torch" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -10719,7 +11437,8 @@ ex:laSficpmsUPbTAPP-Navarro2024 a schema1:Action,
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Cr, Co, Cu, Ga, Ge, As, Ru, Rh, Pd, W, Re, Os, Ir, Pt, Au (µg/g)",
                 "Fe, Ni (g/100 g)",
                 "chemical classification (nominal)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -10733,6 +11452,14 @@ ex:laSficpmsUPbTAPP-Navarro2024 a schema1:Action,
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
     ada:standardTemplate [ ada:defaultStandards "North Chile" ;
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
@@ -10753,8 +11480,7 @@ ex:laSficpmsUPbTAPP-Navarro2024 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ;
+                    ada:tier "M" ] ;
             ada:targetMaterialDeclaration "Iron meteorite metal (kamacite + taenite)" ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "As",
                 "Au",
@@ -10791,6 +11517,18 @@ ex:laSficpmsUPbTAPP-Navarro2024 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -10946,12 +11684,6 @@ ex:laSficpmsUPbTAPP-Navarro2024 a schema1:Action,
     schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
-
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
     schema1:name "Calibration Strategy per Target Species" ;
@@ -11102,16 +11834,6 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -11635,6 +12357,9 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -11712,6 +12437,18 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -11772,6 +12509,54 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
   "ada:calibrationMeasurementFrequency": "Before and after the 30 min map — Experimental section",
   "ada:blankBackgroundCorrectionMethod": "1 min background at the start and end of the mapping sequence — Experimental section",
   "ada:internalStandardElement": "all: none — Fe + Ni + Co sum normalisation",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -11849,16 +12634,6 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
           "schema:PropertyValueSpecification"
         ],
         "schema:name": "no value available: schema:name"
-      },
-      {
-        "@id": "ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ],
     "ada:defaultTargetMaterials": []
@@ -12382,6 +13157,9 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -12459,6 +13237,18 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
         "schema:valueName": "referenceValueUncertaintyBasis",
         "schema:name": "Reference Value Uncertainty Basis",
         "ada:dataType": "string"
+      },
+      {
+        "schema:valueName": "reportedProperty",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
       }
     ]
   },
@@ -12519,6 +13309,54 @@ laSficpmsUPbTAPP instance derived from Navarro et al. 2024 (ACS ESC 8) Iron mete
   "ada:calibrationMeasurementFrequency": "Before and after the 30 min map \u2014 Experimental section",
   "ada:blankBackgroundCorrectionMethod": "1 min background at the start and end of the mapping sequence \u2014 Experimental section",
   "ada:internalStandardElement": "all: none \u2014 Fe + Ni + Co sum normalisation",
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      }
+    ]
+  },
   "schema:variableMeasured": [
     {
       "schema:name": "Calibration Factor and Determination Method",
@@ -12631,6 +13469,24 @@ ex:laSficpmsUPbTAPP-Navarro2024-2 a schema1:Action,
     ada:analysisSequenceDefault "1 min background, 3 × NIST SRM 612, 3 × North Chile, a 30 min measurement over the unknown area, then 3 × North Chile, 3 × NIST SRM 612 and background — Experimental section" ;
     ada:backgroundCountTimeDefault "1 min at the start and at the end of the mapping sequence — Experimental section" ;
     ada:blankBackgroundCorrectionMethod "1 min background at the start and end of the mapping sequence — Experimental section" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "Before and after the 30 min map — Experimental section" ;
     ada:carrierGasFlowRateDefault "He: 0.6 l min⁻¹ (MFC 1) + 0.7 l min⁻¹ (MFC 2) in HelEx II cell" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -12645,7 +13501,8 @@ ex:laSficpmsUPbTAPP-Navarro2024-2 a schema1:Action,
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Cr, Co, Cu, Ga, Ge, As, Ru, Rh, Pd, W, Re, Os, Ir, Pt, Au (µg/g)",
                 "Fe, Ni (g/100 g)",
                 "chemical classification (nominal)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -12659,6 +13516,14 @@ ex:laSficpmsUPbTAPP-Navarro2024-2 a schema1:Action,
     ada:signalIntegrationIntervalMethod "no value available: ada:signalIntegrationIntervalMethod" ;
     ada:standardTemplate [ ada:defaultStandards "North Chile" ;
             ada:standardColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "reportedProperty" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
                     schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "standard" ;
@@ -12679,8 +13544,7 @@ ex:laSficpmsUPbTAPP-Navarro2024-2 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ;
+                    ada:tier "M" ] ;
             ada:targetMaterialDeclaration "Iron meteorite metal (kamacite + plessite)" ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "As",
                 "Au",
@@ -12717,6 +13581,18 @@ ex:laSficpmsUPbTAPP-Navarro2024-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -12872,12 +13748,6 @@ ex:laSficpmsUPbTAPP-Navarro2024-2 a schema1:Action,
     schema1:valueName "referenceValueUncertaintyBasis" ;
     ada:dataType "string" .
 
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
-
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;
     schema1:name "Calibration Strategy per Target Species" ;
@@ -13022,88 +13892,6 @@ allOf:
             - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
             - type: object
           title: Default Target Materials
-        ada:targetMaterialColumns:
-          type: array
-          items:
-            anyOf:
-            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
-            - title: Calibration Standard
-              description: "The reference material against which each target species
-                is calibrated in each target material, converting raw signal intensities
-                to concentrations, or anchoring an isotope ratio as the bracketing
-                standard. Name an entry in Reference Materials. Where calibration
-                instead uses the vendor's stored library or theoretical response factors
-                rather than measured reference materials \u2014 'standardless' or
-                'semi-quantitative' quantification \u2014 record that here, naming
-                the library or model used. 'None' means no calibration was performed
-                at all, which is a different answer."
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
-          allOf:
-          - contains:
-              title: Calibration Standard
-              description: "The reference material against which each target species
-                is calibrated in each target material, converting raw signal intensities
-                to concentrations, or anchoring an isotope ratio as the bracketing
-                standard. Name an entry in Reference Materials. Where calibration
-                instead uses the vendor's stored library or theoretical response factors
-                rather than measured reference materials \u2014 'standardless' or
-                'semi-quantitative' quantification \u2014 record that here, naming
-                the library or model used. 'None' means no calibration was performed
-                at all, which is a different answer."
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
-            minContains: 0
-            maxContains: 1
-          title: Target Material Columns
       required:
       - ada:defaultTargetMaterials
       title: Target Material Template
@@ -14893,6 +15681,156 @@ allOf:
         element, and applies wherever the procedure reports isotope ratios.'
       type: string
       readOnly: true
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
+            - title: Calibration Standard
+              description: "The reference material against which each target species
+                is calibrated in each target material, converting raw signal intensities
+                to concentrations, or anchoring an isotope ratio as the bracketing
+                standard. Name an entry in Reference Materials. Where calibration
+                instead uses the vendor's stored library or theoretical response factors
+                rather than measured reference materials \u2014 'standardless' or
+                'semi-quantitative' quantification \u2014 record that here, naming
+                the library or model used. 'None' means no calibration was performed
+                at all, which is a different answer."
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the
+                results for each target species in each target material, assessing
+                accuracy independently of the calibration and monitoring drift. Name
+                one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains:
+              title: Calibration Standard
+              description: "The reference material against which each target species
+                is calibrated in each target material, converting raw signal intensities
+                to concentrations, or anchoring an isotope ratio as the bracketing
+                standard. Name an entry in Reference Materials. Where calibration
+                instead uses the vendor's stored library or theoretical response factors
+                rather than measured reference materials \u2014 'standardless' or
+                'semi-quantitative' quantification \u2014 record that here, naming
+                the library or model used. 'None' means no calibration was performed
+                at all, which is a different answer."
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the
+                results for each target species in each target material, assessing
+                accuracy independently of the calibration and monitoring drift. Name
+                one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
     ada:numberOfAcquisitionPasses:
       description: Number of acquisition passes the procedure runs. A count of the
         passes enumerated in Acquisition Pass, recorded separately so multi-pass procedures
@@ -14916,6 +15854,7 @@ allOf:
           items:
             anyOf:
             - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
             - title: Reference Material Type
               description: The kind of material each reference material is (mineral,
                 glass, metal, solution, gas or reference scale), with the mineral
@@ -15323,7 +16262,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.LA-SF-ICPMS-UPb.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-17'
+  dateOfLastChange: '2026-12-18'
 
 ```
 

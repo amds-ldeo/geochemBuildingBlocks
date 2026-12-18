@@ -1623,5 +1623,75 @@
       "schema:defaultValue": "Water by difference included in x-ray matrix corrections for improved accuracy on hydrated glasses; offline multi-standard blank correction; offline standards-based normalization",
       "schema:value": "NMNH 111312/444"
     }
-  ]
+  ],
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "Target Material",
+        "schema:valueName": "targetMaterial",
+        "schema:description": "First half of the row key: the material the assignment applies to. Reused from the target-material table, so a row joins to it on the name that table already uses.",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name"
+      },
+      {
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "Target Species",
+        "schema:valueName": "targetSpecies",
+        "schema:description": "Second half of the row key. Without it a row names no assignment: 'olivine' alone does not say which species.",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name"
+      },
+      {
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "Calibration Standard",
+        "schema:valueName": "calibrationStandard",
+        "schema:description": "The primary-calibration role. The role IS this column's identity, not a value in a role column -- so a standard serving as primary for one phase and secondary for another is two rows differing in which column is filled.",
+        "ada:dataType": "string",
+        "ada:tier": "R"
+      },
+      {
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "Quality-Control Standards",
+        "schema:valueName": "qualityControlStandards",
+        "schema:description": "The secondary (quality-control) role. Values name entries in ada:defaultStandards; the standard's own facts stay in the standards table.",
+        "ada:dataType": "string",
+        "ada:tier": "R"
+      }
+    ],
+    "ada:defaultCalibrationAssignments": [
+      {
+        "targetMaterial": "olivine",
+        "targetSpecies": "Mg",
+        "calibrationStandard": "USNM San Carlos olivine 111312",
+        "qualityControlStandards": "Springwater olivine"
+      },
+      {
+        "targetMaterial": "olivine",
+        "targetSpecies": "Fe",
+        "calibrationStandard": "USNM San Carlos olivine 111312",
+        "qualityControlStandards": "Springwater olivine"
+      },
+      {
+        "targetMaterial": "kaersutite amphibole",
+        "targetSpecies": "Si",
+        "calibrationStandard": "Kaersutite amphibole",
+        "qualityControlStandards": "Lipari obsidian ID3506"
+      }
+    ]
+  }
 }
