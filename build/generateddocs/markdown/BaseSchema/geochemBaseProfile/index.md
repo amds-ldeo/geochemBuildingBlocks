@@ -247,7 +247,7 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
                   "schema:ChemicalSubstance"
                 ],
                 "schema:name": "Multi-element tuning solution, 1 ug/L",
-                "ada:reagentRole": "referenceMaterial",
+                "ada:reagentRole": "reagent",
                 "schema:additionalType": [
                   {
                     "@id": "https://www.wikidata.org/entity/Q2356542"
@@ -798,7 +798,7 @@ the CDIF core, provenance and (conditionally) data-description and manifest prof
                   "schema:ChemicalSubstance"
                 ],
                 "schema:name": "Multi-element tuning solution, 1 ug/L",
-                "ada:reagentRole": "referenceMaterial",
+                "ada:reagentRole": "reagent",
                 "schema:additionalType": [
                   {
                     "@id": "https://www.wikidata.org/entity/Q2356542"
@@ -1332,7 +1332,7 @@ ex:geochemProduct-example-001 a schema1:Dataset,
     schema1:instrument [ a schema1:ChemicalSubstance ;
             schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
             schema1:name "Multi-element tuning solution, 1 ug/L" ;
-            ada:reagentRole "referenceMaterial" ],
+            ada:reagentRole "reagent" ],
         <https://example.org/geochemProduct-example-001/instrument/instrument> ;
     schema1:name "Instrument tuning" ;
     schema1:position 2 ;
@@ -2124,12 +2124,7 @@ $defs:
         type: string
         x-jsonld-id: http://schema.org/description
       ada:toolRole:
-        type: string
-        enum:
-        - acquisition
-        - dataReduction
-        - processing
-        - visualization
+        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/RoleTool
         x-jsonld-id: https://ada.astromat.org/metadata/toolRole
     required:
     - '@type'
@@ -2210,15 +2205,7 @@ $defs:
               x-jsonld-id: http://schema.org/name
         x-jsonld-id: http://schema.org/inDefinedTermSet
       ada:reagentRole:
-        type: string
-        enum:
-        - primaryStandard
-        - secondaryStandard
-        - interferenceStandard
-        - blankMaterial
-        - coatingMaterial
-        - referenceMaterial
-        - reagent
+        $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml#/$defs/RoleReagent
         x-jsonld-id: https://ada.astromat.org/metadata/reagentRole
     required:
     - '@type'
@@ -2315,7 +2302,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.geochemBaseProfile
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-17'
+  dateOfLastChange: '2026-12-18'
 
 ```
 
