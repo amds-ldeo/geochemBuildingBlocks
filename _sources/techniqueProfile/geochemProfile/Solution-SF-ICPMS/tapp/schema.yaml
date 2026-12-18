@@ -607,45 +607,6 @@ allOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
             - type: object
           title: Default Target Materials
-        ada:targetMaterialColumns:
-          type: array
-          items:
-            anyOf:
-            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
-            - &id011
-              title: Calibration Standard
-              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/solutionSficpmsTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
-          allOf:
-          - contains: *id011
-            minContains: 0
-            maxContains: 1
-          title: Target Material Columns
       required:
       - ada:defaultTargetMaterials
       title: Target Material Template
@@ -739,7 +700,7 @@ allOf:
                       anyOf:
                       - $ref: ../../../../BaseSchema/modules/singleCollector/schema.yaml#/$defs/Param_Procedure_pulseAnalogDetectorNonlinearityCorrection
                       - $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_isotopeDilutionDataReductionMethod
-                      - &id012
+                      - &id011
                         title: Analysis Inclusion and Rejection Criteria
                         description: 'The rules determining which individual results contribute to a combined result: the limits a result must meet (for example on analytical total or stoichiometry) and the grounds on which one is rejected (for example overlap onto a neighbouring phase, or an outlier test with its threshold), including any acceptance threshold on the dispersion statistic. An individual result is the value of the reported quantity obtained from one acquisition: a replicate measurement of the same solution or location, a spot or grain within a sample, or an independently prepared aliquot or digestion, whichever the procedure combines. Distinct from filtering the acquired signal during data reduction (removing spikes, cycles or scans, or discarding an acquisition whose signal is compromised): this field records the rules by which finished results enter a combined result. In the dataset: flag each individual result excluded from a combined value, with the rule that excluded it.'
                         type: object
@@ -780,7 +741,7 @@ allOf:
                         $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_isotopeDilutionDataReductionMethod
                       minContains: 0
                       maxContains: 1
-                    - contains: *id012
+                    - contains: *id011
                       minContains: 0
                       maxContains: 1
                     - contains:
@@ -953,7 +914,7 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/MonitoredPropertyIdentifierColumn
-            - &id014
+            - &id013
               title: Mass Resolution Assignment
               description: Mass resolution mode used for acquisition. One target species may be acquired at more than one resolution, so the assignment is per acquired mass rather than per element. The overall mode(s) used in the procedure are recorded in Mass Resolution Setting, in Instrument & Software (Group 3).
               type: object
@@ -975,10 +936,10 @@ allOf:
                   const: M
                 schema:defaultValue:
                   anyOf:
-                  - &id013
+                  - &id012
                     type: string
                   - type: array
-                    items: *id013
+                    items: *id012
               required:
               - '@id'
               - '@type'
@@ -987,7 +948,7 @@ allOf:
               - ada:dataType
               - schema:defaultValue
           allOf:
-          - contains: *id014
+          - contains: *id013
             minContains: 0
             maxContains: 1
           title: Monitored Property Columns
@@ -1003,6 +964,80 @@ allOf:
       anyOf:
       - type: integer
       - type: string
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
+            - &id014
+              title: Calibration Standard
+              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/solutionSficpmsTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - &id015
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the results for each target species in each target material, assessing accuracy independently of the calibration and monitoring drift. Name one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/solutionSficpmsTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains: *id014
+            minContains: 0
+            maxContains: 1
+          - contains: *id015
+            minContains: 0
+            maxContains: 1
     ada:driftCorrectionMethod:
       description: Method used to correct for instrumental signal drift across a session.
       type: string
@@ -1079,7 +1114,8 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
-            - &id015
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
+            - &id016
               title: Reference Material Type
               description: The kind of material each reference material is (mineral, glass, metal, solution, gas or reference scale), with the mineral or phase name where it has one.
               type: object
@@ -1107,7 +1143,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id016
+            - &id017
               title: Reference Material Identifier
               description: 'The registry or catalogue identifier of each reference material, where one exists: an IGSN, a certifying body''s catalogue number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where the material is also registered as a sample, give the same identifier as in Sample Persistent Identifier. Record ''None'' for an in-house material with no registered identifier.'
               type: object
@@ -1135,7 +1171,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id017
+            - &id018
               title: Reference Value Source
               description: The publication, compilation or certificate giving the accepted values used for each reference material, with a DOI where available. Where values for different properties of one material come from different sources, say which applies to which.
               type: object
@@ -1164,7 +1200,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id018
+            - &id019
               title: Reference Value
               description: The accepted value of each reported property for each reference material, as a number with its unit. Its uncertainty is recorded in Reference Value Uncertainty and its source in Reference Value Source.
               type: object
@@ -1194,7 +1230,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id019
+            - &id020
               title: Reference Value Uncertainty
               description: The uncertainty of each accepted value in Reference Value, in the same unit, at the level stated in Reference Value Uncertainty Basis.
               type: object
@@ -1224,7 +1260,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id020
+            - &id021
               title: Reference Value Uncertainty Basis
               description: 'What the uncertainty in Reference Value Uncertainty represents: its coverage and how it was obtained.'
               type: object
@@ -1256,9 +1292,6 @@ allOf:
               - schema:name
               - ada:dataType
           allOf:
-          - contains: *id015
-            minContains: 0
-            maxContains: 1
           - contains: *id016
             minContains: 0
             maxContains: 1
@@ -1272,6 +1305,9 @@ allOf:
             minContains: 0
             maxContains: 1
           - contains: *id020
+            minContains: 0
+            maxContains: 1
+          - contains: *id021
             minContains: 0
             maxContains: 1
       required:

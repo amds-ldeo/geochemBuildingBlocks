@@ -1822,43 +1822,11 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id031
-              title: Calibration Standard
-              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/semTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
           allOf:
           - contains: *id029
             minContains: 0
             maxContains: 1
           - contains: *id030
-            minContains: 0
-            maxContains: 1
-          - contains: *id031
             minContains: 0
             maxContains: 1
           title: Target Material Columns
@@ -1881,7 +1849,7 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/MonitoredPropertyIdentifierColumn
-            - &id040
+            - &id039
               title: Background Position(s)
               description: Location(s) of off-peak background measurement(s) relative to the peak, in mm or sin-theta, and whether on the high- or low-energy side.
               type: object
@@ -1903,17 +1871,17 @@ allOf:
                   const: R
                 schema:defaultValue:
                   anyOf:
-                  - &id032
+                  - &id031
                     type: string
                   - type: array
-                    items: *id032
+                    items: *id031
               required:
               - '@id'
               - '@type'
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id041
+            - &id040
               title: Diffracting Crystal
               description: Analyzing crystal (monochromator).
               type: object
@@ -1938,10 +1906,10 @@ allOf:
                     '@id': ada:vocab/diffracting-crystal
                 schema:defaultValue:
                   anyOf:
-                  - &id033
+                  - &id032
                     type: string
                   - type: array
-                    items: *id033
+                    items: *id032
               required:
               - '@id'
               - '@type'
@@ -1949,7 +1917,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id042
+            - &id041
               title: Dwell Time per Pixel
               description: Time the electron beam dwells on each pixel during raster scanning (imaging modes) or on each step position during compositional mapping (EDS and WDS mapping modes), in microseconds or milliseconds. For WDS mapping, the dwell time is per spectrometer per pixel.
               type: object
@@ -1971,12 +1939,12 @@ allOf:
                   const: M
                 schema:defaultValue:
                   anyOf:
-                  - &id034
+                  - &id033
                     anyOf:
                     - type: number
                     - type: string
                   - type: array
-                    items: *id034
+                    items: *id033
               required:
               - '@id'
               - '@type'
@@ -1984,7 +1952,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id043
+            - &id042
               title: Proportional Counter / Detector
               description: Type of detector used.
               type: object
@@ -2009,17 +1977,17 @@ allOf:
                     '@id': ada:vocab/proportional-counter-detector
                 schema:defaultValue:
                   anyOf:
-                  - &id035
+                  - &id034
                     type: string
                   - type: array
-                    items: *id035
+                    items: *id034
               required:
               - '@id'
               - '@type'
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id044
+            - &id043
               title: Sequence
               description: Order in which spectrometer assignments are acquired, and — where the element suite exceeds the number of spectrometers — the passes the acquisition is divided into. Within a single pass all assigned spectrometers collect simultaneously, including at every pixel in X-ray mapping; a suite larger than the spectrometer count therefore requires the acquisition to be run more than once, each pass covering a different subset of elements.
               type: object
@@ -2041,19 +2009,19 @@ allOf:
                   const: R
                 schema:defaultValue:
                   anyOf:
-                  - &id036
+                  - &id035
                     anyOf:
                     - type: number
                     - type: string
                   - type: array
-                    items: *id036
+                    items: *id035
               required:
               - '@id'
               - '@type'
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id045
+            - &id044
               title: WDS PHA Setting
               description: Pulse height analyzer (PHA) setting for the WDS detector. Integral mode accepts all pulses above a threshold; Differential mode selects a narrow energy window to reject higher-order reflections and escape peaks.
               type: object
@@ -2078,17 +2046,17 @@ allOf:
                     '@id': ada:vocab/wds-pha-setting
                 schema:defaultValue:
                   anyOf:
-                  - &id037
+                  - &id036
                     type: string
                   - type: array
-                    items: *id037
+                    items: *id036
               required:
               - '@id'
               - '@type'
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id046
+            - &id045
               title: X-ray Line
               description: X-ray emission line measured.
               type: object
@@ -2113,10 +2081,10 @@ allOf:
                     '@id': ada:vocab/x-ray-line
                 schema:defaultValue:
                   anyOf:
-                  - &id038
+                  - &id037
                     type: string
                   - type: array
-                    items: *id038
+                    items: *id037
               required:
               - '@id'
               - '@type'
@@ -2124,7 +2092,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id047
+            - &id046
               title: X-ray Detection Method per Monitored Element
               description: 'The X-ray detection method used to measure the monitored element: wavelength-dispersive (WDS), in which a crystal spectrometer separates the X-rays by wavelength and a proportional counter counts them, or energy-dispersive (EDS), in which a solid-state detector sorts every photon by energy at once. Applies where a procedure uses both.'
               type: object
@@ -2149,10 +2117,10 @@ allOf:
                     '@id': ada:vocab/x-ray-detection-method-per-monitored-element
                 schema:defaultValue:
                   anyOf:
-                  - &id039
+                  - &id038
                     type: string
                   - type: array
-                    items: *id039
+                    items: *id038
               required:
               - '@id'
               - '@type'
@@ -2161,6 +2129,9 @@ allOf:
               - ada:dataType
               - schema:defaultValue
           allOf:
+          - contains: *id039
+            minContains: 0
+            maxContains: 1
           - contains: *id040
             minContains: 0
             maxContains: 1
@@ -2180,9 +2151,6 @@ allOf:
             minContains: 0
             maxContains: 1
           - contains: *id046
-            minContains: 0
-            maxContains: 1
-          - contains: *id047
             minContains: 0
             maxContains: 1
           title: Monitored Property Columns
@@ -2332,6 +2300,80 @@ allOf:
       - type: string
       schema:inDefinedTermSet: ada:vocab/matrix-correction-method
       readOnly: true
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
+            - &id047
+              title: Calibration Standard
+              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/semTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - &id048
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the results for each target species in each target material, assessing accuracy independently of the calibration and monitoring drift. Name one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/semTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains: *id047
+            minContains: 0
+            maxContains: 1
+          - contains: *id048
+            minContains: 0
+            maxContains: 1
     ada:reportedPropertyTemplate:
       type: object
       properties:
@@ -2402,7 +2444,8 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
-            - &id048
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
+            - &id049
               title: Reference Material Type
               description: The kind of material each reference material is (mineral, glass, metal, solution, gas or reference scale), with the mineral or phase name where it has one.
               type: object
@@ -2430,7 +2473,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id049
+            - &id050
               title: Reference Material Identifier
               description: 'The registry or catalogue identifier of each reference material, where one exists: an IGSN, a certifying body''s catalogue number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where the material is also registered as a sample, give the same identifier as in Sample Persistent Identifier. Record ''None'' for an in-house material with no registered identifier.'
               type: object
@@ -2458,7 +2501,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id050
+            - &id051
               title: Reference Value Source
               description: The publication, compilation or certificate giving the accepted values used for each reference material, with a DOI where available. Where values for different properties of one material come from different sources, say which applies to which.
               type: object
@@ -2487,7 +2530,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id051
+            - &id052
               title: Reference Value
               description: The accepted value of each reported property for each reference material, as a number with its unit. Its uncertainty is recorded in Reference Value Uncertainty and its source in Reference Value Source.
               type: object
@@ -2517,7 +2560,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id052
+            - &id053
               title: Reference Value Uncertainty
               description: The uncertainty of each accepted value in Reference Value, in the same unit, at the level stated in Reference Value Uncertainty Basis.
               type: object
@@ -2547,7 +2590,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id053
+            - &id054
               title: Reference Value Uncertainty Basis
               description: 'What the uncertainty in Reference Value Uncertainty represents: its coverage and how it was obtained.'
               type: object
@@ -2579,9 +2622,6 @@ allOf:
               - schema:name
               - ada:dataType
           allOf:
-          - contains: *id048
-            minContains: 0
-            maxContains: 1
           - contains: *id049
             minContains: 0
             maxContains: 1
@@ -2595,6 +2635,9 @@ allOf:
             minContains: 0
             maxContains: 1
           - contains: *id053
+            minContains: 0
+            maxContains: 1
+          - contains: *id054
             minContains: 0
             maxContains: 1
       required:

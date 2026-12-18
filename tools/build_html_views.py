@@ -33,6 +33,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import schema_path_emitter as _e  # noqa: E402  (the one home for the keyed domains)
 TPROF = os.path.join(ROOT, "_sources", "techniqueProfile")
 OUT = os.path.join(ROOT, "build", "htmlViews")
 
@@ -447,16 +449,13 @@ details.node>summary{cursor:pointer}
 
 # A keyed table: the `defines: <keyset>` member list is the ROWS, the properties keyed to that
 # set are the COLUMNS. Template key -> (row key, column key, what the rows are).
-KEYED_TABLES = [
-    ("ada:targetSpeciesTemplate",     "ada:defaultTargetSpecies",     "ada:targetSpeciesColumns",
-     "target species"),
-    ("ada:monitoredPropertyTemplate", "ada:defaultMonitoredProperties", "ada:monitoredPropertyColumns",
-     "monitored property"),
-    ("ada:reportedPropertyTemplate",  "ada:defaultReportedProperties", "ada:reportedPropertyColumns",
-     "reported property"),
-    ("ada:targetMaterialTemplate",    "ada:defaultTargetMaterials",   "ada:targetMaterialColumns",
-     "target material"),
-]
+# DERIVED from schema_path_emitter.KEYED_TABLES, which is the one home for what the keyed domains
+# are. The hand-written list that stood here named FOUR domains and omitted the standards table, so
+# a procedure's standards table -- rows, columns and all -- rendered nowhere in the HTML views.
+# Nothing caught it: build_html_views is run by no stage and no workflow, and build/htmlViews is
+# not committed, so there is no diff for a missing table to show up in.
+KEYED_TABLES = [(cfg["template"], cfg["rows"], ckey, cfg["domain"])
+                for ckey, cfg in _e.KEYED_TABLES.items()]
 
 
 def _col_value(col):

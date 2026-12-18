@@ -623,6 +623,26 @@
       },
       "expect": "'ada:standardColumn/epmaTAPP/referenceValue' was expected",
       "why": "Each generated column mints a per-TAPP identity, ada:standardColumn/<TAPP>/<name>, which is what lets a certified value be cited from outside the table. This needle is globally unique (1 occurrence), unlike a bare type message: if the referenceValue column were lost from the schema, the pointer at index 4 would address a DIFFERENT column and a generic needle such as \"'number' was expected\" could still match from a neighbouring numeric column, passing for the wrong reason. Pinning the @id makes that impossible."
+    },
+    {
+      "id": "calibration-assignment-row-needs-both-key-halves",
+      "example": "_sources/BaseSchema/tappDefinition/exampletappDefinition-all-properties.json",
+      "mutate": {
+        "op": "remove",
+        "pointer": "/ada:calibrationAssignmentTemplate/ada:defaultCalibrationAssignments/0/targetSpecies"
+      },
+      "expect": "'targetSpecies' is a required property",
+      "why": "The calibration assignment is keyed `target material x target species`, a CROSS-PRODUCT, so a row must name BOTH halves: 'olivine' alone does not say which species was calibrated and 'Mg' alone does not say in which phase. This is the exact defect the table was built to fix -- the previous route collapsed the cross-product onto ada:targetMaterialColumns[] under a convention that the Y half rides the column's schema:valueName, which the emitter never implemented, so the species half was recorded NOWHERE. Losing the requirement would restore a half-stated row that validates. Two sibling anyOf branches accept non-objects (string, DefinedTerm), so a stripped row could have slipped through one of them; it does not, and this case is what proves the row-object branch is the one that decides."
+    },
+    {
+      "id": "calibration-assignment-needs-both-key-columns",
+      "example": "_sources/BaseSchema/tappDefinition/exampletappDefinition-all-properties.json",
+      "mutate": {
+        "op": "remove",
+        "pointer": "/ada:calibrationAssignmentTemplate/ada:calibrationAssignmentColumns/1"
+      },
+      "expect": "ada:calibrationAssignmentColumns",
+      "why": "JSON Schema allows only ONE `contains` per schema, so the base states the second key column's requirement under allOf -- allOf/0 contains TargetMaterialIdentifierColumn, allOf/1 contains TargetSpeciesIdentifierColumn. Deleting the targetSpecies column leaves allOf/0 satisfied, so ONLY the second constraint rejects it: if that allOf member were dropped the table could declare one key column for a two-key domain and nothing would complain. This also guards the example-builder change it depends on -- build_tapp_examples.populate_template_columns read sub['contains'] directly and would have found NEITHER under allOf, building the columns array with no key column at all while the base required both."
     }
   ]
 }

@@ -1040,23 +1040,22 @@ def build_example(tapp, values=None, emit_reported_property=False):
     # placeholder can't synthesise and are all OPTIONAL in tappDefinition — so omit them from the
     # minimal valid TAPP-side example (the schema still constrains them). Dataset-side (detail)
     # sample/relatedLink are kept: the detail is validated standalone, not against the strict base.
-    SKIP_MD = ("ada:targetSpeciesTemplate", "ada:reportedPropertyTemplate", "ada:monitoredPropertyTemplate",
-               "ada:targetMaterialTemplate", "ada:standardTemplate",
+    # The keyed templates come from the registry (schema_path_emitter.KEYED_TABLES), so a new
+    # domain is skipped here automatically; the four after them are not keyed tables.
+    SKIP_MD = e.KEYED_TEMPLATES + (
                "schema:actionProcess", "schema:instrument", "schema:object", "schema:relatedLink")
     # Publication mode populates the rich objects from real cells. What still stays out are the
     # keyed-table COLUMN DEFINITIONS (analyteColumns/channelColumns/reportedPropertyColumns) — those
     # are structural, emitted schema-side, never carrying per-publication values — while the default
     # ROWS (defaultAnalytes / defaultChannels) and the collector-configuration data ARE populated.
-    COLUMN_DEFS = ("ada:targetSpeciesColumns", "ada:monitoredPropertyColumns", "ada:reportedPropertyColumns",
-                   "ada:targetMaterialColumns", "ada:standardColumns", "ada:collectorConfiguration",
+    COLUMN_DEFS = e.KEYED_COLUMN_ARRAYS + (
+                   "ada:collectorConfiguration",
                    # reported properties are a conditional template: emitted only when the procedure
                    # enumerates "Reported Variables and Units" (build_tapp_examples gates them),
                    # never by the generic interpreter — otherwise every reported field would appear
                    # both here and on its workflow step.
                    "schema:variableMeasured")
-    DEFAULT_ROWS = ("ada:defaultTargetSpecies", "ada:defaultMonitoredProperties",
-                    "ada:defaultTargetMaterials", "ada:defaultStandards",
-                    "ada:defaultReportedProperties")
+    DEFAULT_ROWS = e.KEYED_ROW_ARRAYS
     # A module-owned field has no path in the technique sidecar (Source = module), and
     # load_spec drops a path-less row, so the item never reaches the loop below -- whatever the
     # publication reported for it went unemitted, and 20 LA examples lost

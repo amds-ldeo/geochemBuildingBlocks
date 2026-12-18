@@ -60,7 +60,7 @@ Mass Absorption Coefficients (MACs),Basic,Read-Only,Controlled list,$MethodDefin
 Matrix Correction Method,Basic,Read-Only,Controlled list / Text,$MethodDefinition.ada:matrixCorrectionMethod,inferred,shared,,
 Normalization / Standards-Based Correction,Advanced,Editable,Text (free),,module,shared,placement owned by Module CompositionQC,reported property
 Peak Counting Time,Basic,Editable,Numeric (s),$MethodDefinition.ada:targetMaterialTemplate.ada:targetMaterialColumns[],authored,shared,"re-keyed target material x monitored property by tapp 6a6eed2; X names the table and the monitored-property half rides the column, as target material x target species does",target material x monitored property
-Calibration Standard,Basic,Editable,Text (free),$MethodDefinition.ada:targetMaterialTemplate.ada:targetMaterialColumns[],keyed,divergent,keyed route for `target material x target species`. Returned to the technique: the module that covered it cannot constrain this container.,target material x target species
+Calibration Standard,Basic,Editable,Text (free),$MethodDefinition.ada:calibrationAssignmentTemplate.ada:calibrationAssignmentColumns[],keyed,divergent,"calibration assignment table (tapp#22, delivered 2a96259); role is the COLUMN identity, not a value -- this column IS the primary-calibration role",target material x target species
 Proportional Counter / Detector,Advanced,Read-Only,Controlled list,$MethodDefinition.ada:monitoredPropertyTemplate.ada:monitoredPropertyColumns[],authored,shared,,monitored property
 Procedure Author,Basic,Read-Only,Text (free),,module,shared,placement owned by Module Core,
 Procedure DOI,N/A,Basic,URI / DOI,,module,shared,placement owned by Module Core,
@@ -107,7 +107,7 @@ X-ray Detection Method per Monitored Element,Basic,Read-Only,Controlled list,$Me
 Combination Method,Basic,Editable,Text (free),,module,,placement owned by Module Aggregation,reported property
 Monitored Property Role,Basic,Read-Only,Controlled list / Text,,flagged,,new in this revision (needs mapping),monitored property
 Monitored Property Role Detail,Advanced,Read-Only,Text (free),,flagged,,new in this revision (needs mapping),monitored property
-Quality-Control Standards,Basic,Editable,Text (free),,flagged,,new in this revision (needs mapping),target material x target species
+Quality-Control Standards,Basic,Editable,Text (free),$MethodDefinition.ada:calibrationAssignmentTemplate.ada:calibrationAssignmentColumns[],keyed,,"calibration assignment table (tapp#22, delivered 2a96259); this column IS the secondary/quality-control role",target material x target species
 Reference Materials,Basic,Editable,Text (free),$MethodDefinition.ada:standardTemplate.ada:defaultStandards[],keyed,,"standards table (tapp#22, delivered 2a96259); keyed route applied by hand -- bootstrap_schemapaths re-routes module-owned blanks and collapses dual-homed rows",defines: standard
 Reference Material Type,Advanced,Editable,Text (free),$MethodDefinition.ada:standardTemplate.ada:standardColumns[],keyed,,"standards table (tapp#22, delivered 2a96259); keyed route applied by hand -- bootstrap_schemapaths re-routes module-owned blanks and collapses dual-homed rows",standard
 Reference Material Identifier,Advanced,Editable,Text (free),$MethodDefinition.ada:standardTemplate.ada:standardColumns[],keyed,,"standards table (tapp#22, delivered 2a96259); keyed route applied by hand -- bootstrap_schemapaths re-routes module-owned blanks and collapses dual-homed rows",standard

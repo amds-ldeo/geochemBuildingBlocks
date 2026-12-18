@@ -10,7 +10,7 @@ This repo is the ADA (Astromat Data Archive) building-blocks repo — modular JS
 - **`README.md`** — human-facing overview; its generation-pipeline section is a good orientation.
 - **`docs/TAPP-schema-generation-workflow.md`** — end-to-end walkthrough of workbook → validated schema.
 - **`docs/SCHEMA_PATH_GRAMMAR.md`** — the canonical grammar for the schema-path sidecars.
-- **`docs/SILENT_SUCCESS.md`** — eighteen incidents in which a check, a generator or a workflow reported success while not doing its job. Read it before changing a check, a trigger, a required-status-check set or a source-resolution fallback, before combining two sources in a generator, and whenever you loosen a constraint: ask whether a green check can see your KIND of change at all and not only its direction, measure coverage per RECORD rather than per aggregate, resolve by cid rather than by directory, enumerate a field's readers by WHAT THEY DO rather than by the code shape you have already found (#17) — and, for any check, run it and read `$?`.
+- **`docs/SILENT_SUCCESS.md`** — twenty-four incidents in which a check, a generator or a workflow reported success while not doing its job. Read it before changing a check, a trigger, a required-status-check set or a source-resolution fallback, before combining two sources in a generator, and whenever you loosen a constraint: ask whether a green check can see your KIND of change at all and not only its direction, measure coverage per RECORD rather than per aggregate, resolve by cid rather than by directory, enumerate a field's readers by WHAT THEY DO rather than by the code shape you have already found (#17) — and, for any check, run it and read `$?`.
 - **`docs/README.md`** — what is in `docs/`: the sidecar format, its five `Source` values, and the maintenance tools around it. Note **"sidecar" is overloaded**: in `docs/` it means the `*.schemapaths.csv` files, while `<block>/conformance.json` is the unrelated conformance sidecar — see "Conformance sidecars" below.
 - **`docs/modules/MODULE_CONSOLIDATION_STATUS.md`** — **state, not design**: how far module consolidation has got, what is decided, and what is open. Re-measure before quoting its percentage. Read it before drafting a module. Measure `tapp/`, never `registry/`: the registries are `isTypeLibrary` and per-technique by construction, so measuring them yields a true-but-meaningless 87% duplication.
 
@@ -659,6 +659,41 @@ the repo in 2026-09 because it reads as "the maintainer typed this content in", 
 Read-only is an attribute of the specification (`schema:readonlyValue`), not a different type; the
 base `KeyedTableColumn` requires the specification form, so emitting `schema:PropertyValue` there
 produced an `allOf` no instance could satisfy. The value form is right on `$Dataset` alone.
+
+**`KEYED_TABLES` in `schema_path_emitter.py` is the ONE home for the keyed domains, and there are
+SIX.** Each entry carries `template`, `rows`, `registry`, `domain` and `identifier_ref`; everything
+else derives from it (`DEFAULT_ROW_ARRAYS` and four ordered views). Twelve sites across five files
+used to enumerate the domains independently, and they had already drifted -- `build_html_views`
+listed FOUR and omitted the standards table, so a procedure's standards table rendered nowhere.
+Take the ordered views from the DICT, never from the derived set: set iteration order varies with
+PYTHONHASHSEED between processes, which would make a generated artifact differ run to run.
+
+**`identifier_ref` may be a LIST, for a CROSS-PRODUCT key.** `ada:standardColumns` is keyed
+(standard x reported property) and `ada:calibrationAssignmentColumns` (target material x target
+species), so each half gets its own key column, reusing the def of the domain it names so a row
+joins on the name that table already uses. In `tappDefinition` the second half's requirement goes
+under `allOf`, because JSON Schema allows ONE `contains` per schema -- and anything READING those
+requirements must collect every `contains`, including the ones under `allOf`, or it finds neither.
+`extra_items` PERMITS without `contains`ing, so adding a half widens `items` and cannot fail a
+technique whose generated table does not declare the column.
+
+**`rows_derived` marks a domain whose ROWS no workbook item defines** -- today only the calibration
+assignment, whose rows are the cross-product of two other tables. The path interpreter creates a
+keyed template only when a sidecar row lands on its ROW array, so without the flag such a table is
+absent from every generated example while the schema defines it. It is NOT inferable from shape: the
+standards table also has two key columns but HAS a row source. See `docs/SILENT_SUCCESS.md` #23 for
+this and the three other regressions the same change produced, all of them green.
+
+**Two registries have NO `schema.yaml`, so their column defs are published nowhere.**
+`registry/standardColumns` and (by the same choice) the calibration assignment have a directory but
+no schema, and `_write_registry` SKIPS a missing one with a printed note -- which nobody has ever
+seen, because `regenerate.py` runs stages with `capture_output=True` and surfaces their output ONLY
+on a non-zero exit. A stage's own diagnosis of its work is discarded precisely when the stage
+succeeds. The defs are still INLINED into each technique schema, so validation is unaffected; what
+is lost is the shared published copy, and the census records it as a one-way loss on
+`registry/targetMaterialColumns`. The `registry` NAME is still required either way: it mints the
+column `@id` prefix, which is why `ada:standardColumn/<TAPP>/...` exists with no registry directory.
+Publishing either is an open decision, not an oversight.
 
 **Selector tokens are vocabulary-backed.** `ada:vocab/instrumentType` and
 `ada:vocab/instrumentComponentType` are generated from the WIRED sidecars by
