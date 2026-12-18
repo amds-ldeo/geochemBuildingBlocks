@@ -79,6 +79,24 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
     ada:analysisSequenceDefault "MPI-DING and USGS reference materials at the start and end of each analytical session; every analysis carried out 3 times — §2.2.3" ;
     ada:backgroundCountTimeDefault "5 gas-blank scans and 24 ablation scans per analysis, both runs; 10 s of blank per run — Table B1" ;
     ada:blankBackgroundCorrectionMethod "Gas blank before each line analysis; the average background preceding each analysis subtracted — App. C5" ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard>,
+                <https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> ] ;
     ada:calibrationMeasurementFrequency "Start and end of each analytical session — 'MPI-DING and USGS reference materials were measured at the start and end of each analytical session' (§2.2.3)" ;
     ada:carrierGasFlowRateDefault "He: MFC-1 0.19 l min⁻¹; MFC-2 0.22 l min⁻¹" ;
     ada:inheritedOrInitialSignalCorrectionDefault "N — the procedure reports no date" ;
@@ -92,7 +110,8 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
     ada:reportedDateType "N — the procedure reports no date" ;
     ada:reportedPropertyTemplate [ ada:defaultReportedProperties "Fa#",
                 "Mg, Si, P, Ca, Cr, Mn, Fe, Li, Sc, V, Co, Ni, Cu, Zn, Y, Zr, Nb, Cs, Ba, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Hf, Ta, W, Re, Ir, Pt, Au, Th, U (µg/g)" ;
-            ada:reportedPropertyColumns [ schema1:name "no value available: schema:name" ;
+            ada:reportedPropertyColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:name "no value available: schema:name" ;
                     schema1:readonlyValue true ;
                     schema1:valueName "reportedProperty" ;
                     schema1:valueRequired true ;
@@ -112,8 +131,7 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
                     schema1:valueRequired true ;
                     ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
                     ada:dataType "string" ;
-                    ada:tier "M" ],
-                <https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> ] ;
+                    ada:tier "M" ] ] ;
     ada:targetSpeciesTemplate [ ada:defaultTargetSpecies "Au",
                 "Ba",
                 "Ca",
@@ -174,6 +192,18 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/monitoredMasses>,
                 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/spectralInterferenceCorrectionsApplied> ] ;
     ada:uncertaintyLevel "no value available: ada:uncertaintyLevel" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Calibration Standard" ;
+    schema1:valueName "calibrationStandard" ;
+    ada:dataType "string" .
+
+<https://ada.astromat.org/metadata/calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards> a schema1:PropertyValueSpecification ;
+    schema1:defaultValue "no value available: unnamed property" ;
+    schema1:name "Quality-Control Standards" ;
+    schema1:valueName "qualityControlStandards" ;
+    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/parameter/laSficpmsUPbTAPP/errorCorrelationBetweenReportedQuantitiesDefault> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "N — the procedure reports no date" ;
@@ -311,12 +341,6 @@ ex:laSficpmsUPbTAPP-Chernonozhkin2021-2 a schema1:Action,
     schema1:valueName "intermediateDaughterDisequilibriumCorrection" ;
     ada:dataType "string" ;
     ada:fieldScope "session" .
-
-<https://ada.astromat.org/metadata/targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard> a schema1:PropertyValueSpecification ;
-    schema1:defaultValue "no value available: unnamed property" ;
-    schema1:name "Calibration Standard" ;
-    schema1:valueName "calibrationStandard" ;
-    ada:dataType "string" .
 
 <https://ada.astromat.org/metadata/targetSpeciesColumn/laSficpmsUPbTAPP/calibrationStrategyPerTargetSpecies> a schema1:PropertyValueSpecification ;
     schema1:defaultValue "no value available: unnamed property" ;

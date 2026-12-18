@@ -803,6 +803,95 @@ x-defs:
         required:
         - ada:standardColumns
         x-jsonld-id: https://ada.astromat.org/metadata/standardTemplate
+      ada:calibrationAssignmentTemplate:
+        title: Calibration Assignment Template
+        description: 'Which standard calibrates which target species, in which target
+          material, and in what role. Keyed `target material x target species` --
+          a CROSS-PRODUCT, so a row names both halves.
+
+          THIS IS THE SECOND OF TWO TABLES, and the split is the whole point. ada:standardTemplate
+          IDENTIFIES the standards; this one records what each one calibrates. One
+          table cannot do both jobs: a standard calibrates several target species
+          (one natural kaersutite calibrates Si, Fe and Mg) and the SAME material
+          takes different roles for different phases (San Carlos olivine is a primary
+          calibration standard for one phase and a secondary for another). So the
+          role belongs to the ASSIGNMENT, not to the standard, and every repetition
+          lives here: a kaersutite calibrating three species is three rows here and
+          ONE row of the standards table. Settled with Ruolin on https://github.com/amds-ldeo/tapp/issues/22
+          (2026-11-19/20), delivered in tapp `2a96259`.
+
+          THERE IS DELIBERATELY NO ROLE COLUMN. The role is the COLUMN IDENTITY --
+          `calibrationStandard` is the primary-calibration role and `qualityControlStandards`
+          the secondary (quality-control) role -- rather than a value in a role column.
+          That was the one change from the first proposal, and it is what lets each
+          technique restrict its own roles through ordinary column narrowing instead
+          of SHACL. A row''s value in either column NAMES an entry in ada:defaultStandards;
+          it does not repeat the standard''s own facts, which stay in the standards
+          table.
+
+          TWO STANDARD-NAMING FIELDS ARE NOT HERE, and their absence is a decision.
+          `Interference Correction Standard` (EPMA, SEM, SEM_Composition) and `delta
+          or epsilon Value Reference Standard` (Solution MC) are keyed by BARE `target
+          species`, with no target-material context, so they cannot sit in this table
+          -- one table per key, and a different key is a different table. They are
+          columns of ada:targetSpeciesTemplate instead, which is the right home for
+          the reason their key says: an interference overlap and a delta scale do
+          not depend on the phase.
+
+          The cross-product key is why ada:calibrationAssignmentColumns requires TWO
+          key columns rather than one. Both are the EXISTING identifier columns of
+          the domains they name, not new shapes, so a row of this table joins to the
+          target-material and target-species tables on the same column names they
+          already use.'
+        type: object
+        properties:
+          ada:calibrationAssignmentColumns:
+            title: Calibration Assignment Columns
+            type: array
+            description: Columns of the calibration-assignment table. Must include
+              exactly one column with schema:valueName "targetMaterial" and exactly
+              one with "targetSpecies" -- the two halves of the row key -- alongside
+              the role columns that name standards.
+            minItems: 1
+            items:
+              $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/CalibrationAssignmentColumn
+            allOf:
+            - contains:
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/TargetMaterialIdentifierColumn
+              maxContains: 1
+            - contains:
+                $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/TargetSpeciesIdentifierColumn
+              maxContains: 1
+            x-jsonld-id: https://ada.astromat.org/metadata/calibrationAssignmentColumns
+          ada:defaultCalibrationAssignments:
+            title: Default Calibration Assignments
+            type: array
+            description: "The assignments this procedure uses by default -- the ROWS
+              of the table. An entry is a bare string or a schema:DefinedTerm, or
+              a ROW OBJECT keyed by the schema:valueName of the columns declared in
+              ada:calibrationAssignmentColumns:\n\n  {\"targetMaterial\": \"olivine\",
+              \"targetSpecies\": \"Mg\",\n   \"calibrationStandard\": \"USNM San Carlos
+              olivine 111312\",\n   \"qualityControlStandards\": \"Springwater olivine\"}\n\nA
+              row object MUST carry both key columns, because a value assigned to
+              only one half of the cross-product names no assignment: \"olivine\"
+              alone does not say which species, and \"Mg\" alone does not say in which
+              phase."
+            items:
+              anyOf:
+              - type: string
+              - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/DefinedTerm
+              - type: object
+                title: Per-assignment row
+                description: One row of the calibration-assignment table, keyed by
+                  column schema:valueName. null records a value deliberately absent
+                  for this assignment rather than merely unstated.
+                required:
+                - targetMaterial
+                - targetSpecies
+            x-jsonld-id: https://ada.astromat.org/metadata/defaultCalibrationAssignments
+        required:
+        - ada:calibrationAssignmentColumns
+        x-jsonld-id: https://ada.astromat.org/metadata/calibrationAssignmentTemplate
       dqv:hasQualityMeasurement:
         description: Quality measurements that characterize the method's expected
           performance (e.g. analytical precision, accuracy, counting statistics error).
@@ -1596,6 +1685,16 @@ x-defs:
           and accuracy for that standard-target pair.'
         allOf:
         - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/KeyedTableColumn
+      CalibrationAssignmentColumn:
+        description: One column of the calibration-assignment table. Structurally
+          a KeyedTableColumn, like every other keyed domain's column. Its two key
+          columns are reused from the domains they name (TargetMaterialIdentifierColumn
+          and TargetSpeciesIdentifierColumn) rather than redeclared, so a row joins
+          to the target-material and target-species tables on the column names those
+          tables already use; the remaining columns are the roles, one per role, each
+          naming a standard.
+        allOf:
+        - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/KeyedTableColumn
       ReportedPropertyColumn:
         description: One column of the reported-property table. The reported properties
           are what the procedure REPORTS -- '206Pb/238U date (Ma)', 'd56Fe (permil
@@ -2138,7 +2237,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.tappDefinition
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.3'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ogch.BaseSchema.modules.core:
@@ -2939,7 +3038,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.modules.core
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ogch.BaseSchema.modules.samplingUnitSelection:
@@ -3236,7 +3335,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.modules.targetSpecies
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/targetSpecies/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ogch.BaseSchema.modules.compositionQC:
@@ -3620,7 +3719,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.modules.compositionQC
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-18'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/compositionQC/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_identifier_schema
@@ -11325,46 +11424,6 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - title: Calibration Standard
-              description: "The reference material against which each target species
-                is calibrated in each target material, converting raw signal intensities
-                to concentrations, or anchoring an isotope ratio as the bracketing
-                standard. Name an entry in Reference Materials. Where calibration
-                instead uses the vendor's stored library or theoretical response factors
-                rather than measured reference materials \u2014 'standardless' or
-                'semi-quantitative' quantification \u2014 record that here, naming
-                the library or model used. 'None' means no calibration was performed
-                at all, which is a different answer."
-              type: object
-              properties:
-                '@id':
-                  enum:
-                  - ada:targetMaterialColumn/epmaTAPP/calibrationStandard
-                '@type':
-                  enum:
-                  - - schema:PropertyValueSpecification
-                schema:valueName:
-                  enum:
-                  - calibrationStandard
-                schema:name:
-                  enum:
-                  - Calibration Standard
-                ada:dataType:
-                  enum:
-                  - string
-                schema:readonlyValue: {}
-                ada:tier:
-                  enum:
-                  - M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
           allOf:
           - contains:
               title: Background Counting Time
@@ -11637,49 +11696,6 @@ allOf:
                   anyOf:
                   - type: number
                   - type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
-            minContains: 0
-            maxContains: 1
-          - contains:
-              title: Calibration Standard
-              description: "The reference material against which each target species
-                is calibrated in each target material, converting raw signal intensities
-                to concentrations, or anchoring an isotope ratio as the bracketing
-                standard. Name an entry in Reference Materials. Where calibration
-                instead uses the vendor's stored library or theoretical response factors
-                rather than measured reference materials \u2014 'standardless' or
-                'semi-quantitative' quantification \u2014 record that here, naming
-                the library or model used. 'None' means no calibration was performed
-                at all, which is a different answer."
-              type: object
-              properties:
-                '@id':
-                  enum:
-                  - ada:targetMaterialColumn/epmaTAPP/calibrationStandard
-                '@type':
-                  enum:
-                  - - schema:PropertyValueSpecification
-                schema:valueName:
-                  enum:
-                  - calibrationStandard
-                schema:name:
-                  enum:
-                  - Calibration Standard
-                ada:dataType:
-                  enum:
-                  - string
-                schema:readonlyValue: {}
-                ada:tier:
-                  enum:
-                  - M
-                schema:defaultValue:
-                  type: string
               required:
               - '@id'
               - '@type'
@@ -12536,6 +12552,172 @@ allOf:
       - type: string
       schema:inDefinedTermSet: ada:vocab/matrix-correction-method
       readOnly: true
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/TargetMaterialIdentifierColumn
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/TargetSpeciesIdentifierColumn
+            - title: Calibration Standard
+              description: "The reference material against which each target species
+                is calibrated in each target material, converting raw signal intensities
+                to concentrations, or anchoring an isotope ratio as the bracketing
+                standard. Name an entry in Reference Materials. Where calibration
+                instead uses the vendor's stored library or theoretical response factors
+                rather than measured reference materials \u2014 'standardless' or
+                'semi-quantitative' quantification \u2014 record that here, naming
+                the library or model used. 'None' means no calibration was performed
+                at all, which is a different answer."
+              type: object
+              properties:
+                '@id':
+                  enum:
+                  - ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard
+                '@type':
+                  enum:
+                  - - schema:PropertyValueSpecification
+                schema:valueName:
+                  enum:
+                  - calibrationStandard
+                schema:name:
+                  enum:
+                  - Calibration Standard
+                ada:dataType:
+                  enum:
+                  - string
+                schema:readonlyValue: {}
+                ada:tier:
+                  enum:
+                  - M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the
+                results for each target species in each target material, assessing
+                accuracy independently of the calibration and monitoring drift. Name
+                one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  enum:
+                  - ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards
+                '@type':
+                  enum:
+                  - - schema:PropertyValueSpecification
+                schema:valueName:
+                  enum:
+                  - qualityControlStandards
+                schema:name:
+                  enum:
+                  - Quality-Control Standards
+                ada:dataType:
+                  enum:
+                  - string
+                schema:readonlyValue: {}
+                ada:tier:
+                  enum:
+                  - M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains:
+              title: Calibration Standard
+              description: "The reference material against which each target species
+                is calibrated in each target material, converting raw signal intensities
+                to concentrations, or anchoring an isotope ratio as the bracketing
+                standard. Name an entry in Reference Materials. Where calibration
+                instead uses the vendor's stored library or theoretical response factors
+                rather than measured reference materials \u2014 'standardless' or
+                'semi-quantitative' quantification \u2014 record that here, naming
+                the library or model used. 'None' means no calibration was performed
+                at all, which is a different answer."
+              type: object
+              properties:
+                '@id':
+                  enum:
+                  - ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard
+                '@type':
+                  enum:
+                  - - schema:PropertyValueSpecification
+                schema:valueName:
+                  enum:
+                  - calibrationStandard
+                schema:name:
+                  enum:
+                  - Calibration Standard
+                ada:dataType:
+                  enum:
+                  - string
+                schema:readonlyValue: {}
+                ada:tier:
+                  enum:
+                  - M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
+          - contains:
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the
+                results for each target species in each target material, assessing
+                accuracy independently of the calibration and monitoring drift. Name
+                one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  enum:
+                  - ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards
+                '@type':
+                  enum:
+                  - - schema:PropertyValueSpecification
+                schema:valueName:
+                  enum:
+                  - qualityControlStandards
+                schema:name:
+                  enum:
+                  - Quality-Control Standards
+                ada:dataType:
+                  enum:
+                  - string
+                schema:readonlyValue: {}
+                ada:tier:
+                  enum:
+                  - M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            minContains: 0
+            maxContains: 1
     ada:wdsDeadTimeCorrection:
       description: "Method used to correct for WDS proportional counter dead time
         at high count rates. Unlike EDS dead time \u2014 which is hardware-managed
@@ -12576,6 +12758,7 @@ allOf:
           items:
             anyOf:
             - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/StandardIdentifierColumn
+            - $ref: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/techniqueProfile/geochemProfile/EPMA/tapp/schema-oas3.0.yaml#/x-defs/ogch.BaseSchema.tappDefinition/$defs/ReportedPropertyIdentifierColumn
             - title: Reference Material Type
               description: The kind of material each reference material is (mineral,
                 glass, metal, solution, gas or reference scale), with the mineral
@@ -13033,5 +13216,5 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-17'
+  dateOfLastChange: '2026-12-18'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

@@ -463,6 +463,39 @@
                     schema1:inDefinedTermSet "https://vocab.onegeochemistry.org/techniques" ;
                     schema1:name "CU routine tephra glass version 1.0 with 6nA" ;
                     schema1:termCode "xenon" ] ] ;
+    ada:calibrationAssignmentTemplate [ ada:calibrationAssignmentColumns [ a schema1:PropertyValueSpecification ;
+                    schema1:description "First half of the row key: the material the assignment applies to. Reused from the target-material table, so a row joins to it on the name that table already uses." ;
+                    schema1:name "Target Material" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetMaterial" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:description "Second half of the row key. Without it a row names no assignment: 'olivine' alone does not say which species." ;
+                    schema1:name "Target Species" ;
+                    schema1:readonlyValue true ;
+                    schema1:valueName "targetSpecies" ;
+                    schema1:valueRequired true ;
+                    ada:cdifPropertyPath "#/schema:variableMeasured/schema:name" ;
+                    ada:dataType "string" ;
+                    ada:tier "M" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:description "The primary-calibration role. The role IS this column's identity, not a value in a role column -- so a standard serving as primary for one phase and secondary for another is two rows differing in which column is filled." ;
+                    schema1:name "Calibration Standard" ;
+                    schema1:valueName "calibrationStandard" ;
+                    ada:dataType "string" ;
+                    ada:tier "R" ],
+                [ a schema1:PropertyValueSpecification ;
+                    schema1:description "The secondary (quality-control) role. Values name entries in ada:defaultStandards; the standard's own facts stay in the standards table." ;
+                    schema1:name "Quality-Control Standards" ;
+                    schema1:valueName "qualityControlStandards" ;
+                    ada:dataType "string" ;
+                    ada:tier "R" ] ;
+            ada:defaultCalibrationAssignments [ ],
+                [ ],
+                [ ] ] ;
     ada:monitoredPropertyTemplate [ ada:defaultMonitoredProperties [ ],
                 [ a schema1:DefinedTerm ;
                     schema1:identifier [ a schema1:PropertyValue ;

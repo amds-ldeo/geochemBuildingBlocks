@@ -710,6 +710,66 @@
           ],
           "x-jsonld-id": "https://ada.astromat.org/metadata/standardTemplate"
         },
+        "ada:calibrationAssignmentTemplate": {
+          "title": "Calibration Assignment Template",
+          "description": "Which standard calibrates which target species, in which target material, and in what role. Keyed `target material x target species` -- a CROSS-PRODUCT, so a row names both halves.\nTHIS IS THE SECOND OF TWO TABLES, and the split is the whole point. ada:standardTemplate IDENTIFIES the standards; this one records what each one calibrates. One table cannot do both jobs: a standard calibrates several target species (one natural kaersutite calibrates Si, Fe and Mg) and the SAME material takes different roles for different phases (San Carlos olivine is a primary calibration standard for one phase and a secondary for another). So the role belongs to the ASSIGNMENT, not to the standard, and every repetition lives here: a kaersutite calibrating three species is three rows here and ONE row of the standards table. Settled with Ruolin on https://github.com/amds-ldeo/tapp/issues/22 (2026-11-19/20), delivered in tapp `2a96259`.\nTHERE IS DELIBERATELY NO ROLE COLUMN. The role is the COLUMN IDENTITY -- `calibrationStandard` is the primary-calibration role and `qualityControlStandards` the secondary (quality-control) role -- rather than a value in a role column. That was the one change from the first proposal, and it is what lets each technique restrict its own roles through ordinary column narrowing instead of SHACL. A row's value in either column NAMES an entry in ada:defaultStandards; it does not repeat the standard's own facts, which stay in the standards table.\nTWO STANDARD-NAMING FIELDS ARE NOT HERE, and their absence is a decision. `Interference Correction Standard` (EPMA, SEM, SEM_Composition) and `delta or epsilon Value Reference Standard` (Solution MC) are keyed by BARE `target species`, with no target-material context, so they cannot sit in this table -- one table per key, and a different key is a different table. They are columns of ada:targetSpeciesTemplate instead, which is the right home for the reason their key says: an interference overlap and a delta scale do not depend on the phase.\nThe cross-product key is why ada:calibrationAssignmentColumns requires TWO key columns rather than one. Both are the EXISTING identifier columns of the domains they name, not new shapes, so a row of this table joins to the target-material and target-species tables on the same column names they already use.",
+          "type": "object",
+          "properties": {
+            "ada:calibrationAssignmentColumns": {
+              "title": "Calibration Assignment Columns",
+              "type": "array",
+              "description": "Columns of the calibration-assignment table. Must include exactly one column with schema:valueName \"targetMaterial\" and exactly one with \"targetSpecies\" -- the two halves of the row key -- alongside the role columns that name standards.",
+              "minItems": 1,
+              "items": {
+                "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition/$defs/CalibrationAssignmentColumn"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition/$defs/TargetMaterialIdentifierColumn"
+                  },
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition/$defs/TargetSpeciesIdentifierColumn"
+                  },
+                  "maxContains": 1
+                }
+              ],
+              "x-jsonld-id": "https://ada.astromat.org/metadata/calibrationAssignmentColumns"
+            },
+            "ada:defaultCalibrationAssignments": {
+              "title": "Default Calibration Assignments",
+              "type": "array",
+              "description": "The assignments this procedure uses by default -- the ROWS of the table. An entry is a bare string or a schema:DefinedTerm, or a ROW OBJECT keyed by the schema:valueName of the columns declared in ada:calibrationAssignmentColumns:\n\n  {\"targetMaterial\": \"olivine\", \"targetSpecies\": \"Mg\",\n   \"calibrationStandard\": \"USNM San Carlos olivine 111312\",\n   \"qualityControlStandards\": \"Springwater olivine\"}\n\nA row object MUST carry both key columns, because a value assigned to only one half of the cross-product names no assignment: \"olivine\" alone does not say which species, and \"Mg\" alone does not say in which phase.",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition/$defs/DefinedTerm"
+                  },
+                  {
+                    "type": "object",
+                    "title": "Per-assignment row",
+                    "description": "One row of the calibration-assignment table, keyed by column schema:valueName. null records a value deliberately absent for this assignment rather than merely unstated.",
+                    "required": [
+                      "targetMaterial",
+                      "targetSpecies"
+                    ]
+                  }
+                ]
+              },
+              "x-jsonld-id": "https://ada.astromat.org/metadata/defaultCalibrationAssignments"
+            }
+          },
+          "required": [
+            "ada:calibrationAssignmentColumns"
+          ],
+          "x-jsonld-id": "https://ada.astromat.org/metadata/calibrationAssignmentTemplate"
+        },
         "dqv:hasQualityMeasurement": {
           "description": "Quality measurements that characterize the method's expected performance (e.g. analytical precision, accuracy, counting statistics error). Uses the CDIF qualityMeasure building block.",
           "type": "array",
@@ -1654,6 +1714,14 @@
             }
           ]
         },
+        "CalibrationAssignmentColumn": {
+          "description": "One column of the calibration-assignment table. Structurally a KeyedTableColumn, like every other keyed domain's column. Its two key columns are reused from the domains they name (TargetMaterialIdentifierColumn and TargetSpeciesIdentifierColumn) rather than redeclared, so a row joins to the target-material and target-species tables on the column names those tables already use; the remaining columns are the roles, one per role, each naming a standard.",
+          "allOf": [
+            {
+              "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition/$defs/KeyedTableColumn"
+            }
+          ]
+        },
         "ReportedPropertyColumn": {
           "description": "One column of the reported-property table. The reported properties are what the procedure REPORTS -- '206Pb/238U date (Ma)', 'd56Fe (permil vs IRMM-014)' -- as distinct from the target species and monitored properties it ACQUIRES. Structurally a KeyedTableColumn.",
           "allOf": [
@@ -2339,7 +2407,7 @@
         "itemIdentifier": "ogch.BaseSchema.tappDefinition",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.3",
-        "dateOfLastChange": "2026-12-17"
+        "dateOfLastChange": "2026-12-18"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5734,6 +5802,66 @@
           ],
           "x-jsonld-id": "https://ada.astromat.org/metadata/standardTemplate"
         },
+        "ada:calibrationAssignmentTemplate": {
+          "title": "Calibration Assignment Template",
+          "description": "Which standard calibrates which target species, in which target material, and in what role. Keyed `target material x target species` -- a CROSS-PRODUCT, so a row names both halves.\nTHIS IS THE SECOND OF TWO TABLES, and the split is the whole point. ada:standardTemplate IDENTIFIES the standards; this one records what each one calibrates. One table cannot do both jobs: a standard calibrates several target species (one natural kaersutite calibrates Si, Fe and Mg) and the SAME material takes different roles for different phases (San Carlos olivine is a primary calibration standard for one phase and a secondary for another). So the role belongs to the ASSIGNMENT, not to the standard, and every repetition lives here: a kaersutite calibrating three species is three rows here and ONE row of the standards table. Settled with Ruolin on https://github.com/amds-ldeo/tapp/issues/22 (2026-11-19/20), delivered in tapp `2a96259`.\nTHERE IS DELIBERATELY NO ROLE COLUMN. The role is the COLUMN IDENTITY -- `calibrationStandard` is the primary-calibration role and `qualityControlStandards` the secondary (quality-control) role -- rather than a value in a role column. That was the one change from the first proposal, and it is what lets each technique restrict its own roles through ordinary column narrowing instead of SHACL. A row's value in either column NAMES an entry in ada:defaultStandards; it does not repeat the standard's own facts, which stay in the standards table.\nTWO STANDARD-NAMING FIELDS ARE NOT HERE, and their absence is a decision. `Interference Correction Standard` (EPMA, SEM, SEM_Composition) and `delta or epsilon Value Reference Standard` (Solution MC) are keyed by BARE `target species`, with no target-material context, so they cannot sit in this table -- one table per key, and a different key is a different table. They are columns of ada:targetSpeciesTemplate instead, which is the right home for the reason their key says: an interference overlap and a delta scale do not depend on the phase.\nThe cross-product key is why ada:calibrationAssignmentColumns requires TWO key columns rather than one. Both are the EXISTING identifier columns of the domains they name, not new shapes, so a row of this table joins to the target-material and target-species tables on the same column names they already use.",
+          "type": "object",
+          "properties": {
+            "ada:calibrationAssignmentColumns": {
+              "title": "Calibration Assignment Columns",
+              "type": "array",
+              "description": "Columns of the calibration-assignment table. Must include exactly one column with schema:valueName \"targetMaterial\" and exactly one with \"targetSpecies\" -- the two halves of the row key -- alongside the role columns that name standards.",
+              "minItems": 1,
+              "items": {
+                "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition_1/$defs/CalibrationAssignmentColumn"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition_1/$defs/TargetMaterialIdentifierColumn"
+                  },
+                  "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition_1/$defs/TargetSpeciesIdentifierColumn"
+                  },
+                  "maxContains": 1
+                }
+              ],
+              "x-jsonld-id": "https://ada.astromat.org/metadata/calibrationAssignmentColumns"
+            },
+            "ada:defaultCalibrationAssignments": {
+              "title": "Default Calibration Assignments",
+              "type": "array",
+              "description": "The assignments this procedure uses by default -- the ROWS of the table. An entry is a bare string or a schema:DefinedTerm, or a ROW OBJECT keyed by the schema:valueName of the columns declared in ada:calibrationAssignmentColumns:\n\n  {\"targetMaterial\": \"olivine\", \"targetSpecies\": \"Mg\",\n   \"calibrationStandard\": \"USNM San Carlos olivine 111312\",\n   \"qualityControlStandards\": \"Springwater olivine\"}\n\nA row object MUST carry both key columns, because a value assigned to only one half of the cross-product names no assignment: \"olivine\" alone does not say which species, and \"Mg\" alone does not say in which phase.",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition_1/$defs/DefinedTerm"
+                  },
+                  {
+                    "type": "object",
+                    "title": "Per-assignment row",
+                    "description": "One row of the calibration-assignment table, keyed by column schema:valueName. null records a value deliberately absent for this assignment rather than merely unstated.",
+                    "required": [
+                      "targetMaterial",
+                      "targetSpecies"
+                    ]
+                  }
+                ]
+              },
+              "x-jsonld-id": "https://ada.astromat.org/metadata/defaultCalibrationAssignments"
+            }
+          },
+          "required": [
+            "ada:calibrationAssignmentColumns"
+          ],
+          "x-jsonld-id": "https://ada.astromat.org/metadata/calibrationAssignmentTemplate"
+        },
         "dqv:hasQualityMeasurement": {
           "description": "Quality measurements that characterize the method's expected performance (e.g. analytical precision, accuracy, counting statistics error). Uses the CDIF qualityMeasure building block.",
           "type": "array",
@@ -6678,6 +6806,14 @@
             }
           ]
         },
+        "CalibrationAssignmentColumn": {
+          "description": "One column of the calibration-assignment table. Structurally a KeyedTableColumn, like every other keyed domain's column. Its two key columns are reused from the domains they name (TargetMaterialIdentifierColumn and TargetSpeciesIdentifierColumn) rather than redeclared, so a row joins to the target-material and target-species tables on the column names those tables already use; the remaining columns are the roles, one per role, each naming a standard.",
+          "allOf": [
+            {
+              "$ref": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/modules/core/schema-oas3.0.json#/x-defs/ogch.BaseSchema.tappDefinition_1/$defs/KeyedTableColumn"
+            }
+          ]
+        },
         "ReportedPropertyColumn": {
           "description": "One column of the reported-property table. The reported properties are what the procedure REPORTS -- '206Pb/238U date (Ma)', 'd56Fe (permil vs IRMM-014)' -- as distinct from the target species and monitored properties it ACQUIRES. Structurally a KeyedTableColumn.",
           "allOf": [
@@ -7363,7 +7499,7 @@
         "itemIdentifier": "ogch.BaseSchema.tappDefinition",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.3",
-        "dateOfLastChange": "2026-12-17"
+        "dateOfLastChange": "2026-12-18"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tappDefinition/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -13525,7 +13661,7 @@
     "itemIdentifier": "ogch.BaseSchema.modules.core",
     "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-17"
+    "dateOfLastChange": "2026-12-18"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

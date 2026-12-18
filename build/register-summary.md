@@ -118,6 +118,12 @@ The shared SamplingUnitSelection block of the 2026-08-11 TAPP library, composed 
 
 The shared SingleCollector block of the 2026-08-11 TAPP library, composed by 6 of the sixteen delivery tables. 2 owned fields over 0 schema paths, split into the procedure and analysis halves a TAPP schema and a technique detail compose respectively. A profile over existing tappDefinition/adaProduct properties, not a new vocabulary. Generated from the module CSV and its schema-path sidecar.
 
+### `ogch.registry.calibrationAssignmentColumns` — Calibration-Assignment-Column Specification Registry
+
+**Type:** schema
+
+Registry of reusable schema:PropertyValueSpecification calibration-assignment column definitions derived from technique TAPP workbooks. Each $def constrains one column of the calibration assignment table -- which standard calibrates which target species, in which target material, in what role. A row is keyed by (target material x target species), a cross-product, so the table carries two key columns and neither is unique per row. The role is the COLUMN's identity, not a value in a role column. TAPP building blocks reference these definitions via fragment $refs so they resolve locally through the building-block register. The root only hosts $defs; it has no instantiable properties of its own.
+
 ### `ogch.registry.monitoredPropertyColumns` — Monitored-Property-Column Specification Registry
 
 **Type:** schema

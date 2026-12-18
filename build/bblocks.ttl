@@ -62,6 +62,46 @@
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
+<bblocks://ogch.registry.calibrationAssignmentColumns> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Calibration-Assignment-Column Specification Registry" ;
+    dct:abstract "Registry of reusable schema:PropertyValueSpecification calibration-assignment column definitions derived from technique TAPP workbooks. Each $def constrains one column of the calibration assignment table -- which standard calibrates which target species, in which target material, in what role. A row is keyed by (target material x target species), a cross-product, so the table carries two key columns and neither is unique per row. The role is the COLUMN's identity, not a value in a role column. TAPP building blocks reference these definitions via fragment $refs so they resolve locally through the building-block register. The root only hosts $defs; it has no instantiable properties of its own."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-18T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/registry/calibrationAssignmentColumns/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/bblock/ogch.registry.calibrationAssignmentColumns> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/registry/calibrationAssignmentColumns/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
+    dct:modified "2026-12-18"^^xsd:date ;
+    dct:source <https://github.com/amds-ldeo/metadata> ;
+    skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
+    skos:prefLabel "Calibration-Assignment-Column Specification Registry" ;
+    skos:topConceptOf <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
+    dcat:keyword "ada",
+        "astromat",
+        "calibrationAssignmentColumn",
+        "registry",
+        "tapp" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/registry/calibrationAssignmentColumns/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/registry/calibrationAssignmentColumns/schema.json> ;
+            prof:hasRole role:schema ] ;
+    bblocks:scope <http://www.opengis.net/def/bblocks/scope/unstable> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
 <bblocks://ogch.registry.monitoredPropertyColumns> a skos:Concept,
         dcat:Dataset,
         bblocks:BBlock,
@@ -241,7 +281,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/registry/standardColumns/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-11-09"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Standard-Column Specification Registry" ;
@@ -251,6 +291,14 @@
         "registry",
         "standardColumn",
         "tapp" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/registry/standardColumns/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/registry/standardColumns/schema.yaml> ;
+            prof:hasRole role:schema ] ;
     bblocks:scope <http://www.opengis.net/def/bblocks/scope/unstable> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
@@ -273,7 +321,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/registry/targetMaterialColumns/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-01"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Target-Material-Column Specification Registry" ;
@@ -444,7 +492,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/AIVA/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Advanced Imaging & Visualization of Astromaterials Technique-Aligned Procedure Profile (aivaTAPP)" ;
@@ -628,7 +676,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/AMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Accelerator Mass Spectrometry Technique-Aligned Procedure Profile (amsTAPP)" ;
@@ -812,7 +860,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/ARGT/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "40Ar/39Ar geochronology and thermochronology Technique-Aligned Procedure Profile (argtTAPP)" ;
@@ -1000,7 +1048,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/bblock/ogch.techniqueProfile.geochemProfile.CAPD.tapp> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Capacitance Dilatometry Technique-Aligned Procedure Profile (capdTAPP)" ;
@@ -1188,7 +1236,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/CPD/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Curation Photo-Documentation Technique-Aligned Procedure Profile (cpdTAPP)" ;
@@ -1372,7 +1420,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/DSC/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Differential Scanning Calorimetry Technique-Aligned Procedure Profile (dscTAPP)" ;
@@ -1560,7 +1608,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/DSSM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Direct Shear Strength Measurement Technique-Aligned Procedure Profile (dssmTAPP)" ;
@@ -1744,7 +1792,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/EAIRMS/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Elemental analysis - isotope ratio mass spectrometry Technique-Aligned Procedure Profile (eairmsTAPP)" ;
@@ -1931,7 +1979,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/EBSD/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Electron Backscatter Diffraction Technique-Aligned Procedure Profile (ebsdTAPP)" ;
@@ -2129,7 +2177,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/EPMA/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "EPMA Technique-Aligned Protocol Profile (epmaTAPP)" ;
@@ -2331,7 +2379,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/FINESSE/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Stepped Heating Carbon and Nitrogen Isotopic Compositions Technique-Aligned Procedure Profile (finesseTAPP)" ;
@@ -2515,7 +2563,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/FTICRMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Fourier Transform Ion Cyclotron Resonance Mass Spectrometry Technique-Aligned Procedure Profile (fticrmsTAPP)" ;
@@ -2703,7 +2751,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/GC-C-IRMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Gas Chromatography-Combustion-Isotopic Ratio Mass Spectromet Technique-Aligned Procedure Profile (gcCIrmsTAPP)" ;
@@ -2887,7 +2935,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/GCMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Gas Chromatography-Mass Spectrometry Technique-Aligned Procedure Profile (gcmsTAPP)" ;
@@ -3071,7 +3119,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/GPYC/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Gas pycnometry Technique-Aligned Procedure Profile (gpycTAPP)" ;
@@ -3259,7 +3307,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/IC-MS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Ion Chromatography-Mass Spectrometry Technique-Aligned Procedure Profile (icMsTAPP)" ;
@@ -3443,7 +3491,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/IC/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Ion Chromatography Technique-Aligned Procedure Profile (icTAPP)" ;
@@ -3627,7 +3675,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/ICPOES/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Inductively coupled plasma - optical emission spectrometry Technique-Aligned Procedure Profile (icpoesTAPP)" ;
@@ -3811,7 +3859,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/L2MS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Microprobe Two-Step Laser Mass Spectrometry Technique-Aligned Procedure Profile (l2msTAPP)" ;
@@ -4034,7 +4082,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/LA-MC-ICPMS-UPb/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "LA-MC-ICP-MS U-Pb Geochronology TAPP (laMcicpmsUPbTAPP)" ;
@@ -4300,7 +4348,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/LA-MC-ICPMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "LA-MC-ICP-MS Technique-Aligned Procedure Profile (laMcicpmsTAPP)" ;
@@ -4554,7 +4602,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/bblock/ogch.techniqueProfile.geochemProfile.LA-Q-ICPMS-UPb.tapp> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "LA-Q-ICP-MS U-Pb Geochronology TAPP (laQicpmsUPbTAPP)" ;
@@ -4810,7 +4858,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/LA-Q-ICPMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "LA-Q-ICP-MS Technique-Aligned Procedure Profile (laQicpmsTAPP)" ;
@@ -5054,7 +5102,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/LA-SF-ICPMS-UPb/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "LA-SF-ICP-MS U-Pb Geochronology TAPP (laSficpmsUPbTAPP)" ;
@@ -5299,7 +5347,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/LA-SF-ICPMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "LA-SF-ICP-MS Technique-Aligned Procedure Profile (laSficpmsTAPP)" ;
@@ -5508,7 +5556,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/LAF/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Laser Assisted Fluorination for Bulk Oxygen Isotope Ratio Me Technique-Aligned Procedure Profile (lafTAPP)" ;
@@ -5692,7 +5740,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/LCMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Liquid Chromatography-Mass Spectrometry Technique-Aligned Procedure Profile (lcmsTAPP)" ;
@@ -5876,7 +5924,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/LIT/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Lock-In Thermography Technique-Aligned Procedure Profile (litTAPP)" ;
@@ -6060,7 +6108,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/NGNSMS/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Noble gas and Nitrogen Static Mass Spectrometry Technique-Aligned Procedure Profile (ngnsmsTAPP)" ;
@@ -6248,7 +6296,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/NI-MI/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Nanoindentation and Microindentation Technique-Aligned Procedure Profile (niMiTAPP)" ;
@@ -6432,7 +6480,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/NanoIR/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Nanoscale Infrared Mapping Technique-Aligned Procedure Profile (nanoirTAPP)" ;
@@ -6616,7 +6664,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/NanoSIMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Nanoscale secondary ion mass spectrometry Technique-Aligned Procedure Profile (nanosimsTAPP)" ;
@@ -6804,7 +6852,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/PCD-AFM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Particle cohesion determination with AFM Technique-Aligned Procedure Profile (pcdAfmTAPP)" ;
@@ -6988,7 +7036,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/PSFD/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Particle Size Frequency Distribution Technique-Aligned Procedure Profile (psfdTAPP)" ;
@@ -7176,7 +7224,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/QRIS/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "QRIS Technique-Aligned Procedure Profile (qrisTAPP)" ;
@@ -7364,7 +7412,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/RAMAN/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Raman Technique-Aligned Procedure Profile (ramanTAPP)" ;
@@ -7548,7 +7596,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/RITOFNGMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Resonance ionization time of flight noble gas mass spectrome Technique-Aligned Procedure Profile (ritofngmsTAPP)" ;
@@ -7736,7 +7784,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/S-XRF/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Synchrotron-based X-ray Fluorescence Spectroscopy Technique-Aligned Procedure Profile (sXrfTAPP)" ;
@@ -7924,7 +7972,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/SEM-CL/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "SEM Cathodoluminescence Spectroscopy Technique-Aligned Procedure Profile (semClTAPP)" ;
@@ -8122,7 +8170,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/SEM-Composition/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "SEM Composition (EDS/WDS) Technique-Aligned Protocol Profile (semCompositionTAPP)" ;
@@ -8317,7 +8365,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/SEM-FIBSEM/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "FIB-SEM Technique-Aligned Protocol Profile (semFibsemTAPP)" ;
@@ -8494,7 +8542,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/SEM-Imaging/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "SEM Imaging Technique-Aligned Protocol Profile (semImagingTAPP)" ;
@@ -8686,7 +8734,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/SEM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "SEM Technique-Aligned Protocol Profile (semTAPP)" ;
@@ -8882,7 +8930,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/bblock/ogch.techniqueProfile.geochemProfile.SIMS.tapp> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Secondary ion mass spectrometry Technique-Aligned Procedure Profile (simsTAPP)" ;
@@ -9066,7 +9114,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/SLS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Structured Light Scanning Technique-Aligned Procedure Profile (slsTAPP)" ;
@@ -9253,7 +9301,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/STEM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Scanning Transmission Electron Microscopy Technique-Aligned Procedure Profile (stemTAPP)" ;
@@ -9441,7 +9489,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/STHM-AFM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Scanning Thermal Microscopy with AFM Technique-Aligned Procedure Profile (sthmAfmTAPP)" ;
@@ -9625,7 +9673,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/SVRUEC/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Seismic Velocities and Rock Ultrasonic Elastic Constants Technique-Aligned Procedure Profile (svruecTAPP)" ;
@@ -9838,7 +9886,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/Solution-MC-ICPMS/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Solution MC-ICP-MS Technique-Aligned Procedure Profile (solutionMcicpmsTAPP)" ;
@@ -10076,7 +10124,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/Solution-Q-ICPMS/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Solution Q-ICP-MS Technique-Aligned Protocol Profile (solutionQicpmsTAPP)" ;
@@ -10304,7 +10352,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/Solution-SF-ICPMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Solution SF-ICP-MS Technique-Aligned Protocol Profile (solutionSficpmsTAPP)" ;
@@ -10511,7 +10559,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/TDM/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Temperature-Dependent Magnetization Technique-Aligned Procedure Profile (tdmTAPP)" ;
@@ -10704,7 +10752,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/TEM/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "TEM Technique-Aligned Protocol Profile (temTAPP)" ;
@@ -10898,7 +10946,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/bblock/ogch.techniqueProfile.geochemProfile.TIMS.tapp> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Thermal ionization mass spectrometry Technique-Aligned Procedure Profile (timsTAPP)" ;
@@ -11082,7 +11130,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/ToFSIMS/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Time-of-Flight Secondary Ion Mass Spectrometer Technique-Aligned Procedure Profile (tofsimsTAPP)" ;
@@ -11266,7 +11314,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/UVFM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "UV Fluorescence Microscopy Technique-Aligned Procedure Profile (uvfmTAPP)" ;
@@ -11450,7 +11498,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/VLM/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Visible Light Microscopy Technique-Aligned Procedure Profile (vlmTAPP)" ;
@@ -11638,7 +11686,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/VNMIR/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "VNMIR Technique-Aligned Procedure Profile (vnmirTAPP)" ;
@@ -11826,7 +11874,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/XANES/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "XANES Technique-Aligned Procedure Profile (xanesTAPP)" ;
@@ -12014,7 +12062,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/techniqueProfile/geochemProfile/XCT/tapp/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "Lab-XCT Technique-Aligned Protocol Profile (labxctTAPP)" ;
@@ -12206,7 +12254,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/techniqueProfile/geochemProfile/XRD/tapp/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks/tree/main/docs> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
     skos:prefLabel "XRD Technique-Aligned Procedure Profile (xrdTAPP)" ;
@@ -12285,15 +12333,15 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-12-17T21:43:01.243925"^^xsd:dateTime ;
-            prov:startedAtTime "2026-12-17T21:42:59.549060"^^xsd:dateTime ;
+            prov:endedAtTime "2026-12-18T17:33:50.009709"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-18T17:33:48.876766"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
-                    dct:format "application/json" ;
-                    dct:hasVersion "git:ba70fbe8f8e3d0fc9af02511d5d8bb27812b1fa8" ;
-                    rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json> ],
-                [ a prov:Entity ;
                     dct:format "application/yaml" ;
-                    rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ] ;
+                    rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
+                [ a prov:Entity ;
+                    dct:format "application/json" ;
+                    dct:hasVersion "git:700d447bbe2d664cff4a9cfb585d4946822d3b4e" ;
+                    rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json> ] ;
             prov:wasAssociatedWith _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ] .
 
 <https://bioschemas.org/profiles/LabProtocol> rdfs:label "Bioschemas LabProtocol Profile" .
@@ -21598,7 +21646,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/BaseSchema/modules/uPb/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -21822,7 +21870,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/BaseSchema/modules/solutionIntroduction/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -21994,7 +22042,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/BaseSchema/modules/targetSpecies/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -22119,7 +22167,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/json-full/BaseSchema/modules/laserAblation/index.json> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -22791,7 +22839,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/BaseSchema/modules/icpms/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -22924,7 +22972,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/BaseSchema/modules/compositionQC/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -23629,7 +23677,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/BaseSchema/modules/core/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://github.com/amds-ldeo/geochemBuildingBlocks>,
         <https://github.com/amds-ldeo/metadata> ;
     skos:inScheme <https://amds-ldeo.github.io/geochemBuildingBlocks/> ;
@@ -23714,7 +23762,7 @@
             rdfs:isDefinedBy <https://amds-ldeo.github.io/geochemBuildingBlocks/build/generateddocs/markdown/BaseSchema/tappDefinition/index.md> ] ;
     dct:hasVersion "0.3" ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:source <https://bioschemas.org/profiles/LabProtocol>,
         <https://ddialliance.org/Specification/DDI-CDI/1.0/>,
         <https://github.com/amds-ldeo/geochemBuildingBlocks>,
@@ -23785,7 +23833,7 @@ using the OGC Building Blocks pattern.
 schema.org and CDIF property building blocks from the CDIF Building Blocks repository.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:license [ rdfs:seeAlso <https://amds-ldeo.github.io/geochemBuildingBlocks/LICENSE> ] ;
-    dct:modified "2026-12-17T21:36:34.033982"^^xsd:dateTime ;
+    dct:modified "2026-12-18T17:29:42.739169"^^xsd:dateTime ;
     owl:imports <https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json>,
         <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogch.BaseSchema.adaProduct>,
@@ -23823,6 +23871,7 @@ schema.org and CDIF property building blocks from the CDIF Building Blocks repos
         <bblocks://ogch.BaseSchema.supDocImage>,
         <bblocks://ogch.BaseSchema.tabularData>,
         <bblocks://ogch.BaseSchema.tappDefinition>,
+        <bblocks://ogch.registry.calibrationAssignmentColumns>,
         <bblocks://ogch.registry.monitoredPropertyColumns>,
         <bblocks://ogch.registry.parameterTemplates>,
         <bblocks://ogch.registry.parameterValues>,
