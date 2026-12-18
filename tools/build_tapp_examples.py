@@ -371,16 +371,26 @@ def populate_template_columns(inst, tapp_res):
     # The columns constraint is split across the resolved schema: the base carries the required
     # identifier column as `contains` (inlined, not a named $def), the overlay carries the technique
     # columns as items.anyOf. Accumulate BOTH across every occurrence of the columns property.
-    found = {}   # columns-key -> {"contains": schema|None, "branches": [schema, ...]}
+    #
+    # `contains` is a LIST, not one schema, and it is collected from the columns property AND from
+    # its allOf members. A CROSS-PRODUCT key needs two key columns -- a calibration assignment is a
+    # (target material, target species) pair -- and JSON Schema allows only ONE `contains` per
+    # schema, so the base states the second under allOf. Reading sub["contains"] alone found NONE of
+    # them there, and the columns array would then be built without either key column while the base
+    # requires both: every generated example of that technique would fail its own schema. Keeping a
+    # single-contains table working is the same code path with a one-element list.
+    found = {}   # columns-key -> {"contains": [schema, ...], "branches": [schema, ...]}
 
     def walk(n):
         if isinstance(n, dict):
             for ckey in set(_TEMPLATE_COLS.values()):
                 sub = (n.get("properties") or {}).get(ckey)
                 if isinstance(sub, dict):
-                    f = found.setdefault(ckey, {"contains": None, "branches": []})
-                    if f["contains"] is None and isinstance(sub.get("contains"), dict):
-                        f["contains"] = sub["contains"]
+                    f = found.setdefault(ckey, {"contains": [], "branches": []})
+                    for _src in [sub] + [m for m in (sub.get("allOf") or []) if isinstance(m, dict)]:
+                        _c = _src.get("contains")
+                        if isinstance(_c, dict) and _c not in f["contains"]:
+                            f["contains"].append(_c)
                     items = sub.get("items") or {}
                     f["branches"].extend(items.get("anyOf") or ([items] if items else []))
             for v in n.values():
@@ -392,14 +402,37 @@ def populate_template_columns(inst, tapp_res):
     for tkey, ckey in _TEMPLATE_COLS.items():
         tpl = inst.get(tkey)
         f = found.get(ckey)
-        if not (isinstance(tpl, dict) and ckey not in tpl and f):
+        if not f:
+            continue
+        # CREATE the template when the technique's schema declares columns for it but the instance
+        # has none. The path interpreter only creates a keyed template when a sidecar row lands on
+        # its ROW array, and a domain whose rows are a CROSS-PRODUCT of two other tables has no such
+        # row to land: ada:calibrationAssignmentTemplate's rows are (target material, target
+        # species) pairs, derived from the two tables that define those, so no workbook item defines
+        # them. The table was therefore absent from every generated example while the schema defined
+        # it -- and re-pathing `Calibration Standard` onto it took the column OUT of
+        # ada:targetMaterialColumns and put it nowhere, losing its @id and default value from 74
+        # examples with every example still passing, because a smaller instance is a more
+        # permissively valid one.
+        #
+        # Gated on f["branches"], the TECHNIQUE's own column defs, not on the base's `contains`
+        # alone: a TAPP that declares no columns for a domain must not be given an empty table
+        # asserting it has one. And gated on the domain's `rows_derived` flag, because only a
+        # cross-product domain lacks a row source: without that second gate this created a template
+        # for every domain whose columns a technique declares, adding 7,168 paths across six
+        # templates and 240 examples -- a corpus-wide expansion of what every example asserts, which
+        # is a separate change from adding one table and needs its own review.
+        if tpl is None and f["branches"] and e.KEYED_TABLES.get(ckey, {}).get("rows_derived"):
+            tpl = inst[tkey] = {}
+        if not (isinstance(tpl, dict) and ckey not in tpl):
             continue
         built, seen = [], set()
-        for br in ([f["contains"]] if f["contains"] else []) + f["branches"]:
+        for br in f["contains"] + f["branches"]:
             rb = resolve(br)
             if not (isinstance(rb, dict) and (rb.get("properties") or rb.get("allOf"))):
                 continue
             obj = ex.instance_from_def(rb)
+            _add_pinned_type(obj, rb, resolve)
             if not isinstance(obj, dict):
                 continue                 # a non-object branch (bare string item) — not a column def
             _sentinel_scaffold_default(obj, rb)
@@ -410,6 +443,52 @@ def populate_template_columns(inst, tapp_res):
             built.append(obj)
         if built:
             tpl[ckey] = built
+
+
+def _add_pinned_type(col, branch, resolve=lambda n: n):
+    """Carry the column's pinned @type onto a column this builder instantiated.
+
+    A keyed-table column is ALWAYS a schema:PropertyValueSpecification on the procedure side, so the
+    @type is structural identity, not an optional field. instance_from_def drops it twice over: it
+    merges only ONE level of allOf, and KeyedTableColumn sits behind a NESTED one, so @type never
+    reaches the merged properties; and `keys = req or list(props)` instantiates only the REQUIRED
+    keys once any are present, which @type is not.
+
+    The omission is older than the table that exposed it. Columns reaching an example through the
+    PATH INTERPRETER carry @type because the sidecar row's own emitted def pins it, while columns
+    this function builds from the base's `contains` never did -- 97 ada:reportedPropertyColumns
+    entries sat in that state, and nothing failed, because @type is not required there. It only
+    became visible when re-pathing `Calibration Standard` off ada:targetMaterialColumns[] left 57
+    target-material tables with no sidecar-driven column at all, so this builder produced the key
+    column instead of the interpreter and the @type those 57 used to carry disappeared.
+
+    Read the pin out of the schema rather than hardcoding the class name, so a column whose @type is
+    pinned to something else gets that instead of a wrong constant. `resolve` must be the caller's
+    $defs resolver: the pin is reached through allOf -> allOf -> $ref KeyedTableColumn, and a $ref
+    member carries no properties of its own, so a search that does not resolve finds nothing and
+    silently adds no @type at all -- which is the same quiet no-op this function exists to fix.
+    """
+    if not isinstance(col, dict) or "@type" in col:
+        return
+    def pinned(node, depth=0):
+        node = resolve(node)
+        if not isinstance(node, dict) or depth > 6:
+            return None
+        t = (node.get("properties") or {}).get("@type")
+        if isinstance(t, dict):
+            if isinstance(t.get("const"), list):
+                return list(t["const"])
+            c = (t.get("contains") or {}).get("const")
+            if isinstance(c, str):
+                return [c]
+        for m in (node.get("allOf") or []):
+            got = pinned(m, depth + 1)
+            if got:
+                return got
+        return None
+    got = pinned(branch)
+    if got:
+        col["@type"] = got
 
 
 def _sentinel_scaffold_default(col, branch):

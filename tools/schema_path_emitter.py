@@ -283,10 +283,63 @@ KEYED_TABLES = {
         "registry": "standardColumns",
         "rows": "ada:defaultStandards",
         "domain": "standard",
-        "identifier_ref": {
-            "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
-                    "#/$defs/StandardIdentifierColumn"
-        },
+        # A CROSS-PRODUCT key, so two key columns. The reported-property half was missing until
+        # 2026-12-17: the description asserted rows are (standard, reported property) pairs and the
+        # workbook keys them that way, but only `standard` was declared, so the pair's other half
+        # was recorded nowhere and a certified value was unanchored -- "BHVO-2g has reference value
+        # 49.9" without saying 49.9 of WHAT. The column is the EXISTING
+        # ReportedPropertyIdentifierColumn, not a new shape, so a standards row joins to the
+        # reported-property table on the name that table already uses. extra_items PERMITS without
+        # `contains`ing, so this WIDENS items and cannot fail the 12 generated tables, none of which
+        # declares the column.
+        "identifier_ref": [
+            {
+                "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
+                        "#/$defs/StandardIdentifierColumn"
+            },
+            {
+                "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
+                        "#/$defs/ReportedPropertyIdentifierColumn"
+            },
+        ],
+    },
+    # The calibration assignment -- which standard calibrates which target species, in which target
+    # material, in what role. The one domain whose key is a CROSS-PRODUCT in BOTH halves, so it has
+    # TWO key columns, reused from the domains they name rather than redeclared. There is no role
+    # column: the role is the COLUMN IDENTITY (calibrationStandard = primary calibration,
+    # qualityControlStandards = secondary/QC), agreed on amds-ldeo/tapp#22 and delivered in tapp
+    # `2a96259`. `Interference Correction Standard` and `delta or epsilon Value Reference Standard`
+    # are keyed by BARE target species, so they are columns of ada:targetSpeciesTemplate, not of
+    # this table -- one table per key.
+    #
+    # No _sources/registry/calibrationAssignmentColumns/ exists, so build_pathdriven's publisher
+    # skips it, exactly as it already skips standardColumns (the only other registry with no
+    # schema.yaml). The `registry` name is still required: it is what mints the column @id prefix,
+    # ada:calibrationAssignmentColumn/, the same way ada:standardColumn/ is minted today without a
+    # registry directory. Publishing either is a separate decision.
+    "ada:calibrationAssignmentColumns": {
+        "template": "ada:calibrationAssignmentTemplate",
+        "rows": "ada:defaultCalibrationAssignments",
+        "registry": "calibrationAssignmentColumns",
+        "domain": "calibration assignment",
+        # Its rows are DERIVED -- the cross-product of the target-material and target-species tables
+        # -- so no workbook item defines them and no sidecar row can land on
+        # ada:defaultCalibrationAssignments. Every other keyed domain has such an item (standards
+        # have `Reference Materials`), and the path interpreter creating the template is what puts
+        # the table in an example at all. This flag tells build_tapp_examples to create it instead.
+        # It is NOT inferable from the shape: ada:standardColumns also has two key columns, but it
+        # has a row source, so flagging on key-column count would wrongly catch it.
+        "rows_derived": True,
+        "identifier_ref": [
+            {
+                "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
+                        "#/$defs/TargetMaterialIdentifierColumn"
+            },
+            {
+                "$ref": "../../../../BaseSchema/tappDefinition/schema.yaml"
+                        "#/$defs/TargetSpeciesIdentifierColumn"
+            },
+        ],
     },
     # ada:collectorConfiguration is deliberately NOT here. It used to serve as the
     # monitored-property column array directly, which made it the container for eight unrelated

@@ -128,6 +128,9 @@
         "schema:valueRequired": true,
         "ada:tier": "M",
         "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
         "schema:name": "no value available: schema:name"
       }
     ]
@@ -168,16 +171,6 @@
         "schema:name": "Peak Counting Time",
         "ada:dataType": "number",
         "schema:defaultValue": -9999
-      },
-      {
-        "@id": "ada:targetMaterialColumn/semTAPP/calibrationStandard",
-        "@type": [
-          "schema:PropertyValueSpecification"
-        ],
-        "schema:valueName": "calibrationStandard",
-        "schema:name": "Calibration Standard",
-        "ada:dataType": "string",
-        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },
@@ -268,6 +261,54 @@
         ],
         "schema:position": 3,
         "schema:description": "no value available: schema:description"
+      }
+    ]
+  },
+  "ada:calibrationAssignmentTemplate": {
+    "ada:calibrationAssignmentColumns": [
+      {
+        "schema:valueName": "targetMaterial",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "schema:valueName": "targetSpecies",
+        "ada:dataType": "string",
+        "schema:readonlyValue": true,
+        "schema:valueRequired": true,
+        "ada:tier": "M",
+        "ada:cdifPropertyPath": "#/schema:variableMeasured/schema:name",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:name": "no value available: schema:name"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/semTAPP/calibrationStandard",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "calibrationStandard",
+        "schema:name": "Calibration Standard",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
+      },
+      {
+        "@id": "ada:calibrationAssignmentColumn/semTAPP/qualityControlStandards",
+        "@type": [
+          "schema:PropertyValueSpecification"
+        ],
+        "schema:valueName": "qualityControlStandards",
+        "schema:name": "Quality-Control Standards",
+        "ada:dataType": "string",
+        "schema:defaultValue": "no value available: unnamed property"
       }
     ]
   },

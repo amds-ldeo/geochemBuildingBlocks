@@ -1050,35 +1050,6 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id034
-              title: Calibration Standard
-              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/epmaTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
           allOf:
           - contains: *id027
             minContains: 0
@@ -1101,9 +1072,6 @@ allOf:
           - contains: *id033
             minContains: 0
             maxContains: 1
-          - contains: *id034
-            minContains: 0
-            maxContains: 1
           title: Target Material Columns
         ada:defaultTargetMaterials:
           type: array
@@ -1124,7 +1092,7 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
-            - &id035
+            - &id034
               title: Counting Statistics Error
               description: 'How the uncertainty predicted from counting statistics — the theoretical limit set by the Poisson distribution of the counts accumulated — is computed for each reported quantity, and the sigma level it is quoted at. It is derived from the counts on the target species together with those on any background or blank subtracted from it. Distinct from the scatter actually observed within a measurement or between repeated measurements, which is recorded separately. In the dataset: report, for each analysis and reported quantity, the counting-statistics uncertainty at the stated sigma level.'
               type: object
@@ -1153,7 +1121,7 @@ allOf:
               - schema:name
               - ada:dataType
           allOf:
-          - contains: *id035
+          - contains: *id034
             minContains: 0
             maxContains: 1
           title: Reported Property Columns
@@ -1171,7 +1139,7 @@ allOf:
       type: array
       items:
         anyOf:
-        - &id036
+        - &id035
           title: Drift Correction
           description: Method used to monitor and correct for instrument drift (beam current drift, spectrometer drift) during the analytical session.
           type: object
@@ -1202,7 +1170,7 @@ allOf:
           - schema:name
           - ada:dataType
           - ada:fieldScope
-        - &id037
+        - &id036
           title: EDS Live Time per Point or Pixel
           description: EDS spectral acquisition live time per analysis point or per pixel in seconds.
           type: object
@@ -1263,7 +1231,7 @@ allOf:
           - schema:name
           - schema:value
           readOnly: true
-        - &id038
+        - &id037
           title: Halogen Correction on Oxygen
           description: Whether oxygen content was adjusted to account for halogen substitution (F and/or Cl replacing OH) in halogen-bearing phases such as apatite, amphibole, and mica, where oxygen is calculated by stoichiometry.
           type: object
@@ -1331,7 +1299,7 @@ allOf:
           - schema:name
           - schema:value
           readOnly: true
-        - &id039
+        - &id038
           title: Step Size / Pixel Size
           description: 'Distance between adjacent measurement points in the X-ray map in micrometers, defining the spatial resolution, given as X × Y: X is the step along a scan line, Y the step between lines. A square grid is recorded with both values equal (e.g., 2 x 2).'
           type: object
@@ -1372,10 +1340,10 @@ allOf:
           - ada:dataType
           - ada:fieldScope
       allOf:
-      - contains: *id036
+      - contains: *id035
         minContains: 0
         maxContains: 1
-      - contains: *id037
+      - contains: *id036
         minContains: 0
         maxContains: 1
       - contains:
@@ -1407,7 +1375,7 @@ allOf:
           readOnly: true
         minContains: 0
         maxContains: 1
-      - contains: *id038
+      - contains: *id037
         minContains: 0
         maxContains: 1
       - contains:
@@ -1439,7 +1407,7 @@ allOf:
           readOnly: true
         minContains: 0
         maxContains: 1
-      - contains: *id039
+      - contains: *id038
         minContains: 0
         maxContains: 1
     ada:edsAcquisitionMode:
@@ -1506,7 +1474,7 @@ allOf:
                     type: array
                     items:
                       anyOf:
-                      - &id040
+                      - &id039
                         title: Analysis Inclusion and Rejection Criteria
                         description: 'The rules determining which individual results contribute to a combined result: the limits a result must meet (for example on analytical total or stoichiometry) and the grounds on which one is rejected (for example overlap onto a neighbouring phase, or an outlier test with its threshold), including any acceptance threshold on the dispersion statistic. An individual result is the value of the reported quantity obtained from one acquisition: a replicate measurement of the same solution or location, a spot or grain within a sample, or an independently prepared aliquot or digestion, whichever the procedure combines. Distinct from filtering the acquired signal during data reduction (removing spikes, cycles or scans, or discarding an acquisition whose signal is compromised): this field records the rules by which finished results enter a combined result. In the dataset: flag each individual result excluded from a combined value, with the rule that excluded it.'
                         type: object
@@ -1539,7 +1507,7 @@ allOf:
                         - ada:fieldScope
                       - $ref: ../../../../BaseSchema/modules/core/schema.yaml#/$defs/Param_Procedure_constantsReferenceValues
                     allOf:
-                    - contains: *id040
+                    - contains: *id039
                       minContains: 0
                       maxContains: 1
                     - contains:
@@ -1590,6 +1558,80 @@ allOf:
       - type: string
       schema:inDefinedTermSet: ada:vocab/matrix-correction-method
       readOnly: true
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
+            - &id040
+              title: Calibration Standard
+              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/epmaTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - &id041
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the results for each target species in each target material, assessing accuracy independently of the calibration and monitoring drift. Name one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/epmaTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains: *id040
+            minContains: 0
+            maxContains: 1
+          - contains: *id041
+            minContains: 0
+            maxContains: 1
     ada:wdsDeadTimeCorrection:
       description: Method used to correct for WDS proportional counter dead time at high count rates. Unlike EDS dead time — which is hardware-managed and reported as a session QC percentage (see EDS Dead Time) — WDS dead time correction is a user-selectable algorithm in the data reduction software. No separate measured WDS dead time value is reported; the correction is applied transparently during intensity-to-concentration conversion. Record the algorithm here and any instrument-specific constant alongside it — 'Default constant (manufacturer) — 3 µs, Cameca'. The instrument vendor itself is recorded by Instrument Manufacturer, not by this field's allowed values.
       anyOf:
@@ -1622,7 +1664,8 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
-            - &id041
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
+            - &id042
               title: Reference Material Type
               description: The kind of material each reference material is (mineral, glass, metal, solution, gas or reference scale), with the mineral or phase name where it has one.
               type: object
@@ -1650,7 +1693,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id042
+            - &id043
               title: Reference Material Identifier
               description: 'The registry or catalogue identifier of each reference material, where one exists: an IGSN, a certifying body''s catalogue number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where the material is also registered as a sample, give the same identifier as in Sample Persistent Identifier. Record ''None'' for an in-house material with no registered identifier.'
               type: object
@@ -1678,7 +1721,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id043
+            - &id044
               title: Reference Value Source
               description: The publication, compilation or certificate giving the accepted values used for each reference material, with a DOI where available. Where values for different properties of one material come from different sources, say which applies to which.
               type: object
@@ -1707,7 +1750,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id044
+            - &id045
               title: Reference Value
               description: The accepted value of each reported property for each reference material, as a number with its unit. Its uncertainty is recorded in Reference Value Uncertainty and its source in Reference Value Source.
               type: object
@@ -1737,7 +1780,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id045
+            - &id046
               title: Reference Value Uncertainty
               description: The uncertainty of each accepted value in Reference Value, in the same unit, at the level stated in Reference Value Uncertainty Basis.
               type: object
@@ -1767,7 +1810,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id046
+            - &id047
               title: Reference Value Uncertainty Basis
               description: 'What the uncertainty in Reference Value Uncertainty represents: its coverage and how it was obtained.'
               type: object
@@ -1799,9 +1842,6 @@ allOf:
               - schema:name
               - ada:dataType
           allOf:
-          - contains: *id041
-            minContains: 0
-            maxContains: 1
           - contains: *id042
             minContains: 0
             maxContains: 1
@@ -1815,6 +1855,9 @@ allOf:
             minContains: 0
             maxContains: 1
           - contains: *id046
+            minContains: 0
+            maxContains: 1
+          - contains: *id047
             minContains: 0
             maxContains: 1
       required:

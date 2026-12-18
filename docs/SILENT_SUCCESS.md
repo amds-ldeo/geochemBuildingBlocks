@@ -1143,6 +1143,78 @@ so a `csv.DictReader` over that text sees a first column named `\ufeffMetadata I
 120 gained, every item blank**: a total-loss signature produced entirely by the reader. Strip the
 BOM, or the measurement you brought to catch silent damage invents some of its own.
 
+## 23. Four content regressions in one function, and 658/658 throughout
+
+Adding the calibration-assignment table (piece 2 of the standards-table migration, 2026-12-17)
+produced FOUR separate content regressions in `build_tapp_examples.populate_template_columns`.
+Every one of them was invisible to every gate: `validate_examples` read 658 passed / 0 failed at
+every single step, the audit matched its baseline, and all eight `check_*` gates exited 0. Not one
+was found by a check. All four were found by diffing the JSON paths of each regenerated example
+against its committed copy.
+
+The reason they are invisible is the reason this whole file exists: **three of the four made
+instances SMALLER, and a smaller instance is a more permissively valid one.** The fourth made one
+BIGGER in a place nothing constrains.
+
+  1. **`contains` collected singly.** The function read `sub["contains"]` directly and kept the
+     first hit only. A cross-product table states its second key column's requirement under `allOf`,
+     because JSON Schema allows ONE `contains` per schema -- so NEITHER key column would have been
+     built, for a table whose base requires both. Caught before it shipped only because the
+     two-key design made me look at the builder at all.
+
+  2. **The pinned `@type` dropped.** `instance_from_def` loses it twice over: it merges only ONE
+     level of `allOf`, and `KeyedTableColumn` sits behind a nested one, so `@type` never reaches the
+     merged properties; and `keys = req or list(props)` instantiates only the REQUIRED keys once any
+     are present, which `@type` is not. 57 target-material key columns lost the `@type` they had.
+     NOT a new defect -- 252 keyed columns across four tables were already in that state on `main`,
+     because a column reaching an example through the PATH INTERPRETER carries `@type` from its
+     sidecar row's own emitted def, while a column this function builds from the base's `contains`
+     never did. Re-pathing `Calibration Standard` off `ada:targetMaterialColumns[]` left those
+     arrays with no sidecar-driven column at all, so the fallback producer built them and the
+     omission surfaced. TWO PRODUCERS, SILENTLY DISAGREEING, and which one runs depends on whether
+     a sidecar row happens to land on the array.
+
+  3. **The table absent from every generated example.** The function only FILLS a template that
+     already exists, and the path interpreter only CREATES one when a sidecar row lands on its ROW
+     array. A cross-product domain has no such row by construction -- `ada:defaultCalibrationAssignments`
+     is (target material x target species) pairs, derived from the two tables that define those, so
+     no workbook item defines them. So `calibrationStandard` left `ada:targetMaterialColumns` and
+     arrived NOWHERE: 74 examples lost its `@id` and `schema:defaultValue`, and the new table the
+     whole change exists to add appeared in zero technique examples while the schema defined it.
+     I had reasoned this was CORRECT ("the workbook defines no assignment rows") and said so before
+     measuring.
+
+  4. **The fix for 3, over-reaching.** Gated on the technique declaring columns for the domain, it
+     created a template for ALL SIX keyed domains: +7,168 JSON paths across six templates and 240
+     examples -- a corpus-wide change to what every example asserts, riding inside a PR whose job is
+     to add one table. Now gated on an explicit `rows_derived` flag set on the one domain that has
+     no row source. THE FLAG IS NOT INFERABLE FROM SHAPE: `ada:standardColumns` also has two key
+     columns after piece 1, but it HAS a row source (`Reference Materials`), so keying on
+     key-column count would have caught it wrongly.
+
+And a fifth, in the sidecars rather than the builder, which the same path diff caught:
+`delta or epsilon Value Reference Standard` re-pathed to a `$MethodDefinition` keyed column, when
+its Procedure-Level Tier is **N/A** and its Analysis-Level Tier is Basic. A `$MethodDefinition` path
+does not apply to a `$Dataset`-rooted detail block, so the value fell to the block ROOT as an
+unconstrained string in 12 examples -- all still valid, because an extra unconstrained property
+breaks nothing. I had MEASURED the answer first (of 63 procedure-tier-N/A items, 95 placements are
+`$Dataset`-rooted and ZERO are keyed columns), called it my one judgment call, and overrode it
+anyway. Reverted; honouring tapp#22 for that field needs a `$Dataset`-rooted keyed column, which no
+sidecar in this repo uses.
+
+**What to carry.** `populate_template_columns` is reached by no gate directly and is the SECOND
+producer of a structure the path interpreter also produces; the two disagree, and nothing compares
+them. Before changing anything it builds, diff the JSON paths of the regenerated examples against
+their committed copies and read the LOST list to exhaustion -- a count, a pass rate and an exit code
+are all structurally incapable of seeing any of this. Read a MOVE as a loss plus a gain, pairwise,
+rather than counting either alone.
+
+One more, about the measuring itself, which is the recurring shape of #21 and #22: my own grep for
+the census section headers was `^[A-Z].*\(`, and the gains header is lowercase `constraints
+gained` -- so the report said "459 kind(s) gained" and my derivation said there were no gains at
+all. I nearly reported a purely-additive census as one-way loss. A pattern that cannot match the
+thing you are looking for returns the same empty result as the thing being absent.
+
 ## The common thread
 
 In all of them, the failure was invisible from the outside because the signal said "success". What
@@ -1172,6 +1244,7 @@ exposed each one:
 | 20 | reading the required workflow's `run:` steps instead of a prose list of gates, and asking which OTHER committed baseline the change moves |
 | 21 | running the derivation and diffing its output against the workflow's real steps, then asking which check's glob REACHES a self-declaring file class |
 | 22 | comparing the sidecar as a SET of (item, path, source) against the committed copy -- after stripping the BOM that made the comparison itself report total loss |
+| 23 | diffing the JSON paths of every regenerated example against its committed copy, reading the LOST list to exhaustion, and pairing each move as loss+gain -- no count, pass rate or exit code can see content leave |
 
 None of these needed cleverness. They needed looking at the thing itself instead of the badge on
 top of it.

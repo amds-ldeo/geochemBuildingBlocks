@@ -329,13 +329,28 @@ def keyed_path(row):
 
         "defines: target material": ["$MethodDefinition.ada:targetMaterialTemplate.ada:defaultTargetMaterials[]"],
         "target material": ["$MethodDefinition.ada:targetMaterialTemplate.ada:targetMaterialColumns[]"],
-        # Primary Calibration Standard Name, 12 tables, module-owned by CompositionQC. Same
-        # treatment as `combined result x reported property`: the cross-product is ONE column on
-        # the X rows, and the Y half -- here the target species -- is carried by the column's
-        # schema:valueName rather than by a second container. Routed to the Legend's model rather
-        # than to the pre-Legend fallback that still holds the other 55 cross-product rows on
-        # ada:targetSpeciesColumns[].
-        "target material x target species": ["$MethodDefinition.ada:targetMaterialTemplate.ada:targetMaterialColumns[]"],
+        # `Calibration Standard` (renamed from Primary Calibration Standard Name) and
+        # `Quality-Control Standards`, 12 tables each -- the two roles of the CALIBRATION ASSIGNMENT
+        # table, which is the only thing keyed this way.
+        #
+        # THIS ROUTE USED TO COLLAPSE THE CROSS-PRODUCT and the collapse lost half of it. It pointed
+        # at ada:targetMaterialColumns[] under the convention that "the cross-product is ONE column
+        # on the X rows, and the Y half -- here the target species -- is carried by the column's
+        # schema:valueName". The emitter NEVER IMPLEMENTED that convention: the generated column is
+        # just `schema:valueName: calibrationStandard` with an @id of
+        # ada:targetMaterialColumn/<TAPP>/calibrationStandard, so which target species a standard
+        # calibrated was recorded NOWHERE. A convention a generator does not implement is not a
+        # convention, it is a silent omission with a comment over it.
+        #
+        # Both halves are now real key columns of ada:calibrationAssignmentTemplate (tapp#22,
+        # delivered 2a96259), so a row names the material AND the species.
+        #
+        # `target material x monitored property` below is the SAME unimplemented convention on a
+        # different key (Peak and Background Counting Time) and is deliberately NOT changed here:
+        # it needs its own target-material x monitored-property container, and that is a separate
+        # decision from this one. So is the pre-Legend fallback still holding ~55 cross-product rows
+        # on ada:targetSpeciesColumns[].
+        "target material x target species": ["$MethodDefinition.ada:calibrationAssignmentTemplate.ada:calibrationAssignmentColumns[]"],
 
         # Same construction, added by tapp 6a6eed2: Peak and Background Counting Time in EPMA v88,
         # SEM v85 and SEM_Composition v83 moved from `monitored property` to

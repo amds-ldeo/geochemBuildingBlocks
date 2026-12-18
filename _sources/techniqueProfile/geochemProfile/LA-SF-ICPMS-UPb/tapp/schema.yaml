@@ -25,45 +25,6 @@ allOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/DefinedTerm
             - type: object
           title: Default Target Materials
-        ada:targetMaterialColumns:
-          type: array
-          items:
-            anyOf:
-            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
-            - &id001
-              title: Calibration Standard
-              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
-              type: object
-              properties:
-                '@id':
-                  const: ada:targetMaterialColumn/laSficpmsUPbTAPP/calibrationStandard
-                '@type':
-                  const:
-                  - schema:PropertyValueSpecification
-                schema:valueName:
-                  const: calibrationStandard
-                schema:name:
-                  const: Calibration Standard
-                ada:dataType:
-                  const: string
-                schema:readonlyValue:
-                  const: false
-                ada:tier:
-                  const: M
-                schema:defaultValue:
-                  type: string
-              required:
-              - '@id'
-              - '@type'
-              - schema:valueName
-              - schema:name
-              - ada:dataType
-              - schema:defaultValue
-          allOf:
-          - contains: *id001
-            minContains: 0
-            maxContains: 1
-          title: Target Material Columns
       required:
       - ada:defaultTargetMaterials
       title: Target Material Template
@@ -143,7 +104,7 @@ allOf:
                       - $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_filteringApproach
                       - $ref: ../../../../BaseSchema/modules/singleCollector/schema.yaml#/$defs/Param_Procedure_pulseAnalogDetectorNonlinearityCorrection
                       - $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_isotopeDilutionDataReductionMethod
-                      - &id002
+                      - &id001
                         title: Analysis Inclusion and Rejection Criteria
                         description: 'The rules determining which individual results contribute to a combined result: the limits a result must meet (for example on analytical total or stoichiometry) and the grounds on which one is rejected (for example overlap onto a neighbouring phase, or an outlier test with its threshold), including any acceptance threshold on the dispersion statistic. An individual result is the value of the reported quantity obtained from one acquisition: a replicate measurement of the same solution or location, a spot or grain within a sample, or an independently prepared aliquot or digestion, whichever the procedure combines. Distinct from filtering the acquired signal during data reduction (removing spikes, cycles or scans, or discarding an acquisition whose signal is compromised): this field records the rules by which finished results enter a combined result. In the dataset: flag each individual result excluded from a combined value, with the rule that excluded it.'
                         type: object
@@ -185,7 +146,7 @@ allOf:
                         $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_isotopeDilutionDataReductionMethod
                       minContains: 0
                       maxContains: 1
-                    - contains: *id002
+                    - contains: *id001
                       minContains: 0
                       maxContains: 1
                     - contains:
@@ -302,7 +263,7 @@ allOf:
           - schema:name
           - schema:value
           readOnly: true
-        - &id003
+        - &id002
           title: Ion Counter Dead Time
           description: Dead time of the ion-counting detector(s), used in the dead-time correction applied to high count rates. Distinct from pulse/analog cross-calibration, which relates the two detector modes rather than correcting counting losses within the pulse-counting mode.
           type: object
@@ -339,7 +300,7 @@ allOf:
           - ada:fieldScope
         - $ref: ../../../../BaseSchema/modules/laserAblation/schema.yaml#/$defs/Param_Procedure_matrixOffsetCorrectionLief
         - $ref: ../../../../BaseSchema/modules/uPb/schema.yaml#/$defs/Param_Procedure_discordanceDefinition
-        - &id004
+        - &id003
           title: Error Correlation Between Reported Quantities
           description: 'Which pairs of reported quantities have uncertainties that are not independent, and how the correlation coefficient between each pair is obtained. In the dataset: report, for each analysis, the correlation coefficient of each such pair.'
           type: object
@@ -370,7 +331,7 @@ allOf:
           - schema:name
           - ada:dataType
           - ada:fieldScope
-        - &id005
+        - &id004
           title: Total Integration Time per Output Data Point
           description: Total duty-cycle time for one complete mass-scan sweep — the sum of all per-isotope dwell times plus inter-mass settling times. Not recoverable from Dwell Time per Mass alone, because settling time is not captured there. Applies to sequential (quadrupole and single-collector sector-field) acquisition.
           type: object
@@ -539,7 +500,7 @@ allOf:
           readOnly: true
         minContains: 0
         maxContains: 1
-      - contains: *id003
+      - contains: *id002
         minContains: 0
         maxContains: 1
       - contains:
@@ -550,10 +511,10 @@ allOf:
           $ref: ../../../../BaseSchema/modules/uPb/schema.yaml#/$defs/Param_Procedure_discordanceDefinition
         minContains: 0
         maxContains: 1
-      - contains: *id004
+      - contains: *id003
         minContains: 0
         maxContains: 1
-      - contains: *id005
+      - contains: *id004
         minContains: 0
         maxContains: 1
       - contains:
@@ -614,7 +575,7 @@ allOf:
                   - $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_massResolutionSetting
                   - $ref: ../../../../BaseSchema/modules/singleCollector/schema.yaml#/$defs/Param_Procedure_detectorConfiguration
                   - $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_icpTuning
-                  - &id006
+                  - &id005
                     title: Doubly-Charged Species Monitor
                     description: The mass ratio monitored to estimate doubly-charged ion (M²⁺) formation during instrument tuning. The monitor species and the mass positions monitored should be stated explicitly. Analogous to Oxide Production Method and Threshold for oxide monitoring.
                     type: object
@@ -645,7 +606,7 @@ allOf:
                     - schema:name
                     - ada:dataType
                     - ada:fieldScope
-                  - &id007
+                  - &id006
                     title: Doubly-Charged Species Production
                     description: Measured percentage of doubly-charged ion production for the monitored species at the time of instrument tuning. The acceptable threshold is typically <1% or <3%. Record both the threshold and the measured value.
                     type: object
@@ -694,10 +655,10 @@ allOf:
                     $ref: ../../../../BaseSchema/modules/icpms/schema.yaml#/$defs/Param_Procedure_icpTuning
                   minContains: 0
                   maxContains: 1
-                - contains: *id006
+                - contains: *id005
                   minContains: 0
                   maxContains: 1
-                - contains: *id007
+                - contains: *id006
                   minContains: 0
                   maxContains: 1
                 - contains:
@@ -891,7 +852,7 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
-            - &id008
+            - &id007
               title: Monitored Masses
               description: Specific masses monitored in this procedure, grouped by the target species element they serve where they serve one. Covers atomic isotopes and, where a reaction cell shifts an target species onto a different mass, the product mass actually measured. Includes interference-monitor and internal-standard masses, which serve no target species and so have no parent element. The target species list is given by the Target Species field and is never inferred from the element symbols appearing here.
               type: object
@@ -920,7 +881,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id009
+            - &id008
               title: Mass Resolution Assignment
               description: Mass resolution mode used for acquisition. One target species may be acquired at more than one resolution, so the assignment is per acquired mass rather than per element. The overall mode(s) used in the procedure are recorded in Mass Resolution Setting, in Instrument & Software (Group 3).
               type: object
@@ -949,7 +910,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id010
+            - &id009
               title: Dwell Time per Mass
               description: Count (dwell) time at the mass position, in milliseconds. Where the procedure defines it per sweep or per scan rather than per measurement, state that basis.
               type: object
@@ -980,7 +941,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id011
+            - &id010
               title: Calibration Strategy per Target Species
               description: Approach used to convert measured ion signals to reported concentrations, and specifically any case where different target species or target species groups within one procedure are calibrated differently - different primary standards for different mass ranges or phases, or one element serving as internal standard while others are externally calibrated. Where a single strategy applies to all target species, record that strategy. Where the procedure reports isotope ratios only and no concentrations, record 'Not applicable (isotope ratios only)'.
               type: object
@@ -1009,7 +970,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id012
+            - &id011
               title: Spectral Interference Corrections Applied
               description: Whether mathematical corrections for isobaric, polyatomic or residual interferences are applied in data reduction, supplementary to any suppression already achieved by chemical separation, mass resolution, or a collision/reaction cell. Detail for each affected mass is carried by Interfering Species and Interference Correction Method.
               type: object
@@ -1041,7 +1002,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id013
+            - &id012
               title: Interfering Species
               description: The isobaric, polyatomic and doubly charged species that overlap the measured masses and are corrected in data reduction - direct isobars, oxides and argides, hydrides, and abundance-sensitivity tailing from an adjacent large beam. Name each species and the mass it affects.
               type: object
@@ -1070,7 +1031,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id014
+            - &id013
               title: Interference Correction Method
               description: Equation or procedure used to calculate and remove each interference contribution, together with how its magnitude was established - a monitor mass measured simultaneously and scaled by natural abundance ratios, a production-rate factor measured on a reference material or interference standard solution, or a tailing factor measured on a pure standard. Name the reference material used.
               type: object
@@ -1099,7 +1060,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id015
+            - &id014
               title: Counting Statistics Error
               description: 'How the uncertainty predicted from counting statistics — the theoretical limit set by the Poisson distribution of the counts accumulated — is computed for each reported quantity, and the sigma level it is quoted at. It is derived from the counts on the target species together with those on any background or blank subtracted from it. Distinct from the scatter actually observed within a measurement or between repeated measurements, which is recorded separately. In the dataset: report, for each analysis and reported quantity, the counting-statistics uncertainty at the stated sigma level.'
               type: object
@@ -1127,7 +1088,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id016
+            - &id015
               title: Internal (Within-Measurement) Analytical Precision and Assessment Method
               description: 'How the precision of a single measurement is assessed from the scatter of the cycles, sweeps or integrations that make it up: the statistic (2SE, 2SD, 1s RSD) and the number of cycles it is computed over, for each reported quantity. Distinct from Counting Statistics Error, which records how the uncertainty predicted from the counts is computed rather than the scatter observed. In the dataset: report, for each measurement and reported quantity, the internal precision as the stated statistic.'
               type: object
@@ -1156,6 +1117,9 @@ allOf:
               - schema:name
               - ada:dataType
           allOf:
+          - contains: *id007
+            minContains: 0
+            maxContains: 1
           - contains: *id008
             minContains: 0
             maxContains: 1
@@ -1178,9 +1142,6 @@ allOf:
             minContains: 0
             maxContains: 1
           - contains: *id015
-            minContains: 0
-            maxContains: 1
-          - contains: *id016
             minContains: 0
             maxContains: 1
           minItems: 1
@@ -1210,6 +1171,80 @@ allOf:
       description: 'Strategy used to correct instrumental isotopic mass fractionation, also called mass bias or mass discrimination. Distinct from Elemental Fractionation Correction, which addresses inter-element fractionation during ablation and transport: this field addresses discrimination between isotopes of the same element, and applies wherever the procedure reports isotope ratios.'
       type: string
       readOnly: true
+    ada:calibrationAssignmentTemplate:
+      type: object
+      properties:
+        ada:calibrationAssignmentColumns:
+          type: array
+          items:
+            anyOf:
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetMaterialIdentifierColumn
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/TargetSpeciesIdentifierColumn
+            - &id016
+              title: Calibration Standard
+              description: The reference material against which each target species is calibrated in each target material, converting raw signal intensities to concentrations, or anchoring an isotope ratio as the bracketing standard. Name an entry in Reference Materials. Where calibration instead uses the vendor's stored library or theoretical response factors rather than measured reference materials — 'standardless' or 'semi-quantitative' quantification — record that here, naming the library or model used. 'None' means no calibration was performed at all, which is a different answer.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/calibrationStandard
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: calibrationStandard
+                schema:name:
+                  const: Calibration Standard
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+            - &id017
+              title: Quality-Control Standards
+              description: The reference material(s) run as unknowns to check the results for each target species in each target material, assessing accuracy independently of the calibration and monitoring drift. Name one or more entries in Reference Materials.
+              type: object
+              properties:
+                '@id':
+                  const: ada:calibrationAssignmentColumn/laSficpmsUPbTAPP/qualityControlStandards
+                '@type':
+                  const:
+                  - schema:PropertyValueSpecification
+                schema:valueName:
+                  const: qualityControlStandards
+                schema:name:
+                  const: Quality-Control Standards
+                ada:dataType:
+                  const: string
+                schema:readonlyValue:
+                  const: false
+                ada:tier:
+                  const: M
+                schema:defaultValue:
+                  type: string
+              required:
+              - '@id'
+              - '@type'
+              - schema:valueName
+              - schema:name
+              - ada:dataType
+              - schema:defaultValue
+          allOf:
+          - contains: *id016
+            minContains: 0
+            maxContains: 1
+          - contains: *id017
+            minContains: 0
+            maxContains: 1
     ada:numberOfAcquisitionPasses:
       description: Number of acquisition passes the procedure runs. A count of the passes enumerated in Acquisition Pass, recorded separately so multi-pass procedures are findable without parsing that field.
       anyOf:
@@ -1231,7 +1266,8 @@ allOf:
           items:
             anyOf:
             - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/StandardIdentifierColumn
-            - &id017
+            - $ref: ../../../../BaseSchema/tappDefinition/schema.yaml#/$defs/ReportedPropertyIdentifierColumn
+            - &id018
               title: Reference Material Type
               description: The kind of material each reference material is (mineral, glass, metal, solution, gas or reference scale), with the mineral or phase name where it has one.
               type: object
@@ -1259,7 +1295,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id018
+            - &id019
               title: Reference Material Identifier
               description: 'The registry or catalogue identifier of each reference material, where one exists: an IGSN, a certifying body''s catalogue number (NIST, IRMM, USGS) or a museum catalogue number (USNM). Where the material is also registered as a sample, give the same identifier as in Sample Persistent Identifier. Record ''None'' for an in-house material with no registered identifier.'
               type: object
@@ -1287,7 +1323,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id019
+            - &id020
               title: Reference Value Source
               description: The publication, compilation or certificate giving the accepted values used for each reference material, with a DOI where available. Where values for different properties of one material come from different sources, say which applies to which.
               type: object
@@ -1316,7 +1352,7 @@ allOf:
               - schema:name
               - ada:dataType
               - schema:defaultValue
-            - &id020
+            - &id021
               title: Reference Value
               description: The accepted value of each reported property for each reference material, as a number with its unit. Its uncertainty is recorded in Reference Value Uncertainty and its source in Reference Value Source.
               type: object
@@ -1346,7 +1382,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id021
+            - &id022
               title: Reference Value Uncertainty
               description: The uncertainty of each accepted value in Reference Value, in the same unit, at the level stated in Reference Value Uncertainty Basis.
               type: object
@@ -1376,7 +1412,7 @@ allOf:
               - schema:valueName
               - schema:name
               - ada:dataType
-            - &id022
+            - &id023
               title: Reference Value Uncertainty Basis
               description: 'What the uncertainty in Reference Value Uncertainty represents: its coverage and how it was obtained.'
               type: object
@@ -1408,9 +1444,6 @@ allOf:
               - schema:name
               - ada:dataType
           allOf:
-          - contains: *id017
-            minContains: 0
-            maxContains: 1
           - contains: *id018
             minContains: 0
             maxContains: 1
@@ -1424,6 +1457,9 @@ allOf:
             minContains: 0
             maxContains: 1
           - contains: *id022
+            minContains: 0
+            maxContains: 1
+          - contains: *id023
             minContains: 0
             maxContains: 1
       required:
