@@ -1,0 +1,28 @@
+{
+  "$schema": "metaschema.yaml",
+  "name": "Calibration-Assignment-Column Specification Registry",
+  "abstract": "Registry of reusable schema:PropertyValueSpecification calibration-assignment column definitions derived from technique TAPP workbooks. Each $def constrains one column of the calibration assignment table -- which standard calibrates which target species, in which target material, in what role. A row is keyed by (target material x target species), a cross-product, so the table carries two key columns and neither is unique per row. The role is the COLUMN's identity, not a value in a role column. TAPP building blocks reference these definitions via fragment $refs so they resolve locally through the building-block register. The root only hosts $defs; it has no instantiable properties of its own.",
+  "isTypeLibrary": true,
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-18T00:00:00Z",
+  "itemClass": "schema",
+  "register": "cdif-building-block-register",
+  "version": "0.1",
+  "dateOfLastChange": "2026-12-18",
+  "link": "https://github.com/amds-ldeo/geochemBuildingBlocks",
+  "maturity": "draft",
+  "scope": "unstable",
+  "tags": [
+    "ada",
+    "astromat",
+    "tapp",
+    "calibrationAssignmentColumn",
+    "registry"
+  ],
+  "sources": [
+    {
+      "title": "ADA Metadata Schema v3",
+      "link": "https://github.com/amds-ldeo/metadata"
+    }
+  ]
+}

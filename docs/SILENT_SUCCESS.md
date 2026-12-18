@@ -1215,6 +1215,67 @@ gained` -- so the report said "459 kind(s) gained" and my derivation said there 
 all. I nearly reported a purely-additive census as one-way loss. A pattern that cannot match the
 thing you are looking for returns the same empty result as the thing being absent.
 
+## 24. The registry was committed, populated, and counted by nothing
+
+Piece 2 of the standards-table migration moved 24 role-column `$defs` out of
+`registry/targetMaterialColumns` and into a new `registry/calibrationAssignmentColumns`. The census
+recorded the departure as a **one-way loss** -- 21 `const`, 18 `required`, 6 `type` leaving with no
+block gaining them -- because `registry/calibrationAssignmentColumns` **did not exist as far as the
+census was concerned**, and neither did `registry/standardColumns`, which had been in that state
+since piece 1 landed.
+
+Both directories were real. Both had `bblock.json`, a `README.md`, a populated `schema.yaml` and a
+generated `<name>Schema.json`. `standardColumns` carried 72 `$defs` and
+`calibrationAssignmentColumns` 24, written by `_write_registry` on every regeneration. The census
+reported `constraint census unchanged: 253 blocks` before and after. **1,442 constraints were
+committed, regenerated twice to a fixpoint, and counted by nothing.**
+
+The cause is a circular discovery rule spanning two tools, neither of which is wrong on its own:
+
+- `constraint_census.blocks()` walks `_sources/` and keys a block by the presence of
+  **`resolvedSchema.json`**. No file, no block.
+- `resolve_schema.py --all` covers, in its own docstring's words, *"every block with external
+  `$refs` **or** an existing resolvedSchema.json"*.
+
+**No registry has external `$refs`** -- measured, 0 in all three, because a registry's `$defs` are
+self-contained column specifications. So a NEW registry has no external refs and no existing
+resolved artifact, satisfies neither arm of `--all`, is never resolved, and therefore never becomes
+discoverable. `targetMaterialColumns` is counted only because its `resolvedSchema.json` already
+existed; resolution there is a measured no-op, same 20 `$defs` in and out. **The artifact that makes
+a block discoverable can only be created by the pass that skips undiscoverable blocks.**
+
+This is worse than an uncounted gain. The census is this repo's defence against constraint LOSS --
+the thing no corpus of passing examples can see, because deleting a constraint only makes a schema
+more permissive. A block outside its enumeration is a block whose constraints can be deleted
+wholesale, in a commit, with every gate green. The 1,442 were additive this time. Nothing about the
+mechanism required that.
+
+Every surrounding signal was green and stayed green. `regenerate.py` exited 0 twice. The fixpoint
+held at 0 differing files over 2,350. `validate_examples` was 658/658 -- correctly, since these
+registries carry no examples. `audit_building_blocks` matched its baseline. The census itself
+printed `unchanged` and exited **0**, which is the detail worth sitting with: an exit code of 0 from
+a drift check means "nothing I can see has changed", and what it can see was never stated anywhere a
+reader would look.
+
+It also hid a second fact for a full release cycle. `registry/standardColumns` shipped in #348 with
+`bblock.json` and `README.md` but **no `schema.yaml`** -- a half-wired block -- and no check
+mentioned it, because every per-block tool discovers blocks by an artifact that block did not have.
+`_write_registry` SKIPS a missing schema with a printed note, and `regenerate.py` runs its stages
+with `capture_output=True` and surfaces output only on a non-zero exit, so the one diagnostic that
+named the problem was discarded precisely because the stage succeeded. See #16.
+
+The instance was fixed by bootstrapping both artifacts once with the documented
+`resolve_schema.py --file <schema.yaml> -o <out>` form, after which `--all` maintains them. The
+census then discovered 255 blocks and reported the two as new, +361 and +1081, matching the
+departure block-for-block. The general defect is in the discovery rule, and `resolve_schema.py` is a
+synced copy from `metadataBuildingBlocks`, so the durable fix belongs upstream.
+
+**Ask what a check ENUMERATES, never only what it returns.** A per-record or per-block check has a
+population, that population is computed by code, and a thing outside it is not reported as missing
+-- it is not reported at all. Before trusting a drift check over new material, confirm the new
+material is IN the manifest by name. `git grep` the block key in the committed baseline; a passing
+exit code cannot distinguish "unchanged" from "never looked at".
+
 ## The common thread
 
 In all of them, the failure was invisible from the outside because the signal said "success". What
@@ -1245,6 +1306,7 @@ exposed each one:
 | 21 | running the derivation and diffing its output against the workflow's real steps, then asking which check's glob REACHES a self-declaring file class |
 | 22 | comparing the sidecar as a SET of (item, path, source) against the committed copy -- after stripping the BOM that made the comparison itself report total loss |
 | 23 | diffing the JSON paths of every regenerated example against its committed copy, reading the LOST list to exhaustion, and pairing each move as loss+gain -- no count, pass rate or exit code can see content leave |
+| 24 | asking which blocks the census ENUMERATES and confirming the new one is in the committed manifest BY NAME -- a block outside the walk is not reported missing, it is not reported at all |
 
 None of these needed cleverness. They needed looking at the thing itself instead of the badge on
 top of it.
