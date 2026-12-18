@@ -1228,7 +1228,8 @@ Both directories were real. Both had `bblock.json`, a `README.md`, a populated `
 generated `<name>Schema.json`. `standardColumns` carried 72 `$defs` and
 `calibrationAssignmentColumns` 24, written by `_write_registry` on every regeneration. The census
 reported `constraint census unchanged: 253 blocks` before and after. **1,442 constraints were
-committed, regenerated twice to a fixpoint, and counted by nothing.**
+committed, regenerated twice to a fixpoint, and counted by nothing** -- though see the severity
+note below, which measures what that did and did not put at risk.
 
 The cause is a circular discovery rule spanning two tools, neither of which is wrong on its own:
 
@@ -1244,11 +1245,31 @@ discoverable. `targetMaterialColumns` is counted only because its `resolvedSchem
 existed; resolution there is a measured no-op, same 20 `$defs` in and out. **The artifact that makes
 a block discoverable can only be created by the pass that skips undiscoverable blocks.**
 
-This is worse than an uncounted gain. The census is this repo's defence against constraint LOSS --
-the thing no corpus of passing examples can see, because deleting a constraint only makes a schema
-more permissive. A block outside its enumeration is a block whose constraints can be deleted
-wholesale, in a commit, with every gate green. The 1,442 were additive this time. Nothing about the
-mechanism required that.
+**The severity is narrower than that paragraph first claimed here, and the correction is the
+instructive part.** The first draft of this entry said a block outside the census's enumeration is a
+block whose constraints can be deleted wholesale with every gate green, and called the 1,442
+additive "by luck". Measured, that overstates it in the direction this file exists to discipline:
+
+- **0 technique schemas `$ref` ANY registry** -- not these two, not `targetMaterialColumns`, not the
+  long-established `parameterTemplates`. The column defs are **inlined** into each technique schema
+  (`calibrationAssignmentColumn/epmaTAPP` appears twice inside `EPMA/tapp/schema.yaml`), and those
+  technique blocks have always been counted.
+- So the census was never blind to the CONSTRAINTS. It was blind to the BLOCKS. The 1,442 are a
+  published duplicate of constraints it already counts elsewhere.
+- Validation risk from an empty or deleted registry: **none**, because nothing resolves through one.
+  What a silent deletion would cost is the shared published copy a consumer references as
+  `ada:standardColumn/<TAPP>/...` -- an interoperability gap, not a protection one.
+
+What survives the correction is the mechanism, not the blast radius. The discovery rule really is
+circular, it really did let `registry/standardColumns` sit half-wired through an entire merged PR
+with nothing flagging it, and a future block that is NOT a duplicate would be genuinely unprotected.
+The exposure is narrow because only a registry has zero external `$refs`; every profile, tapp, detail
+and module block refs CDIF or a sibling by construction, so each is discoverable the moment it
+exists. Current exposure, measured after the fix: **zero** -- 255 schemas, 255 resolved artifacts,
+255 blocks in the manifest, nothing invisible.
+
+Reach for the measurement before the adjective. An inflated severity in this file is its own failure
+mode: it trains the next reader to discount the entries that are load-bearing.
 
 Every surrounding signal was green and stayed green. `regenerate.py` exited 0 twice. The fixpoint
 held at 0 differing files over 2,350. `validate_examples` was 658/658 -- correctly, since these
