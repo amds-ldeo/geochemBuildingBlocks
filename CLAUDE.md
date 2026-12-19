@@ -65,6 +65,9 @@ python tools/check_additionaltype_policy.py       # schema:additionalType shapes
 python tools/check_data_type_agreement.py --self-test
 python tools/check_data_type_agreement.py --emitters --strict
 python tools/check_shacl_targets.py --execute     # needs requirements-shacl.txt
+python tools/check_productType.py                # productType vocab vs adaProduct's enum AND the examples
+python tools/check_vocab_codelists.py            # the 92 registry/vocab codelists -- no bblock.json, so every per-block tool skips them
+python tools/check_vendor_sync.py                # vendored remote schemas still match their source
 ```
 
 **THIS LIST IS NOT THE GATE SET, AND TREATING IT AS ONE HAS COST A RED PR.** The authority on
