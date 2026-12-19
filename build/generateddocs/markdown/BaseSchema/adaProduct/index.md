@@ -1129,6 +1129,8 @@ allOf:
         - Advanced Imaging & Visualization of Astromaterials
         - Advanced Imaging and Visualization of Astromaterials (AIVA)
         - Analysis Advanced Imaging and Visualization of Astromaterials (AIVA)
+        - Atom probe tomography
+        - Atom Probe Tomography (APT)
         - Basemap
         - Capacitance Dilatometry
         - Curation Photo-Documentation
@@ -1385,7 +1387,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.adaProduct
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-18'
+  dateOfLastChange: '2026-12-19'
 
 ```
 

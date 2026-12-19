@@ -37,6 +37,8 @@ x-defs:
             - Advanced Imaging & Visualization of Astromaterials
             - Advanced Imaging and Visualization of Astromaterials (AIVA)
             - Analysis Advanced Imaging and Visualization of Astromaterials (AIVA)
+            - Atom probe tomography
+            - Atom Probe Tomography (APT)
             - Basemap
             - Capacitance Dilatometry
             - Curation Photo-Documentation
@@ -306,7 +308,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.adaProduct
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-18'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/adaProduct/schema.yaml
     x-schema-id: https://w3id.org/adaJSONLD/schema/3.0
     x-schema-version: https://json-schema.org/draft/2020-12/schema
@@ -441,7 +443,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.geochemProduct
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-18'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemProduct/schema.yaml
     x-schema-id: https://w3id.org/geochem/schema/geochemProduct/1.0
     x-schema-version: https://json-schema.org/draft/2020-12/schema
@@ -611,7 +613,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.files
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/files/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_profiles_cdifProfile_cdifCore_schema
@@ -2904,7 +2906,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.geochemBaseProfile
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-18'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemBaseProfile/schema.yaml
     x-schema-id: https://w3id.org/geochem/schema/geochemBaseProfile/1.0
     x-schema-version: https://json-schema.org/draft/2020-12/schema
@@ -3506,6 +3508,9 @@ x-defs:
         - ada:EBSDMap
         - ada:EPMAImageMap
         - ada:LAICPMSMap
+        - ada:LITAmplitudeMap
+        - ada:LITPhaseMap
+        - ada:LITTemperatureMap
         - ada:NanoIRMap
         - ada:SEMEBSDGrainImageMap
         - ada:SEMEDSElementalMap
@@ -3582,7 +3587,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.imageMap
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-09'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/imageMap/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ogch.BaseSchema.tabularData:
@@ -3609,6 +3614,7 @@ x-defs:
           enum:
           - ada:AMSProcessedData
           - ada:AMSRawData
+          - ada:APT3DTabular
           - ada:ARGTCaptionData
           - ada:ARGTRawData
           - ada:ARGTSummaryData
@@ -3740,7 +3746,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.tabularData
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-17'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tabularData/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ogch.BaseSchema.structuredData:
@@ -3847,6 +3853,7 @@ x-defs:
         - ada:SEMEDSElementalMaps
         - ada:SEMEDSPointDataCollection
         - ada:SEMImageCollection
+        - ada:SIMSCollection
         - ada:SThMCollection
         - ada:TEMEDSImageCollection
         - ada:TIMSRawCollection
@@ -3937,7 +3944,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.collection
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-09'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/collection/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ogch.BaseSchema.dataCube:
@@ -4203,6 +4210,7 @@ x-defs:
       ada:componentType:
         type: string
         enum:
+        - ada:APTbinaryPointCloud
         - ada:VLMVideo
         - ada:XCTRenderedVideo
         - ada:XCTVideo
@@ -4265,7 +4273,7 @@ x-defs:
       itemIdentifier: ogch.BaseSchema.otherFile
       register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-09'
+      dateOfLastChange: '2026-12-19'
     x-schema-source: https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/otherFile/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   ? Cross-Domain-Interoperability-Framework_metadataBuildingBlocks_refs_tags_snapshot-2026-12-16__sources_schemaorgProperties_linkRole_schema
@@ -12156,5 +12164,5 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.adaProfile.L2MS.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-18'
+  dateOfLastChange: '2026-12-19'
 x-schema-version: https://json-schema.org/draft/2020-12/schema
