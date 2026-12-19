@@ -1006,7 +1006,7 @@ def quantitative_leaf(desc, dtype):
     # UNIT_UNNAMED test mirrors build_tapp.param_template_def rather than restating it, because
     # omitting it pinned schema:unitText to the literal "<unnamed unit>" -- a const no instance can
     # ever satisfy, which turns "unit not fixed here" into "this property is unsatisfiable".
-    if unit and unit not in ("free", b.UNIT_UNNAMED):
+    if unit and unit != b.UNIT_UNNAMED:
         s["properties"]["schema:unitText"] = {"const": unit}
     if desc:
         s = {"description": desc, **s}
@@ -1145,6 +1145,28 @@ def analyte_column_def(name, item, desc, jtype, read_only, ptier="", atier="", p
     valtype = (b.pair_leaf() if b.is_pair(dtype)
                else {"anyOf": [{"type": "number"}, {"type": "string"}]}
                if jtype in ("number", "integer") else {"type": "string"})
+    # The unit the Data Type cell NAMES, pinned as a const exactly as param_template_def pins it
+    # for a parameter: the workbook states the column's unit, so the schema says so too. Measured
+    # 2026-12-17 and again 2026-12-18: 0 of 219 generated keyed-table column defs carried
+    # schema:unitText, so a column whose cell said "Numeric (nA)" published no unit at all while
+    # the same quantity placed as a PARAMETER published `{"const": "nA"}` -- one fact, two shapes,
+    # decided by which slot the sidecar happened to route the row to. 18 column instances over 6
+    # metadata items (Background/Peak Counting Time, Beam Current, Beam Diameter, Beam Raster
+    # Dimensions, Dwell Time per Mass) across 8 wired techniques.
+    #
+    # NOT required, mirroring param_template_def: a column DEFINITION is a specification, and the
+    # reviewer decision of 2026-08-21 requires the unit be PRESENT on the value side, which for a
+    # parameter is param_value_def. Appending it to `required` here would demand every instance
+    # restate a unit the column already fixes.
+    #
+    # UNIT_UNNAMED is deliberately NOT pinned, and this is the half of the gap that stays open:
+    # the certified-value columns (`Reference Value`, `Reference Value Uncertainty`) are typed
+    # "Numeric + unit / Text", and their rows span reported properties with DIFFERENT units --
+    # wt% for SiO2, ppm for Pb -- so no const on the column can be right. That needs a sibling
+    # unit column in the workbook (amds-ldeo/tapp#25), not a const here. See tappDefinition's
+    # ada:standardTemplate description.
+    _unit = b.unit(dtype)
+    _unit = _unit if _unit and _unit != b.UNIT_UNNAMED else None
     if "monitoredPropertyColumn" in prefix or "channelColumn" in prefix:
         # A monitored-property value may be a delimited list (e.g. Interfering Species reports
         # several species) — allow an array of the base type alongside the literal. This is the ONLY
@@ -1173,6 +1195,8 @@ def analyte_column_def(name, item, desc, jtype, read_only, ptier="", atier="", p
         required = ["@id", "@type", "schema:propertyID", "schema:name", "ada:dataType"]
         if scheme:
             props["schema:inDefinedTermSet"] = {"const": {"@id": scheme}}
+        if _unit:
+            props["schema:unitText"] = {"const": _unit}
         if ptier in ("Basic", "Advanced") or atier in ("Basic", "Editable", "Advanced"):
             props["schema:value"] = valtype
             if ptier == "Basic" or atier == "Basic":
@@ -1191,6 +1215,8 @@ def analyte_column_def(name, item, desc, jtype, read_only, ptier="", atier="", p
     required = ["@id", "@type", "schema:valueName", "schema:name", "ada:dataType"]
     if scheme:
         props["schema:inDefinedTermSet"] = {"const": {"@id": scheme}}
+    if _unit:
+        props["schema:unitText"] = {"const": _unit}
     # The column's protocol-level default, mirroring param_template_def: a column the analysis can
     # vary per analyte still has one value the procedure registers. Declared only where the
     # procedure specifies the column at all (C != N/A), and REQUIRED at Basic — the procedure must

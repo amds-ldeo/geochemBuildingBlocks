@@ -155,7 +155,7 @@ def main():
                  "schema:valueName": mdname, "schema:name": b["item"], "ada:dataType": b["jtype"],
                  "ada:fieldScope": "session", "schema:readonlyValue": False, "ada:tier": "R",
                  "schema:defaultValue": v}
-            if b.get("unit") and b["unit"] != "free":
+            if b.get("unit"):
                 e["schema:unitText"] = b["unit"]
             saps.append(e)
         for b in R["method_value"]:
@@ -165,7 +165,7 @@ def main():
             e = {"@id": f"{PARAM_BASE}/{b['name']}", "@type": ["schema:PropertyValue"],
                  "schema:propertyID": {"@id": f"{PARAM_BASE}/{b['name']}"}, "schema:name": b["item"],
                  "schema:value": v}
-            if b.get("unit") and b["unit"] != "free":
+            if b.get("unit"):
                 e["schema:unitText"] = b["unit"]
             saps.append(e)
         if saps:

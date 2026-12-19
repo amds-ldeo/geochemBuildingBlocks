@@ -1841,7 +1841,7 @@ def build_detail(tapp, code, pc, R, pubval, param_base, detail_name, component_t
              # variableMeasured, and a scalar only under schema:identifier (CDIF core guide)
              "schema:propertyID": [{"@id": f"{param_base}/{b['name']}"}], "schema:name": b["item"],
              "schema:value": coerce(v, b["jtype"])}
-        if b.get("unit") and b["unit"] != "free":
+        if b.get("unit"):
             e["schema:unitText"] = b["unit"]
         saps.append(e)
     if saps:
