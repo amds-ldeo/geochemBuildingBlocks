@@ -26710,6 +26710,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: s
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -26741,6 +26743,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: nA
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -26803,6 +26807,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: "\xB5m"
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -26873,6 +26879,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: R
+                schema:unitText:
+                  const: "\xB5m"
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -26908,6 +26916,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: s
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -26941,6 +26951,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: s
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -26975,6 +26987,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: nA
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -27043,6 +27057,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: "\xB5m"
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -27119,6 +27135,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: R
+                schema:unitText:
+                  const: "\xB5m"
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -27157,6 +27175,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: s
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -28543,7 +28563,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-18'
+  dateOfLastChange: '2026-12-19'
 
 ```
 

@@ -15095,6 +15095,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: ms
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -15409,6 +15411,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: ms
                 schema:defaultValue:
                   anyOf:
                   - type: number
@@ -16262,7 +16266,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.LA-SF-ICPMS-UPb.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-18'
+  dateOfLastChange: '2026-12-19'
 
 ```
 
