@@ -1448,6 +1448,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: ms
       schema:defaultValue:
         anyOf:
         - type: number
@@ -1938,6 +1940,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: ms
       schema:defaultValue:
         anyOf:
         - type: number
@@ -2428,6 +2432,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: ms
       schema:defaultValue:
         anyOf:
         - type: number
@@ -2950,6 +2956,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: ms
       schema:defaultValue:
         anyOf:
         - type: number
@@ -3460,6 +3468,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: nA
       schema:defaultValue:
         anyOf:
         - type: number
@@ -4180,6 +4190,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: nA
       schema:defaultValue:
         anyOf:
         - type: number
@@ -4336,6 +4348,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: nA
       schema:defaultValue:
         anyOf:
         - type: number
@@ -5710,6 +5724,8 @@ $defs:
         const: false
       ada:tier:
         const: M
+      schema:unitText:
+        const: ms
       schema:defaultValue:
         anyOf:
         - type: number
@@ -6054,7 +6070,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.registry.targetSpeciesColumns
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-12-19'
 
 ```
 

@@ -16751,6 +16751,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: ms
                 schema:defaultValue:
                   anyOf:
                   - anyOf:
@@ -16903,6 +16905,8 @@ allOf:
                   const: false
                 ada:tier:
                   const: M
+                schema:unitText:
+                  const: ms
                 schema:defaultValue:
                   anyOf:
                   - anyOf:
@@ -17684,7 +17688,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.Solution-Q-ICPMS.tapp
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-18'
+  dateOfLastChange: '2026-12-19'
 
 ```
 
