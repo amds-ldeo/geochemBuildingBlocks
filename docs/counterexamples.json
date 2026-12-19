@@ -643,6 +643,17 @@
       },
       "expect": "ada:calibrationAssignmentColumns",
       "why": "JSON Schema allows only ONE `contains` per schema, so the base states the second key column's requirement under allOf -- allOf/0 contains TargetMaterialIdentifierColumn, allOf/1 contains TargetSpeciesIdentifierColumn. Deleting the targetSpecies column leaves allOf/0 satisfied, so ONLY the second constraint rejects it: if that allOf member were dropped the table could declare one key column for a two-key domain and nothing would complain. This also guards the example-builder change it depends on -- build_tapp_examples.populate_template_columns read sub['contains'] directly and would have found NEITHER under allOf, building the columns array with no key column at all while the base required both."
+    },
+    {
+      "id": "keyed-column-unit-is-pinned",
+      "example": "_sources/techniqueProfile/geochemProfile/EPMA/tapp/exampleepmaTAPP-Barnes2025-2.json",
+      "mutate": {
+        "op": "add",
+        "pointer": "/ada:targetMaterialTemplate/ada:targetMaterialColumns/2/schema:unitText",
+        "value": "nanoamps"
+      },
+      "expect": "schema:unitText",
+      "why": "A keyed-table COLUMN now publishes the unit its Data Type cell names -- `Numeric (nA)` for Beam Current -- as `schema:unitText: {const: \"nA\"}`, closing a gap where the SAME quantity published `{\"const\": \"nA\"}` where the sidecar routed it to a PARAMETER and no unit at all where it routed it to a COLUMN: 0 of 219 generated column defs carried a unit before this. NO POSITIVE EXAMPLE CAN PIN IT. The const is deliberately absent from the column's `required` list -- a column definition is a specification, and build_tapp.param_template_def does not require it either -- and schema_path_example_emitter.instance_from_def emits a def's REQUIRED keys whenever it has any, so every generated example omits schema:unitText and deleting the const again would leave all 657 of them passing. This case is the only thing that fails: it ADDS a unit where the schema pins one, so the const is what rejects it; drop the const and `nanoamps` validates. Index 2 of that array is beamCurrent -- if the generated column order ever changes, re-point this at the beamCurrent member rather than at whatever index 2 became."
     }
   ]
 }

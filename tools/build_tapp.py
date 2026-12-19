@@ -1595,6 +1595,14 @@ def unit(dt):
         used and schema:unitText stays REQUIRED on the value side. Nothing Ruolin authored is
         relaxed; gBB stops asserting what he did not.
 
+      FREE TEXT -- "Text (free)", 1955 cells across the wired delivery. The parenthesis qualifies
+        the TEXT, not a quantity: a free-text cell is not dimensioned at all, so the answer is
+        None rather than UNIT_UNNAMED, which would assert a unit exists and have the value side
+        REQUIRE one. This was guarded at the USE SITES instead -- six `!= "free"` string tests
+        across five files, one of them case-insensitive and five not -- so every new consumer of
+        unit() had to rediscover it, and the keyed-table column emitter was about to become the
+        seventh. The guard belongs here, where the parse is.
+
       ARITY -- "Numeric pair (um x um)", "Numeric pair (pixels x pixels)". The unit is one factor;
         the pair is multiplicity. Pinning the whole phrase lost the real unit AND put the arity in
         the unit slot, where no consumer looks for it. The arity belongs in the multiplicity slot
@@ -1607,6 +1615,8 @@ def unit(dt):
     m = re.search(r"\(([^)]+)\)", dt)
     if m:
         u = m.group(1).strip()
+        if u.lower() == "free":
+            return None
         if re.search(r"\bor\b", u):
             return UNIT_UNNAMED
         pair = _UNIT_PAIR.match(u)
@@ -1803,7 +1813,7 @@ def param_template_def(b, existing):
                                         else {"anyOf": [{"type": "number"}, {"type": "string"}]}
                                         if b["jtype"] in ("number", "integer")
                                         else {"type": "string"}))
-    if b.get("unit") and b["unit"] != "free":
+    if b.get("unit"):
         # a named unit is pinned; "dimensioned but unnamed" only requires that one be given
         props["schema:unitText"] = ({"type": "string"} if b["unit"] == UNIT_UNNAMED
                                     else {"const": b["unit"]})
@@ -1817,7 +1827,7 @@ def param_template_def(b, existing):
 def param_value_def(b, existing):
     bare = b["name"]
     name = def_key(bare, existing)
-    has_unit = bool(b.get("unit") and b["unit"] != "free")
+    has_unit = bool(b.get("unit"))
     props = {
         "@id": {"const": PARAM_BASE + "/" + bare},
         "@type": {"const": ["schema:PropertyValue"]},
