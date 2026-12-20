@@ -8,12 +8,14 @@ ex:stemTAPP-detail-HF5000 a schema1:Dataset,
         schema1:Product ;
     schema1:contributor [ schema1:contributor [ schema1:name "Maizey; Beau" ] ;
             schema1:roleName "analyst" ] ;
-    schema1:distribution [ schema1:hasPart [ schema1:height [ a schema1:QuantitativeValue ;
+    schema1:distribution [ schema1:hasPart [ a ada:image ;
+                    schema1:height [ a schema1:QuantitativeValue ;
                             schema1:unitText "pixel" ;
                             schema1:value 2048 ] ;
                     schema1:width [ a schema1:QuantitativeValue ;
                             schema1:unitText "pixel" ;
-                            schema1:value 2048 ] ] ] ;
+                            schema1:value 2048 ] ;
+                    ada:spatialRegistration [ ada:pixelScaleX "0.3696 nm" ] ] ] ;
     prov:wasGeneratedBy [ schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/stemTAPP/dwellTimePerProbePosition>,
                 <https://ada.astromat.org/metadata/parameter/stemTAPP/stageTiltAlpha>,
                 <https://ada.astromat.org/metadata/parameter/stemTAPP/stageTiltBeta>,
@@ -31,7 +33,6 @@ ex:stemTAPP-detail-HF5000 a schema1:Dataset,
     ada:analyst "Maizey; Beau" ;
     ada:analyticalMode "STEM" ;
     ada:fundingSourceForAnalysis "missing" ;
-    ada:imagePixelSize 3.696e-01 ;
     ada:sampleName "missing" ;
     ada:samplingUnitName "missing" ;
     ada:sessionIdentifier "missing" .

@@ -19,24 +19,34 @@
     "schema:Dataset",
     "schema:Product"
   ],
-  "schema:distribution": {
-    "schema:hasPart": {
-      "schema:width": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      },
-      "schema:height": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      }
+  "schema:distribution": [
+    {
+      "schema:hasPart": [
+        {
+          "@type": [
+            "ada:image"
+          ],
+          "ada:spatialRegistration": {
+            "ada:pixelScaleX": "2.2766e-10 m"
+          },
+          "schema:width": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          },
+          "schema:height": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          }
+        }
+      ]
     }
-  },
+  ],
   "prov:wasGeneratedBy": [
     {
       "schema:location": {
@@ -67,6 +77,5 @@
   "ada:stageXPosition": -9999,
   "ada:stageYPosition": -9999,
   "ada:stageTiltAlpha": -9999,
-  "ada:stageTiltBeta": -9999,
-  "ada:imagePixelSize": 2.2766
+  "ada:stageTiltBeta": -9999
 }

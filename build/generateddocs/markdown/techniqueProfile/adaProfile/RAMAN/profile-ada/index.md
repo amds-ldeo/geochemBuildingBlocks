@@ -320,7 +320,7 @@ Mock data for validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload", "schema:Collection"
       ],
       "schema:name": "adaRAMAN-ALH84001-archive.zip",
       "schema:description": "Archive containing RAMAN data files and supplementary materials",
@@ -770,7 +770,8 @@ Mock data for validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload",
+        "schema:Collection"
       ],
       "schema:name": "adaRAMAN-ALH84001-archive.zip",
       "schema:description": "Archive containing RAMAN data files and supplementary materials",
@@ -1009,7 +1010,8 @@ ex:adaRAMAN-legacy-example-001 a schema1:Dataset,
                 schema1:name "Researcher, John Q." ] ) ;
     schema1:dateModified "2026-01-15" ;
     schema1:description "Example Raman Spectroscopy (RAMAN) product metadata demonstrating all properties defined by the adaRAMAN profile. Contains mock data for testing and validation." ;
-    schema1:distribution [ a schema1:DataDownload ;
+    schema1:distribution [ a schema1:Collection,
+                schema1:DataDownload ;
             schema1:contentUrl "https://astromat.org/downloads/adaraman-example-001.zip" ;
             schema1:description "Archive containing RAMAN data files and supplementary materials" ;
             schema1:encodingFormat "application/zip" ;
@@ -1188,7 +1190,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.adaProfile.RAMAN.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-19'
+  dateOfLastChange: '2026-12-20'
 
 ```
 

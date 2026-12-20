@@ -160,24 +160,34 @@ detail instance derived from ADA n=365 | Maizey, Beau | University of Arizona | 
       "schema:identifier": "no value available: schema:identifier"
     }
   ],
-  "schema:distribution": {
-    "schema:hasPart": {
-      "schema:width": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      },
-      "schema:height": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      }
+  "schema:distribution": [
+    {
+      "schema:hasPart": [
+        {
+          "@type": [
+            "ada:image"
+          ],
+          "ada:spatialRegistration": {
+            "ada:pixelScaleX": "0.3696 nm"
+          },
+          "schema:width": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          },
+          "schema:height": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          }
+        }
+      ]
     }
-  },
+  ],
   "schema:contributor": [
     {
       "schema:roleName": "analyst",
@@ -195,8 +205,7 @@ detail instance derived from ADA n=365 | Maizey, Beau | University of Arizona | 
   "ada:analysisEndDate": "missing",
   "ada:fundingSourceForAnalysis": "missing",
   "ada:sampleName": "missing",
-  "ada:samplingUnitName": "missing",
-  "ada:imagePixelSize": 0.3696
+  "ada:samplingUnitName": "missing"
 }
 
 ```
@@ -357,24 +366,34 @@ detail instance derived from ADA n=365 | Maizey, Beau | University of Arizona | 
       "schema:identifier": "no value available: schema:identifier"
     }
   ],
-  "schema:distribution": {
-    "schema:hasPart": {
-      "schema:width": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      },
-      "schema:height": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      }
+  "schema:distribution": [
+    {
+      "schema:hasPart": [
+        {
+          "@type": [
+            "ada:image"
+          ],
+          "ada:spatialRegistration": {
+            "ada:pixelScaleX": "0.3696 nm"
+          },
+          "schema:width": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          },
+          "schema:height": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          }
+        }
+      ]
     }
-  },
+  ],
   "schema:contributor": [
     {
       "schema:roleName": "analyst",
@@ -392,8 +411,7 @@ detail instance derived from ADA n=365 | Maizey, Beau | University of Arizona | 
   "ada:analysisEndDate": "missing",
   "ada:fundingSourceForAnalysis": "missing",
   "ada:sampleName": "missing",
-  "ada:samplingUnitName": "missing",
-  "ada:imagePixelSize": 0.3696
+  "ada:samplingUnitName": "missing"
 }
 ```
 
@@ -409,12 +427,14 @@ ex:stemTAPP-detail-HF5000 a schema1:Dataset,
         schema1:Product ;
     schema1:contributor [ schema1:contributor [ schema1:name "Maizey; Beau" ] ;
             schema1:roleName "analyst" ] ;
-    schema1:distribution [ schema1:hasPart [ schema1:height [ a schema1:QuantitativeValue ;
+    schema1:distribution [ schema1:hasPart [ a ada:image ;
+                    schema1:height [ a schema1:QuantitativeValue ;
                             schema1:unitText "pixel" ;
                             schema1:value 2048 ] ;
                     schema1:width [ a schema1:QuantitativeValue ;
                             schema1:unitText "pixel" ;
-                            schema1:value 2048 ] ] ] ;
+                            schema1:value 2048 ] ;
+                    ada:spatialRegistration [ ada:pixelScaleX "0.3696 nm" ] ] ] ;
     prov:wasGeneratedBy [ schema1:additionalProperty <https://ada.astromat.org/metadata/parameter/stemTAPP/dwellTimePerProbePosition>,
                 <https://ada.astromat.org/metadata/parameter/stemTAPP/stageTiltAlpha>,
                 <https://ada.astromat.org/metadata/parameter/stemTAPP/stageTiltBeta>,
@@ -432,7 +452,6 @@ ex:stemTAPP-detail-HF5000 a schema1:Dataset,
     ada:analyst "Maizey; Beau" ;
     ada:analyticalMode "STEM" ;
     ada:fundingSourceForAnalysis "missing" ;
-    ada:imagePixelSize 3.696e-01 ;
     ada:sampleName "missing" ;
     ada:samplingUnitName "missing" ;
     ada:sessionIdentifier "missing" .
@@ -510,24 +529,34 @@ detail instance derived from ADA n=694 | no named analyst | Lawrence Berkeley Na
     "schema:Dataset",
     "schema:Product"
   ],
-  "schema:distribution": {
-    "schema:hasPart": {
-      "schema:width": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      },
-      "schema:height": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      }
+  "schema:distribution": [
+    {
+      "schema:hasPart": [
+        {
+          "@type": [
+            "ada:image"
+          ],
+          "ada:spatialRegistration": {
+            "ada:pixelScaleX": "2.2766e-10 m"
+          },
+          "schema:width": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          },
+          "schema:height": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          }
+        }
+      ]
     }
-  },
+  ],
   "prov:wasGeneratedBy": [
     {
       "schema:location": {
@@ -558,8 +587,7 @@ detail instance derived from ADA n=694 | no named analyst | Lawrence Berkeley Na
   "ada:stageXPosition": -9999,
   "ada:stageYPosition": -9999,
   "ada:stageTiltAlpha": -9999,
-  "ada:stageTiltBeta": -9999,
-  "ada:imagePixelSize": 2.2766
+  "ada:stageTiltBeta": -9999
 }
 
 ```
@@ -587,24 +615,34 @@ detail instance derived from ADA n=694 | no named analyst | Lawrence Berkeley Na
     "schema:Dataset",
     "schema:Product"
   ],
-  "schema:distribution": {
-    "schema:hasPart": {
-      "schema:width": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      },
-      "schema:height": {
-        "@type": [
-          "schema:QuantitativeValue"
-        ],
-        "schema:value": 2048,
-        "schema:unitText": "pixel"
-      }
+  "schema:distribution": [
+    {
+      "schema:hasPart": [
+        {
+          "@type": [
+            "ada:image"
+          ],
+          "ada:spatialRegistration": {
+            "ada:pixelScaleX": "2.2766e-10 m"
+          },
+          "schema:width": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          },
+          "schema:height": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 2048,
+            "schema:unitText": "pixel"
+          }
+        }
+      ]
     }
-  },
+  ],
   "prov:wasGeneratedBy": [
     {
       "schema:location": {
@@ -635,8 +673,7 @@ detail instance derived from ADA n=694 | no named analyst | Lawrence Berkeley Na
   "ada:stageXPosition": -9999,
   "ada:stageYPosition": -9999,
   "ada:stageTiltAlpha": -9999,
-  "ada:stageTiltBeta": -9999,
-  "ada:imagePixelSize": 2.2766
+  "ada:stageTiltBeta": -9999
 }
 ```
 
@@ -650,12 +687,14 @@ detail instance derived from ADA n=694 | no named analyst | Lawrence Berkeley Na
 
 ex:stemTAPP-detail-P1 a schema1:Dataset,
         schema1:Product ;
-    schema1:distribution [ schema1:hasPart [ schema1:height [ a schema1:QuantitativeValue ;
+    schema1:distribution [ schema1:hasPart [ a ada:image ;
+                    schema1:height [ a schema1:QuantitativeValue ;
                             schema1:unitText "pixel" ;
                             schema1:value 2048 ] ;
                     schema1:width [ a schema1:QuantitativeValue ;
                             schema1:unitText "pixel" ;
-                            schema1:value 2048 ] ] ] ;
+                            schema1:value 2048 ] ;
+                    ada:spatialRegistration [ ada:pixelScaleX "2.2766e-10 m" ] ] ] ;
     prov:wasGeneratedBy [ schema1:endTime "no value available: schema:endTime" ;
             schema1:identifier "no value available: schema:identifier" ;
             schema1:location [ a schema1:Place ;
@@ -669,7 +708,6 @@ ex:stemTAPP-detail-P1 a schema1:Dataset,
     ada:cameraLength -9999 ;
     ada:dwellTimePerProbePosition -9999 ;
     ada:fundingSourceForAnalysis "missing" ;
-    ada:imagePixelSize 2.2766e+00 ;
     ada:magnification -9999 ;
     ada:sampleName "missing" ;
     ada:samplingUnitName "missing" ;
@@ -1169,50 +1207,81 @@ allOf:
                 - schema:additionalType
       title: Analysis Events
     schema:distribution:
-      type: object
-      properties:
-        schema:hasPart:
-          type: object
-          properties:
-            schema:width:
-              description: Image width in pixels.
+      type: array
+      items:
+        type: object
+        properties:
+          schema:hasPart:
+            type: array
+            items:
               type: object
-              properties:
-                '@type':
-                  type: array
-                  items:
-                    type: string
-                  contains:
-                    const: schema:QuantitativeValue
-                  minItems: 1
-                schema:value:
-                  type: integer
-                schema:unitText:
-                  type: string
-            schema:height:
-              description: Image height in pixels.
-              type: object
-              properties:
-                '@type':
-                  type: array
-                  items:
-                    type: string
-                  contains:
-                    const: schema:QuantitativeValue
-                  minItems: 1
-                schema:value:
-                  type: integer
-                schema:unitText:
-                  type: string
-          required:
-          - schema:height
-          - schema:width
+              allOf:
+              - if:
+                  properties:
+                    '@type':
+                      contains:
+                        const: ada:image
+                  required:
+                  - '@type'
+                then:
+                  properties:
+                    ada:spatialRegistration:
+                      type: object
+                      properties:
+                        ada:pixelScaleX:
+                          description: Physical size of one image pixel.
+                          anyOf:
+                          - type: number
+                          - type: string
+                      required:
+                      - ada:pixelScaleX
+                    schema:width:
+                      description: Image width in pixels.
+                      type: object
+                      properties:
+                        '@type':
+                          type: array
+                          items:
+                            type: string
+                          contains:
+                            const: schema:QuantitativeValue
+                          minItems: 1
+                        schema:value:
+                          type: integer
+                        schema:unitText:
+                          type: string
+                    schema:height:
+                      description: Image height in pixels.
+                      type: object
+                      properties:
+                        '@type':
+                          type: array
+                          items:
+                            type: string
+                          contains:
+                            const: schema:QuantitativeValue
+                          minItems: 1
+                        schema:value:
+                          type: integer
+                        schema:unitText:
+                          type: string
+                  required:
+                  - schema:height
+                  - schema:width
+            allOf:
+            - contains:
+                properties:
+                  '@type':
+                    contains:
+                      const: ada:image
+                required:
+                - '@type'
       title: Distributions
 x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.STEM.detail
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-18'
+  dateOfLastChange: '2026-12-20'
 
 ```
 
