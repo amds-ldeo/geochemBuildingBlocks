@@ -149,6 +149,7 @@ properties:
     - ada:SEMEDSElementalMaps
     - ada:SEMEDSPointDataCollection
     - ada:SEMImageCollection
+    - ada:SIMSCollection
     - ada:SThMCollection
     - ada:TEMEDSImageCollection
     - ada:TIMSRawCollection
@@ -238,7 +239,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.collection
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-09'
+  dateOfLastChange: '2026-12-19'
 
 ```
 

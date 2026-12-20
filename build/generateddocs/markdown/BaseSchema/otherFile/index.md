@@ -81,6 +81,7 @@ properties:
   ada:componentType:
     type: string
     enum:
+    - ada:APTbinaryPointCloud
     - ada:VLMVideo
     - ada:XCTRenderedVideo
     - ada:XCTVideo
@@ -143,7 +144,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.BaseSchema.otherFile
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-09'
+  dateOfLastChange: '2026-12-19'
 
 ```
 
