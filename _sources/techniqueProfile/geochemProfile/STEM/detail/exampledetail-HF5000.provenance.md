@@ -16,10 +16,16 @@ Arizona's instrument for Berkeley's records.
 
 First use 2024-05-16.
 
-## Do NOT fix this block by regenerating it
+## Regenerating this block: the 2026-10-08 measurement no longer holds
 
-This block is **not reproducible from its sidecar**. Measured 2026-10-08, running the sanctioned
-`python tools/regenerate.py --tapp stemTAPP` against a clean tree:
+**This file IS swept by the pipeline**, which this record denied until 2026-12-20.
+`build_tapp_examples.py:1865` globs `example<prefix>-*.json` across the whole block directory, so
+the `examples` stage of `regenerate.py` reaches the source-derived examples here, not only the
+generated `-P0`. It does not REBUILD them: it re-places the sidecar-driven nodes and leaves the
+rest alone. Measured 2026-12-20 on `exampledetail-HF5000.json`, 13 of its 15 top-level keys came
+through byte-identical and the two that moved were the intended ones.
+
+The loss measurement this section used to carry is **stale**. It read:
 
 ```
 STEM/tapp/schema.yaml        41 paths LOST, including ada:acceleratingVoltage
@@ -27,15 +33,38 @@ STEM/tapp/schema.yaml        41 paths LOST, including ada:acceleratingVoltage
 examplestemTAPP-HF5000.json  2 paths LOST: ada:acceleratingVoltage, ada:analyticalMode
 ```
 
-The lost paths are the protocol-level constants seeded from the sources above. A generator cannot
-invent them -- they were read out of method-description documents and instrument exports -- so
-regeneration replaces real content with generic scaffolding and `validate_examples` stays green
-through it, because losing content only makes an instance smaller and more permissively valid.
+Re-measured 2026-12-20, `python tools/regenerate.py --tapp stemTAPP` on a clean tree with the
+sidecar unchanged: **0 files changed**. Both constants now reach the generator through the
+sidecar, which is the route this record itself named -- `Accelerating Voltage` is row 40
+(`$MethodDefinition.schema:instrument[schema:additionalType='STEM'].ada:acceleratingVoltage`,
+noted "constant 200 kV") and `Analytical Mode` is row 25, owned by a module. The condition this
+section set, that "the loss measurement above has to come back clean before anyone trusts a
+regen", is therefore met.
 
-If this block needs changing, change it here and keep this record current. If it ever needs to
-become generator-owned, the values above have to reach the generator first -- through the draft
-table in `draftTAPPs/`, the sidecar, or a tool -- and the loss measurement above has to come back
-clean before anyone trusts a regen.
+What has NOT changed is why this record exists. The protocol constants here were read out of
+method-description documents and instrument exports; a generator cannot invent them; and if a
+future delivery drops one from the sidecar the loss will again be silent, because losing content
+only makes an instance smaller and more permissively valid. So **audit any regeneration of this
+block by JSON PATH, never by a passing example count** -- that is what caught the one real
+finding of the 2026-12-20 pass (see below).
+
+## 2026-12-20: the distribution paths were unbracketed
+
+Sidecar rows 48-50 placed the pixel rows on `$Dataset.schema:distribution.schema:hasPart`, with no
+`[]` on either container, so `build_pathdriven` emitted both as `type: object` where CDIF has them
+as arrays, and row 48 reached no target at all -- its value landed at the record root as
+`ada:imagePixelSize`, a bare number with its unit lost. All three rows are now bracketed. The
+value moved rather than vanishing: `0.3696` is now
+`schema:hasPart[].ada:spatialRegistration.ada:pixelScaleX`, carrying its unit.
+
+One defect is left open deliberately: `spatialRegistration/$defs/Scaling` declares
+`ada:pixelScaleX` as `type: number`, the generated block declares it `anyOf: [number, string]`,
+and the emitter writes the fused string `"0.3696 nm"`. That is the same technique-against-shared
+divergence `PixelDimension`'s own description records for `schema:width`, and it is invisible here
+because STEM has no `profile/` composing the two. Note also that this example says `nm` while
+`exampledetail-P1.json` says `m` -- the two real values use DIFFERENT units, so the Data Type
+column's "(nm)" is not a safe source for the unit on this row. Tracked separately; do not
+"fix" it by dropping the unit.
 
 ## Attribution
 
