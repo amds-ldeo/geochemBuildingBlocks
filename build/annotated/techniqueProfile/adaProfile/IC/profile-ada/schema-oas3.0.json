@@ -291,7 +291,7 @@
         "itemIdentifier": "ogch.BaseSchema.adaProduct",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-19"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/adaProduct/schema.json",
       "x-schema-id": "https://w3id.org/adaJSONLD/schema/3.0",
@@ -432,7 +432,7 @@
         "itemIdentifier": "ogch.BaseSchema.geochemProduct",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-19"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemProduct/schema.yaml",
       "x-schema-id": "https://w3id.org/geochem/schema/geochemProduct/1.0",
@@ -683,7 +683,7 @@
         "itemIdentifier": "ogch.BaseSchema.files",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-19"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/files/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3771,7 +3771,7 @@
         "itemIdentifier": "ogch.BaseSchema.geochemBaseProfile",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-19"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/geochemBaseProfile/schema.yaml",
       "x-schema-id": "https://w3id.org/geochem/schema/geochemBaseProfile/1.0",
@@ -4581,7 +4581,7 @@
         "itemIdentifier": "ogch.BaseSchema.image",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-09"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/image/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4724,7 +4724,7 @@
         "itemIdentifier": "ogch.BaseSchema.imageMap",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-19"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/imageMap/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4911,7 +4911,7 @@
         "itemIdentifier": "ogch.BaseSchema.tabularData",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-19"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/tabularData/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -11802,7 +11802,17 @@
             "ada:pixelUnits",
             "ada:originLocation",
             "ada:coordDef"
-          ]
+          ],
+          "properties": {
+            "ada:pixelScaleX": {
+              "type": "number",
+              "x-jsonld-id": "https://ada.astromat.org/metadata/pixelScaleX"
+            },
+            "ada:pixelScaleY": {
+              "type": "number",
+              "x-jsonld-id": "https://ada.astromat.org/metadata/pixelScaleY"
+            }
+          }
         },
         {
           "title": "Reference to an external world file",
@@ -11814,7 +11824,7 @@
       "$defs": {
         "Scaling": {
           "title": "Pixel Scaling",
-          "description": "Pixel size and its units: the half of a spatial registration an UNREGISTERED image can state. Nothing is required, because an image may know its scale or not, and demanding one would make the property unusable on the images that do not -- which is exactly why the image block carried no spatialRegistration at all before this split, the only available shape having required an origin, a corner and a coordinate definition.",
+          "description": "Pixel size and its units: the half of a spatial registration an UNREGISTERED image can state. Nothing is required, because an image may know its scale or not, and demanding one would make the property unusable on the images that do not -- which is exactly why the image block carried no spatialRegistration at all before this split, the only available shape having required an origin, a corner and a coordinate definition.\nBOTH SCALES NOW ACCEPT A STRING, and that reaches further than the unregistered case this def was split out for: the root composes this def through allOf, so a FULL affine registration may also carry a fused value, where x_crs = ada:originX + ada:pixelScaleX * col + ... cannot be computed without parsing it first. The exposure is latent rather than live -- 0 examples in the corpus carry ada:originX -- and the guard, if one is wanted, belongs on the \"Inline affine transform\" branch of the root anyOf, not as a narrowing here.",
           "type": "object",
           "properties": {
             "ada:pixelUnits": {
@@ -11823,13 +11833,27 @@
               "x-jsonld-id": "https://ada.astromat.org/metadata/pixelUnits"
             },
             "ada:pixelScaleX": {
-              "type": "number",
-              "description": "CRS units per column step (world-file A).",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "CRS units per column step (world-file A).\nA STRING IS ACCEPTED because the TAPP emitter writes a unit-bearing numeric as one fused value -- \"0.3696 nm\", \"2.2766e-10 m\" -- and that is the pipeline's convention rather than a STEM anomaly: 709 such values across 41 properties in the generated examples. Widened 2026-12-20, gBB #362. The anyOf form deliberately matches what schema_path_emitter emits, so the shared declaration and the generated one are the SAME construct and not merely compatible ones -- which is the divergence that issue was raised about.\nPREFER THE NUMBER, with the unit in ada:pixelUnits. A fused string makes every consumer parse before it can compare, and the units genuinely vary per record -- the two real STEM values are in nm and in m, under a sidecar Data Type column that says \"(nm)\" -- so no reader may assume a unit, and nobody may take one from that column.",
               "x-jsonld-id": "https://ada.astromat.org/metadata/pixelScaleX"
             },
             "ada:pixelScaleY": {
-              "type": "number",
-              "description": "CRS units per row step (world-file E). A world file conventionally makes this NEGATIVE to encode the y-axis flip; here the sense is carried by ada:originLocation, so this is a magnitude.",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "CRS units per row step (world-file E). A world file conventionally makes this NEGATIVE to encode the y-axis flip; here the sense is carried by ada:originLocation, so this is a magnitude.\nAccepts a string for the reason given on ada:pixelScaleX. The two are one pair: widening X alone would leave the identical clash one sidecar row away, since nothing about the emitter treats the row axes differently.",
               "x-jsonld-id": "https://ada.astromat.org/metadata/pixelScaleY"
             }
           }
@@ -11842,7 +11866,7 @@
         "itemIdentifier": "ogch.BaseSchema.spatialRegistration",
         "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-10-10"
+        "dateOfLastChange": "2026-12-21"
       },
       "x-schema-source": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/annotated/BaseSchema/spatialRegistration/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -15359,7 +15383,7 @@
     "itemIdentifier": "ogch.techniqueProfile.adaProfile.IC.profile-ada",
     "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-20"
+    "dateOfLastChange": "2026-12-21"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }
