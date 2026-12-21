@@ -311,7 +311,7 @@ validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload", "schema:Collection"
       ],
       "schema:name": "adaICPMS-ALH84001-archive.zip",
       "schema:description": "Archive containing ICPMS data files and supplementary materials",
@@ -759,7 +759,8 @@ validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload",
+        "schema:Collection"
       ],
       "schema:name": "adaICPMS-ALH84001-archive.zip",
       "schema:description": "Archive containing ICPMS data files and supplementary materials",
@@ -966,7 +967,8 @@ ex:adaEPMAFull-example-001 a schema1:Dataset,
                 schema1:name "Researcher, John Q." ] ) ;
     schema1:dateModified "2026-01-15" ;
     schema1:description "Example Electron Microprobe Analysis (EPMA) product metadata demonstrating properties defined by the adaEPMAFull profile. Mock data for testing and validation." ;
-    schema1:distribution [ a schema1:DataDownload ;
+    schema1:distribution [ a schema1:Collection,
+                schema1:DataDownload ;
             schema1:contentUrl "https://astromat.org/downloads/adaicpms-example-001.zip" ;
             schema1:description "Archive containing ICPMS data files and supplementary materials" ;
             schema1:encodingFormat "application/zip" ;
@@ -1189,7 +1191,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.EPMA.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-19'
+  dateOfLastChange: '2026-12-20'
 
 ```
 

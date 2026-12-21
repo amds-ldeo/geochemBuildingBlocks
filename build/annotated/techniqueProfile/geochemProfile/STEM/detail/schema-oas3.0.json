@@ -16030,64 +16030,127 @@
           "title": "Analysis Events"
         },
         "schema:distribution": {
-          "type": "object",
-          "properties": {
-            "schema:hasPart": {
-              "type": "object",
-              "properties": {
-                "schema:width": {
-                  "description": "Image width in pixels.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema:hasPart": {
+                "type": "array",
+                "items": {
                   "type": "object",
-                  "properties": {
-                    "@type": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "contains": {
-                        "enum": [
-                          "schema:QuantitativeValue"
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "@type": {
+                            "contains": {
+                              "enum": [
+                                "ada:image"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "@type"
                         ]
                       },
-                      "minItems": 1
-                    },
-                    "schema:value": {
-                      "type": "integer"
-                    },
-                    "schema:unitText": {
-                      "type": "string"
+                      "then": {
+                        "properties": {
+                          "ada:spatialRegistration": {
+                            "type": "object",
+                            "properties": {
+                              "ada:pixelScaleX": {
+                                "description": "Physical size of one image pixel.",
+                                "anyOf": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "ada:pixelScaleX"
+                            ]
+                          },
+                          "schema:width": {
+                            "description": "Image width in pixels.",
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "enum": [
+                                    "schema:QuantitativeValue"
+                                  ]
+                                },
+                                "minItems": 1
+                              },
+                              "schema:value": {
+                                "type": "integer"
+                              },
+                              "schema:unitText": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "schema:height": {
+                            "description": "Image height in pixels.",
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "enum": [
+                                    "schema:QuantitativeValue"
+                                  ]
+                                },
+                                "minItems": 1
+                              },
+                              "schema:value": {
+                                "type": "integer"
+                              },
+                              "schema:unitText": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "schema:height",
+                          "schema:width"
+                        ]
+                      }
                     }
-                  }
+                  ]
                 },
-                "schema:height": {
-                  "description": "Image height in pixels.",
-                  "type": "object",
-                  "properties": {
-                    "@type": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
+                "allOf": [
+                  {
+                    "contains": {
+                      "properties": {
+                        "@type": {
+                          "contains": {
+                            "enum": [
+                              "ada:image"
+                            ]
+                          }
+                        }
                       },
-                      "contains": {
-                        "enum": [
-                          "schema:QuantitativeValue"
-                        ]
-                      },
-                      "minItems": 1
-                    },
-                    "schema:value": {
-                      "type": "integer"
-                    },
-                    "schema:unitText": {
-                      "type": "string"
+                      "required": [
+                        "@type"
+                      ]
                     }
                   }
-                }
-              },
-              "required": [
-                "schema:height",
-                "schema:width"
-              ]
+                ]
+              }
             }
           },
           "title": "Distributions"
@@ -16099,7 +16162,7 @@
     "itemIdentifier": "ogch.techniqueProfile.geochemProfile.STEM.detail",
     "register": "https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-18"
+    "dateOfLastChange": "2026-12-20"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

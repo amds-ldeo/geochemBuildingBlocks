@@ -321,7 +321,7 @@ Mock data for validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload", "schema:Collection"
       ],
       "schema:name": "adaIC-ALH84001-archive.zip",
       "schema:description": "Archive containing IC data files and supplementary materials",
@@ -772,7 +772,8 @@ Mock data for validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload",
+        "schema:Collection"
       ],
       "schema:name": "adaIC-ALH84001-archive.zip",
       "schema:description": "Archive containing IC data files and supplementary materials",
@@ -979,7 +980,8 @@ ex:adaIC-example-001 a schema1:Dataset,
                 schema1:name "Researcher, John Q." ] ) ;
     schema1:dateModified "2026-01-15" ;
     schema1:description "Example Ion Chromatography (IC) product metadata demonstrating all properties defined by the adaIC profile. Contains mock data for testing and validation." ;
-    schema1:distribution [ a schema1:DataDownload ;
+    schema1:distribution [ a schema1:Collection,
+                schema1:DataDownload ;
             schema1:contentUrl "https://astromat.org/downloads/adaic-example-001.zip" ;
             schema1:description "Archive containing IC data files and supplementary materials" ;
             schema1:encodingFormat "application/zip" ;
@@ -1193,7 +1195,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.adaProfile.IC.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-19'
+  dateOfLastChange: '2026-12-20'
 
 ```
 

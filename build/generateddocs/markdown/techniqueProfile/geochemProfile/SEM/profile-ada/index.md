@@ -345,7 +345,7 @@ Mock data for validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload", "schema:Collection"
       ],
       "schema:name": "adaSEMFull-ALH84001-archive.zip",
       "schema:description": "Archive containing SEM data files and supplementary materials",
@@ -783,7 +783,8 @@ Mock data for validation and testing.
   "schema:distribution": [
     {
       "@type": [
-        "schema:DataDownload"
+        "schema:DataDownload",
+        "schema:Collection"
       ],
       "schema:name": "adaSEMFull-ALH84001-archive.zip",
       "schema:description": "Archive containing SEM data files and supplementary materials",
@@ -979,7 +980,8 @@ ex:adaSEMFull-example-001 a schema1:Dataset,
                 schema1:name "Researcher, John Q." ] ) ;
     schema1:dateModified "2026-01-15" ;
     schema1:description "Example Scanning Electron Microscopy (SEM) product metadata demonstrating all properties defined by the adaSEMFull profile. Contains mock data for testing and validation." ;
-    schema1:distribution [ a schema1:DataDownload ;
+    schema1:distribution [ a schema1:Collection,
+                schema1:DataDownload ;
             schema1:contentUrl "https://astromat.org/downloads/adasem-example-001.zip" ;
             schema1:description "Archive containing SEM data files and supplementary materials" ;
             schema1:encodingFormat "application/zip" ;
@@ -1210,7 +1212,7 @@ x-bblocks-metadata:
   itemIdentifier: ogch.techniqueProfile.geochemProfile.SEM.profile-ada
   register: https://amds-ldeo.github.io/geochemBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-19'
+  dateOfLastChange: '2026-12-20'
 
 ```
 
