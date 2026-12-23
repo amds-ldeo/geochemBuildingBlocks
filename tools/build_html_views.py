@@ -239,6 +239,72 @@ PART_COLS = [("Name", lambda p: g(p, "schema:name")),
              ("Description", lambda p: g(p, "schema:description"))]
 
 
+def _var_ref(o, key):
+    """The represented variable's @id, however the reference is wrapped."""
+    v = o.get(key)
+    if isinstance(v, list):
+        v = v[0] if v else None
+    if isinstance(v, dict):
+        return v.get("@id", "")
+    return v if isinstance(v, str) else ""
+
+
+STRUCT_COLS = [("Column", lambda r: r[1].get("cdif:index", "")),
+               ("Name", lambda r: g(r[0], "schema:name")),
+               ("Unit", lambda r: g(r[0], "schema:unitText", "cdif:simpleUnitOfMeasure")),
+               ("Component type", lambda r: r[0].get("@type", "")),
+               ("Physical type", lambda r: g(r[1], "cdif:physicalDataType")),
+               ("Variable", lambda r: r[2])]
+
+
+def structure_block(part):
+    """The logical structure and the physical layout of ONE component, as a single table.
+
+    They are two views of the same columns -- cdif:hasDataStructureComponent says what a column
+    MEANS, cdif:hasPhysicalMapping says where it SITS and how it is encoded -- and they join on
+    the represented variable's @id. Two tables would leave the reader to do that join by eye.
+
+    Either half can arrive alone (across the 7888 ada2 records, 1251 parts carry a mapping and
+    1218 carry a structure), so neither is required to build the table; a row from a mapping with
+    no component beside it still describes a real column.
+    """
+    struct = first(part, "cdif:isStructuredBy")
+    comps = struct.get("cdif:hasDataStructureComponent") or []
+    maps = part.get("cdif:hasPhysicalMapping") or []
+    comps = [comps] if isinstance(comps, dict) else comps
+    maps = [maps] if isinstance(maps, dict) else maps
+    if not comps and not maps:
+        return ""
+
+    # One row per PHYSICAL column, because that is the authoritative column list and several
+    # mappings may legitimately share one logical component -- 149 of the 1251 structured parts
+    # do, one of them 21 mappings deep on a single variable. Joining the other way round, by
+    # looking a mapping up per component, collapses those into a single row and silently drops
+    # the rest of the columns.
+    by_comp = {}
+    for c in comps:
+        by_comp.setdefault(_var_ref(c, "cdif:isDefinedByRepresentedVariable"), c)
+    rows = [(by_comp.get(r, {}), m, r) for m in maps
+            for r in [_var_ref(m, "cdif:formatsInstanceVariable")]]
+    # A component no mapping formats still describes a real column.
+    formatted = {r for m in maps for r in [_var_ref(m, "cdif:formatsInstanceVariable")] if r}
+    rows += [(c, {}, r) for c in comps
+             for r in [_var_ref(c, "cdif:isDefinedByRepresentedVariable")] if r not in formatted]
+    # Order by physical position where one is stated, and keep the declared order otherwise.
+    rows.sort(key=lambda r: (0, r[1]["cdif:index"]) if isinstance(r[1].get("cdif:index"), int)
+              else (1, 0))
+
+    label = "Data structure"
+    kind = struct.get("@type")
+    if kind:
+        label += " <span class=\"count\">%s</span>" % esc(", ".join(
+            k.split(":")[-1] for k in (kind if isinstance(kind, list) else [kind])))
+    name = g(part, "schema:name")
+    if name:
+        label += " &mdash; %s" % esc(name)
+    return '<div class="group">%s</div>%s' % (label, table(rows, STRUCT_COLS))
+
+
 def provenance_panel(doc, tapp_href):
     """The analysis event, with the procedure promoted to the top: it is the question a reader
     most often arrives with, and the one link off this page."""
@@ -314,6 +380,9 @@ def build_page(doc, css, tapp_href=None, title=None):
                 if parts:
                     body += ('<div class="group">Components <span class="count">%d</span></div>%s'
                              % (len(parts), table(parts, PART_COLS)))
+                    # A part's structure and physical mapping are repeating structures of their
+                    # own, so they cannot ride in a PART_COLS cell; each gets its own table.
+                    body += "".join(structure_block(p) for p in parts)
             count = sum(len(d.get("schema:hasPart") or []) for d in dists)
         else:
             body = "".join(prop(k, doc[k]) for k in present)
