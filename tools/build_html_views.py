@@ -25,6 +25,8 @@ drop a field the record carries -- the failure mode that matters for a metadata 
     python tools/build_html_views.py <example.json> -o out.html
 """
 import argparse
+import collections
+import datetime
 import glob
 import html
 import json
@@ -239,6 +241,72 @@ PART_COLS = [("Name", lambda p: g(p, "schema:name")),
              ("Description", lambda p: g(p, "schema:description"))]
 
 
+def _var_ref(o, key):
+    """The represented variable's @id, however the reference is wrapped."""
+    v = o.get(key)
+    if isinstance(v, list):
+        v = v[0] if v else None
+    if isinstance(v, dict):
+        return v.get("@id", "")
+    return v if isinstance(v, str) else ""
+
+
+STRUCT_COLS = [("Column", lambda r: r[1].get("cdif:index", "")),
+               ("Name", lambda r: g(r[0], "schema:name")),
+               ("Unit", lambda r: g(r[0], "schema:unitText", "cdif:simpleUnitOfMeasure")),
+               ("Component type", lambda r: r[0].get("@type", "")),
+               ("Physical type", lambda r: g(r[1], "cdif:physicalDataType")),
+               ("Variable", lambda r: r[2])]
+
+
+def structure_block(part):
+    """The logical structure and the physical layout of ONE component, as a single table.
+
+    They are two views of the same columns -- cdif:hasDataStructureComponent says what a column
+    MEANS, cdif:hasPhysicalMapping says where it SITS and how it is encoded -- and they join on
+    the represented variable's @id. Two tables would leave the reader to do that join by eye.
+
+    Either half can arrive alone (across the 7888 ada2 records, 1251 parts carry a mapping and
+    1218 carry a structure), so neither is required to build the table; a row from a mapping with
+    no component beside it still describes a real column.
+    """
+    struct = first(part, "cdif:isStructuredBy")
+    comps = struct.get("cdif:hasDataStructureComponent") or []
+    maps = part.get("cdif:hasPhysicalMapping") or []
+    comps = [comps] if isinstance(comps, dict) else comps
+    maps = [maps] if isinstance(maps, dict) else maps
+    if not comps and not maps:
+        return ""
+
+    # One row per PHYSICAL column, because that is the authoritative column list and several
+    # mappings may legitimately share one logical component -- 149 of the 1251 structured parts
+    # do, one of them 21 mappings deep on a single variable. Joining the other way round, by
+    # looking a mapping up per component, collapses those into a single row and silently drops
+    # the rest of the columns.
+    by_comp = {}
+    for c in comps:
+        by_comp.setdefault(_var_ref(c, "cdif:isDefinedByRepresentedVariable"), c)
+    rows = [(by_comp.get(r, {}), m, r) for m in maps
+            for r in [_var_ref(m, "cdif:formatsInstanceVariable")]]
+    # A component no mapping formats still describes a real column.
+    formatted = {r for m in maps for r in [_var_ref(m, "cdif:formatsInstanceVariable")] if r}
+    rows += [(c, {}, r) for c in comps
+             for r in [_var_ref(c, "cdif:isDefinedByRepresentedVariable")] if r not in formatted]
+    # Order by physical position where one is stated, and keep the declared order otherwise.
+    rows.sort(key=lambda r: (0, r[1]["cdif:index"]) if isinstance(r[1].get("cdif:index"), int)
+              else (1, 0))
+
+    label = "Data structure"
+    kind = struct.get("@type")
+    if kind:
+        label += " <span class=\"count\">%s</span>" % esc(", ".join(
+            k.split(":")[-1] for k in (kind if isinstance(kind, list) else [kind])))
+    name = g(part, "schema:name")
+    if name:
+        label += " &mdash; %s" % esc(name)
+    return '<div class="group">%s</div>%s' % (label, table(rows, STRUCT_COLS))
+
+
 def provenance_panel(doc, tapp_href):
     """The analysis event, with the procedure promoted to the top: it is the question a reader
     most often arrives with, and the one link off this page."""
@@ -283,6 +351,145 @@ def badges(doc):
     return "".join(out)
 
 
+INDEX_PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%(heading)s</title>
+<style>%(css)s
+.n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--bg);cursor:pointer}
+.controls{display:flex;gap:.75rem;align-items:center;margin:1rem 0;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:16rem;padding:.4rem .6rem;border:1px solid var(--line);
+  border-radius:4px;background:var(--bg);color:var(--fg)}
+.facets{display:flex;gap:2.5rem;flex-wrap:wrap;margin:.5rem 0 0}
+.facets ul{list-style:none;padding:0;margin:.25rem 0;columns:2;font-size:.85rem}
+.facets h3{margin:.4rem 0 .2rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--muted)}
+</style></head><body><div class="wrap">
+<header class="banner"><h1>%(heading)s</h1><div class="ids">%(lede)s</div></header>
+<div class="controls">
+  <input type="search" id="q" placeholder="filter by identifier, title, technique or profile">
+  <label><input type="checkbox" id="only"> structured only</label>
+  <span class="ids" id="count"></span>
+</div>
+<div class="facets">%(facets)s</div>
+<p class="lead">Sorted widest-structure first. Click a heading to re-sort.</p>
+<div class="tablewrap"><table id="t"><thead><tr>
+<th>Record</th><th>Title</th><th>Technique</th><th>Profiles</th><th class="n">Parts</th>
+<th>Structure</th><th class="n">Columns</th></tr></thead>
+<tbody>%(rows)s</tbody></table></div>
+</div>
+<script>
+var t=document.getElementById('t'),q=document.getElementById('q'),
+    only=document.getElementById('only'),cnt=document.getElementById('count'),
+    all=[].slice.call(t.tBodies[0].rows);
+function apply(){var s=q.value.toLowerCase(),o=only.checked,n=0;
+  all.forEach(function(r){var ok=(!o||r.dataset.s==='1')&&
+      (!s||r.textContent.toLowerCase().indexOf(s)>-1);
+    r.style.display=ok?'':'none'; if(ok)n++;});
+  cnt.textContent=n+' of '+all.length+' shown';}
+q.addEventListener('input',apply); only.addEventListener('change',apply); apply();
+[].forEach.call(t.tHead.rows[0].cells,function(th,i){th.addEventListener('click',function(){
+  var num=th.classList.contains('n'),dir=th.dataset.d==='1'?-1:1;th.dataset.d=dir===1?'1':'';
+  all.sort(function(a,b){var x=a.cells[i].textContent.trim(),y=b.cells[i].textContent.trim();
+    return num?dir*((+x||0)-(+y||0)):dir*x.localeCompare(y);});
+  all.forEach(function(r){t.tBodies[0].appendChild(r);});});});
+</script></body></html>
+"""
+
+
+def _label(v):
+    """A short display string for a value that may be a string, a node, or a list of either."""
+    if isinstance(v, str):
+        return v
+    if isinstance(v, list):
+        return ", ".join(x for x in (_label(i) for i in v[:3]) if x)
+    if isinstance(v, dict):
+        for k in ("schema:name", "schema:value", "schema:termCode"):
+            if v.get(k):
+                return _label(v[k])
+        # Only an @id is a URI whose tail stands for the whole; splitting a value would turn
+        # the DOI 10.1594/IEDA/100410 into 100410.
+        if v.get("@id"):
+            return _label(v["@id"]).split("/")[-1]
+    return ""
+
+
+def index_row(page, doc):
+    """One index entry, taken from the document the page was built from.
+
+    Derived in the SAME pass that writes the pages, so the index cannot describe a corpus the
+    pages do not show -- a second read of the source could pick up a row written since.
+    """
+    kinds, cols, tables = set(), 0, 0
+    for d in doc.get("schema:distribution") or []:
+        for p in d.get("schema:hasPart") or []:
+            st = first(p, "cdif:isStructuredBy")
+            maps = p.get("cdif:hasPhysicalMapping") or []
+            maps = [maps] if isinstance(maps, dict) else maps
+            comps = st.get("cdif:hasDataStructureComponent") or []
+            comps = [comps] if isinstance(comps, dict) else comps
+            if not st and not maps:
+                continue
+            tables += 1
+            # The widest half: a part may carry either alone, and structure_block() renders a
+            # row per physical column where there is one.
+            cols += max(len(maps), len(comps))
+            for k in st.get("@type") or []:
+                kinds.add(k.split(":")[-1])
+    profs = sorted(u.rsplit("/", 1)[-1]
+                   for e in (first(doc, "schema:subjectOf").get("dcterms:conformsTo") or [])
+                   for u in [e.get("@id", "") if isinstance(e, dict) else str(e)]
+                   if "/geochem/" in u)
+    return {"page": page + ".html",
+            "id": _label(doc.get("schema:identifier")) or page[len("metadata_"):],
+            "title": (doc.get("schema:name") or "")[:140],
+            "tech": _label(doc.get("schema:measurementTechnique"))[:60],
+            "profs": profs,
+            "parts": sum(len(d.get("schema:hasPart") or [])
+                         for d in doc.get("schema:distribution") or []),
+            "kinds": ", ".join(sorted(kinds)), "cols": cols, "tables": tables}
+
+
+def write_index(dest, css, rows, source, origin):
+    """The landing page over the rendered record pages.
+
+    Without it a run leaves thousands of files whose only entry point is a filename, which is
+    why this is written by the same --all that produces them rather than left to a caller.
+    """
+    rows = sorted(rows, key=lambda r: (-r["cols"], r["id"]))
+    body = "".join(
+        '<tr data-s="%s"><td><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td>'
+        '<td class="n">%d</td><td>%s</td><td class="n">%s</td></tr>'
+        % ("1" if r["tables"] else "0", esc(r["page"]), esc(r["id"]), esc(r["title"]),
+           esc(r["tech"]), esc(" ".join(r["profs"])), r["parts"], esc(r["kinds"]),
+           r["cols"] or "")
+        for r in rows)
+
+    def facet(title, counter, n):
+        if not counter:
+            return ""
+        return ('<div><h3>%s</h3><ul>%s</ul></div>'
+                % (esc(title), "".join("<li><b>%d</b> %s</li>" % (v, esc(k))
+                                       for k, v in counter.most_common(n))))
+
+    kinds = collections.Counter(r["kinds"] or "(mapping only)" for r in rows if r["tables"])
+    profs = collections.Counter(p for r in rows for p in r["profs"])
+    n_struct = sum(1 for r in rows if r["tables"])
+    with open(dest, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(INDEX_PAGE % {
+            "css": css, "heading": "ADA records &mdash; rendered views",
+            "lede": "%d record(s) from %s, rendered %s by <code>tools/build_html_views.py "
+                    "--source %s --all</code>. %d carry a data structure or physical mapping."
+                    % (len(rows), esc(origin), datetime.date.today().isoformat(),
+                       esc(source), n_struct),
+            "facets": facet("Structure kind", kinds, 20) + facet("Profile", profs, 12),
+            "rows": body})
+    return len(rows), n_struct
+
+
 def build_page(doc, css, tapp_href=None, title=None):
     name = doc.get("schema:name") or doc.get("@id") or "ADA record"
     did = doc.get("@id", "")
@@ -314,6 +521,9 @@ def build_page(doc, css, tapp_href=None, title=None):
                 if parts:
                     body += ('<div class="group">Components <span class="count">%d</span></div>%s'
                              % (len(parts), table(parts, PART_COLS)))
+                    # A part's structure and physical mapping are repeating structures of their
+                    # own, so they cannot ride in a PART_COLS cell; each gets its own table.
+                    body += "".join(structure_block(p) for p in parts)
             count = sum(len(d.get("schema:hasPart") or []) for d in dists)
         else:
             body = "".join(prop(k, doc[k]) for k in present)
@@ -672,6 +882,7 @@ def main():
         records = _from_files()
 
     n = nolink = 0
+    index = []
     for name, doc in records:
         ref = tapp_ref(doc)
         href = tapp_page_name(ref.get("@id")) if (ref and is_ref(ref)) else None
@@ -680,6 +891,7 @@ def main():
         dest = a.out if (a.out and not a.all) else os.path.join(a.outdir, name + ".html")
         with open(dest, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(build_page(doc, css, tapp_href=href))
+        index.append(index_row(name, doc))
         n += 1
         if not a.all:
             print("wrote %s" % dest)
@@ -698,9 +910,17 @@ def main():
                 fh.write(build_tapp_page(doc, css))
             nt += 1
 
+    ni = ns = 0
+    if a.all:
+        origin = ("public.json_table in %s" % (os.environ.get("ADA_NAME") or "ada2")
+                  if a.source == "ada2" else "the profile examples in _sources")
+        ni, ns = write_index(os.path.join(a.outdir, "index.html"), css, index, a.source, origin)
+
     if a.all:
         print("source=%s: wrote %d record page(s)%s to %s"
               % (a.source, n, (" and %d TAPP page(s)" % nt) if nt else "", a.outdir))
+        print("  index.html lists %d record(s), %d of them carrying a data structure or "
+              "physical mapping." % (ni, ns))
         if nolink:
             print("  %d record(s) name no procedure -- no schema:actionProcess reference or "
                   "schema:isBasedOn, and no superseded prov:used TAPP link, so those pages "
