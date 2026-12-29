@@ -265,7 +265,7 @@ def _live_labels():
             item = bt.norm(r[0]) if r else ""
             if item and not re.match(r"^\d+\.\s", item):
                 labels.setdefault(key(item), item)
-    for f in glob.glob(os.path.join("docs", "modules", "Module_*.schemapaths.csv")):
+    for f in glob.glob(os.path.join(ROOT, "docs", "modules", "Module_*.schemapaths.csv")):
         for r in csv.DictReader(io.open(f, encoding="utf-8-sig")):
             item = (r.get("Metadata Item") or "").strip()
             if item:
