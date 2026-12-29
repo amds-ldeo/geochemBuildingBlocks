@@ -104,6 +104,7 @@ artifact.
 | [PROPOSAL_2026-10-31_keyed_value_templates.md](PROPOSAL_2026-10-31_keyed_value_templates.md) | **DRAFT, nothing implemented** — five keyed-value templates (`standardTemplate` and `reportedPropertyTemplate` are new; 54 rows sit under target species today because neither exists). Companion to `amds-ldeo/tapp#22`. Extends the landed `PROPOSAL-monitoredSpecies.md` |
 | [empa-to-epma-rename.md](empa-to-epma-rename.md) | the EMPA → EPMA rename, its scope and what is still outstanding |
 | [upstream-requests.md](upstream-requests.md) | table problems that belong to `amds-ldeo/tapp`, not here |
+| [VARIABLE_SIMILARITY.md](VARIABLE_SIMILARITY.md) | **PROTOTYPE, report-only** — ranking registry labels that may be one concept under two names, how to run it, and how it relates to CDIF4EOSC's `cdif-repository-integrator` |
 | `TierImplementationPatterns.xlsx` | the canonical Protocol × Analysis tier matrix |
 
 Moved out of `CLAUDE.md` on 2026-10-25. These record measurements, decisions and history; `CLAUDE.md` keeps a short summary of each and says when to read it:
