@@ -69,6 +69,16 @@ the variable "wt% element [Fe]", in the "wt% element" set. An isotope ratio is a
 The quantity kind sits on the represented variable and NOT in `iop:hasProperty`. That is
 deliberate: see "Relationship to I-ADOPT" below.
 
+**IRI tokens are abbreviated from an authored table, not derived from the label.** A token
+spelled out from the label is too long to read
+(`1-sigma-error-of-X-ion-intensity-in-A-measured-on-Faraday-Cup`), so the tool's `ABBREV` table
+holds one short token per property label (`1s-err-ion-inten-A-Faraday`). A variable's token is
+that token with the species put where the table marks `{X}`, or appended where it marks none:
+`Isot-Rat` and `128Xe/132Xe` give `Isot-Rat-128Xe-over-132Xe`. A represented variable adds a unit
+token (`wt-pct-elem-Fe-wt-pct`). A property label that is NOT in the table falls back to its
+spelled-out label and is counted in the report, so add a row when that count is not zero. Tokens
+are asserted unique.
+
 ## How to run them
 
 The first tool needs `psycopg2` (`pip install -r requirements-db.txt`) and connects with

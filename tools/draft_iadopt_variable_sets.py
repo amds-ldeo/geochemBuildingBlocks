@@ -34,6 +34,16 @@ WHAT THIS DOES NOT DECIDE, and a reader should not take from the output:
   * A member with NO species (`Total wt%`) has no object of interest, so it cannot be an
     iop:Variable. It is left out and counted.
 
+IRI TOKENS ARE ABBREVIATED, NOT DERIVED. A token spelled out from the label is too long to read
+(`1-sigma-error-of-X-ion-intensity-in-A-measured-on-Faraday-Cup`), and shortening one well takes
+judgement a rule does not have -- `measurement of {species} isotope in counts` reads best as
+`counts-X-isot`, reordered. So `ABBREV` holds one AUTHORED token per property label, and a
+variable's token is that token with the species put where `{X}` stands, or appended where the
+token has no `{X}`: `Isot-Rat` + `128Xe/132Xe` is `Isot-Rat-128Xe-over-132Xe`. A property whose
+label is not in the table falls back to its spelled-out label and is REPORTED, so a new property
+in the records shows up as a count to act on rather than as a silently long IRI. Tokens are
+asserted unique.
+
 UNITS. `UNITS` maps the unit TEXT the records carry to a QUDT unit and quantity kind. A quantity
 kind is given only where the text itself states it (`wt%` says mass) or QUDT offers one for the
 unit; `ppm` and `percent` get DimensionlessRatio, which is true and uninformative, because the
@@ -46,7 +56,6 @@ Usage:
 """
 import argparse
 import collections
-import hashlib
 import io
 import json
 import os
@@ -78,30 +87,104 @@ UNITS = {
     "dimensionless": ("UNITLESS", None),
 }
 
-_TRANSLIT = {u"\u00b5": "mu", u"\u03bc": "mu", u"\u03b5": "epsilon", u"\u03b4": "delta",
-             "%": "-pct", "/": "-per-"}
+# unit text -> the token it contributes to a represented variable's IRI
+UNIT_TOKENS = {
+    "wt%": "wt-pct", "mass%": "mass-pct", "mole%": "mole-pct", "at%": "at-pct",
+    "norm%": "norm-pct", "error%": "err-pct", "percent": "pct", "counts/second": "cps",
+    "counts/second/nanoAmp": "cps-per-nA", "seconds": "s", "millimeters": "mm",
+    "dimensionless": "dimless", "epsilon": "eps", "integer": "int",
+}
+
+# property label, exactly as the draft carries it -> AUTHORED token. `{X}` marks where the
+# species goes in a variable's token; a token without it has the species appended.
+ABBREV = {
+    "1 sigma error of {species} ion intensity in A measured on Faraday Cup": "1s-err-ion-inten-A-Faraday",
+    "1 sigma error of {species} ion intensity in cps measured on Counter": "1s-err-ion-inten-cps-Counter",
+    "1 sigma total error of {species} concentration in 10-8 cm3/g measured on Counter": "1s-tot-err-conc-cm3g-Counter",
+    "1 sigma total error of {species} ratio measured on Counter": "1s-tot-err-rat-Counter",
+    "1-sigma uncertainty in {species} activity": "1s-unc-activ",
+    "1-sigma uncertainty in {species} concentration": "1s-unc-conc",
+    u"2 standard deviations of the mean on \u03b5{species} based on all individual analyses": "2sd-mean-eps{X}",
+    u"2 standard errors of the mean on \u03b5{species} based on all individual analyses": "2se-mean-eps{X}",
+    "Absorption correction": "abs-corr",
+    "Abundance of {species} in wt%": "abund-in-wt-pct",
+    "Aliquot number used for ICP {species} measurement": "aliq-num-ICP",
+    "Atomic number correction": "Z-corr",
+    "Average {species} current of the sample during the run (in nano-Ampere)": "avg-curr-nA",
+    "Average {species} signal intensity": "avg-sig-inten",
+    "Background x-ray count rate": "bkg-xray-cps",
+    "calculated concentraions of {species} in ppm": "calc-conc-ppm",
+    "cation": "cation",
+    "detection limit": "det-lim",
+    "Detection limit (3 sigma)": "det-lim-3s",
+    "Error on Isotope Ratio {species} (1 sigma)": "1s-err-Isot-Rat",
+    "error%": "err-pct",
+    "Flouresence correction": "fluor-corr",
+    "fraction of {species} blank over {species} sample": "blank-over-sam",
+    "Give the {species} count rates": "count-rate",
+    "instrament calculated error (RSD) for {species}": "calc-err-RSD",
+    "Isotope Ratio {species}": "Isot-Rat",
+    "L-value": "L-value",
+    "mass% element": "mass-pct-elem",
+    "mass% oxide": "mass-pct-oxide",
+    "Maximum {species} current of the sample during the run (in nano-Ampere)": "max-curr-nA",
+    "Measured {species} ion signal, in counts per second (cps)": "ion-sig-cps",
+    "measurement of {species} isotope in counts": "counts-{X}-isot",
+    "Minimum {species} current of the sample during the run (in nano-Ampere)": "min-curr-nA",
+    "mole%": "mole-pct",
+    "norm%": "norm-pct",
+    "norm% oxide": "norm-pct-oxide",
+    "Peak counting time": "peak-count-time",
+    "Peak x-ray count rate": "peak-xray-cps",
+    "ratio of {species}": "rat",
+    "raw k-ratio": "raw-k-rat",
+    "raw {species} data measured in KED mode": "raw-KED",
+    "standard deviation (3 sigma)": "sd-3s",
+    "The 2 standard error uncertainty on the {species} mass bias corr ratio": "2se-mass-bias-corr-rat",
+    u"The 2 standard error uncertainty on the \u00b5{species} ratio": "2se-mu{X}",
+    u"The mean \u03b5{species} value based on all individual analyses": "mean-eps{X}",
+    "Uncertainty of the {species} ion signal, in counts per second (cps)": "unc-ion-sig-cps",
+    "unknown k-ratio": "unk-k-rat",
+    "wt% element": "wt-pct-elem",
+    "wt% oxide": "wt-pct-oxide",
+    "x-ray count rate per nA": "xray-cps-per-nA",
+    "{species}": "{X}",
+    "{species} abundance as normalised molar abundance": "abund-norm-molar",
+    "{species} abundance as oxide weight percent": "abund-oxide-wt-pct",
+    "{species} abundance as weight percent": "abund-wt-pct",
+    "{species} abundance, in mol": "abund-mol",
+    "{species} concentration in 10-8 cm3/g measured on Counter": "conc-cm3g-Counter",
+    "{species} concentration in aliquot measured by ICP": "conc-aliq-ICP",
+    "{species} concentration of sample": "conc-sam",
+    "{species} ion intensity in A measured on Faraday Cup": "ion-inten-A-Faraday",
+    "{species} ion intensity in cps measured on Counter": "ion-inten-cps-Counter",
+    "{species} ratio corrected for interferences and mass bias": "rat-mass-bias-corr",
+    "{species} ratio measured on Counter": "rat-Counter",
+    "{species} ratio, normalized to 49Ti/47Ti corrected for background, mass bias and interferences": "rat-norm-49Ti-47Ti",
+    "{species} signal": "sig",
+    "{species} signal ratio": "sig-rat",
+    "{species} wt.%": "wt-pct",
+    u"\u00b5{species}, {species} normalised to Jndi-1 standard": "mu{X}-norm-Jndi1",
+    u"\u00b5{species}, {species} normalised to NIST SRM 3147a": "mu{X}-norm-NIST-SRM3147a",
+    u"\u03b5{species}, 49Ti/47Ti normalized, \u03b5-values using bracketing method": "eps{X}-bracket",
+}
+
+_TRANSLIT = {u"\u00b5": "mu", u"\u03bc": "mu", u"\u03b5": "eps", u"\u03b4": "delta", "%": "-pct"}
 _KIND_CLASS = {"element": "Element", "compound": "Compound", "isotope": "Isotope",
                "isotope ratio": "IsotopeRatio", "labelled": "LabelledSpecies"}
 
 
-def slug(text):
-    """An ASCII path segment. Stable, so the same label always yields the same IRI."""
+def slug(text, slash="-per-"):
+    """An ASCII path segment, spelled out. The fallback where no token was authored."""
     for a, b in _TRANSLIT.items():
         text = text.replace(a, b)
-    return re.sub(r"[^A-Za-z0-9]+", "-", text.replace("{species}", "X")).strip("-") or "x"
+    return re.sub(r"[^A-Za-z0-9]+", "-", text.replace("/", slash)).strip("-") or "x"
 
 
-def _unique(labels):
-    """label -> slug, a short hash appended to every slug two labels share."""
-    by = collections.defaultdict(list)
-    for lab in sorted(set(labels)):
-        by[slug(lab)].append(lab)
-    out = {}
-    for s, labs in by.items():
-        for lab in labs:
-            out[lab] = s if len(labs) == 1 else "%s-%s" % (
-                s, hashlib.sha1(lab.encode("utf-8")).hexdigest()[:6])
-    return out
+def _distinct(tokens, what):
+    seen = collections.Counter(tokens)
+    twice = sorted(t for t, c in seen.items() if c > 1)
+    assert not twice, "two %s share a token: %s" % (what, twice[:5])
 
 
 def _lit(s):
@@ -117,12 +200,9 @@ def model(draft):
     no_species = [v for v in members if not v["species"]]
     members = [v for v in members if v["species"]]
 
-    # The label alone names the property; the two ways a property is identified are told apart
-    # only where one label arrives by both.
-    twice = {lab for lab, c in collections.Counter(k[0] for k in keys).items() if c > 1}
-    pname = {k: "%s by %s" % k if k[0] in twice else k[0] for k in keys}
-    by_slug = _unique(pname.values())
-    pslug = {k: by_slug[pname[k]] for k in keys}
+    abbr = {k: ABBREV.get(k[0]) or slug(k[0].replace("{species}", "")) for k in keys}
+    pslug = {k: a.replace("{X}", "X") for k, a in abbr.items()}
+    _distinct(pslug.values(), "properties")
     species = {}
     for v in members:
         species.setdefault(v["species"], v["speciesKind"])
@@ -130,7 +210,8 @@ def model(draft):
         if kind == "isotope ratio":
             for part in sp.split("/"):
                 species.setdefault(part, "isotope")
-    sslug = _unique(species)
+    sslug = {sp: slug(sp, "-over-") for sp in species}
+    _distinct(sslug.values(), "species")
 
     out_sets = []
     variables, represented = {}, []
@@ -139,15 +220,20 @@ def model(draft):
         mine = [v for v in members
                 if (v["property"], v["propertyIdentifiedBy"]) == (p["property"], p["identifiedBy"])]
         for v in mine:
-            vid = "variable/%s/%s" % (ps, sslug[v["species"]])
+            token = abbr[(p["property"], p["identifiedBy"])]
+            token = (token.replace("{X}", sslug[v["species"]]) if "{X}" in token
+                     else "%s-%s" % (token, sslug[v["species"]]))
+            vid = "variable/" + token
             label = (p["property"].replace("{species}", v["species"])
                      if "{species}" in p["property"] else "%s [%s]" % (p["property"], v["species"]))
             var = variables.setdefault(vid, {"id": vid, "label": label, "property": ps,
                                              "species": v["species"], "set": ps})
+            assert (var["property"], var["species"]) == (ps, v["species"]), \
+                "two variables share the token %s" % token
             unit, kind = UNITS.get(v["unit"], (None, None))
             represented.append({
-                "id": "representedVariable/%s/%s%s" % (
-                    ps, sslug[v["species"]], "/" + slug(v["unit"]) if v["unit"] else ""),
+                "id": "representedVariable/%s%s" % (
+                    token, "-" + (UNIT_TOKENS.get(v["unit"]) or slug(v["unit"])) if v["unit"] else ""),
                 "variable": var["id"], "label": v["names"][0], "names": v["names"][1:],
                 "unitText": v["unit"], "unit": unit, "kind": kind,
                 "instances": v["instances"], "records": v["records"]})
@@ -158,11 +244,11 @@ def model(draft):
                          "species": sorted({v["species"] for v in mine}),
                          "instances": sum(v["instances"] for v in mine),
                          "records": p["records"]})
-    ids = [r["id"] for r in represented]
-    assert len(ids) == len(set(ids)), "two represented variables share an IRI"
+    _distinct([r["id"] for r in represented], "represented variables")
     return {"sets": out_sets, "variables": sorted(variables.values(), key=lambda v: v["id"]),
             "represented": sorted(represented, key=lambda r: r["id"]),
-            "species": species, "sslug": sslug, "no_species": no_species}
+            "species": species, "sslug": sslug, "no_species": no_species,
+            "unabbreviated": sorted(k[0] for k in keys if k[0] not in ABBREV)}
 
 
 def turtle(m):
@@ -282,6 +368,8 @@ def main():
             unmapped[r["unitText"]] += 1
     print("unit texts with no QUDT unit: " + ", ".join(
         "%s (%d)" % kv for kv in sorted(unmapped.items(), key=lambda kv: (-kv[1], kv[0]))))
+    print("properties with no authored token (spelled out instead): %d%s" % (
+        len(m["unabbreviated"]), "".join("\n    " + lab for lab in m["unabbreviated"])))
     print("members left out, no species (no object of interest): %d candidates, %d instances" % (
         len(m["no_species"]), sum(v["instances"] for v in m["no_species"])))
     if a.out:
