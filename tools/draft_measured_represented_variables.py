@@ -4,7 +4,7 @@
 Report-only, and a TRIAL of a modelling, not a registry. Reads the draft that
 `draft_measured_variable_registry.py --out` writes and emits Turtle. NOTHING consumes its output,
 it is not a stage of `regenerate.py`, and no workflow runs it. Every IRI it writes sits under
-`https://ada.astromat.org/metadata/draft/` and is minted nowhere.
+`https://w3id.org/geochem/variable/` and is minted nowhere.
 
 THE MODEL. A variable is three things, and CDIF's `cdifRepresentedVariable` building block
 already has a slot for each, plus two for the representation:
@@ -94,7 +94,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFT = os.path.join(ROOT, "docs", "measured_variable_registry_draft.json")
-BASE = "https://ada.astromat.org/metadata/draft/"
+# The base draft_variable_registry.py uses for the procedure parameters, so the two lists share
+# one namespace and ONE pair of unit-type nodes (`unitType/analysis`, `unitType/material`).
+BASE = "https://w3id.org/geochem/variable/"
 MIN_SPECIES = 3
 
 _U, _K = "http://qudt.org/vocab/unit/", "http://qudt.org/vocab/quantitykind/"
@@ -528,17 +530,25 @@ def turtle(m):
 
     w.append("# ---- properties: a family where %d or more species share one, then its members ----\n"
              % MIN_SPECIES)
-    block("properties", [("a", "skos:ConceptScheme"),
+    # Not `properties`: under the shared base that is the scheme of the procedure parameters.
+    block("measuredProperties", [("a", "skos:ConceptScheme"),
                          ("skos:prefLabel", _lit("ADA measured properties (draft)"))])
+
+    def labelled(label):
+        # As draft_variable_registry.py writes its properties: the preferred label again for a
+        # reader that looks for rdfs:label and not SKOS, and an EMPTY note, a slot for content
+        # a person adds later. Nothing fills it here.
+        return [("rdfs:label", _lit(label)), ("skos:note", '""')]
+
     for f in m["families"]:
         block("propertyFamily/" + f["token"], [
-            ("a", "skos:Concept"), ("skos:inScheme", "<properties>"),
-            ("skos:prefLabel", _lit(f["label"]))] + [
+            ("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
+            ("skos:prefLabel", _lit(f["label"]))] + labelled(f["label"]) + [
             ("skos:altLabel", _lit(t)) for t in f["templates"] if t != f["label"]] + [
             ("draft:instances", str(f["instances"])), ("draft:records", str(f["records"]))])
     for p in m["properties"]:
-        pairs = [("a", "skos:Concept"), ("skos:inScheme", "<properties>"),
-                 ("skos:prefLabel", _lit(p["label"]))]
+        pairs = [("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
+                 ("skos:prefLabel", _lit(p["label"]))] + labelled(p["label"])
         if p["family"]:
             pairs.append(("skos:broader", "<propertyFamily/%s>" % p["family"]))
         if p["speciesKind"] == "isotope ratio":

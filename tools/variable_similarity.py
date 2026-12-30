@@ -38,6 +38,11 @@ Usage:
     python tools/variable_similarity.py --measured docs/measured_variable_registry_draft.json \
         --vectors <vectors.npz> --min-def 2 --min-name 2 --out <file.sssom.tsv>
 
+    # the measured properties AGAINST the procedure-parameter properties: one of each per pair
+    python tools/variable_similarity.py --measured docs/measured_variable_registry_draft.json \
+        --cross docs/variable_registry_draft.json --vectors <vectors.npz> \
+        --min-def 2 --min-name 2 --out <file.sssom.tsv>
+
 Needs numpy, which requirements.txt does not pin because nothing gated uses it.
 """
 import argparse
@@ -118,7 +123,9 @@ def load_measured_nodes(path):
         label = prop["property"]
         # One label can be two entries, one taken from a description and one from a column
         # name (10 labels today), so the source is part of the identity.
-        nid = base = "adadraft:property/%s/%s" % (prop["identifiedBy"], dmrv.slug(label))
+        # `measuredProperty/`, not `property/`: these 856 labels are not the nodes the Turtle
+        # tool writes (it writes one property per label AND species), so they must not look it.
+        nid = base = "gv:measuredProperty/%s/%s" % (prop["identifiedBy"], dmrv.slug(label))
         # Five labels differ from another ONLY in punctuation (`Temperature of instrument` and
         # `Temperature of instrument.`), which the slug drops. They stay separate nodes, with a
         # numbered id, so that the pass reports each as the pair it is.
@@ -138,6 +145,40 @@ def load_measured_nodes(path):
             "tapps": prop["recordIds"],
             "retired": False,
         })
+    return nodes
+
+
+BASE = "https://w3id.org/geochem/variable/"     # `gv:` in the ids
+
+
+def load_parameter_nodes(path):
+    """One node per PROPERTY of the procedure-parameter draft, for --cross.
+
+    Read from `docs/variable_registry_draft.json`, so the ids are the ones that draft mints
+    and a split label (`Accelerating Voltage`) is the two properties it was decided to be.
+    load_nodes() reads the registries instead and carries the superseded `ada:variable/` ids.
+    """
+    doc = json.load(io.open(path, encoding="utf-8"))
+    techs = collections.defaultdict(set)
+    for n in doc["@graph"]:
+        if "cdi:RepresentedVariable" in n.get("@type", []):
+            for c in n["cdif:usesConcept"]:
+                techs[c["@id"]].update(u["technique"] for u in n["usages"])
+    nodes = []
+    for n in doc["@graph"]:
+        if "skos:Concept" not in n.get("@type", []):
+            continue
+        if "skos:definition" in n:
+            defs = [n["skos:definition"]]
+        elif "definitionVariants" in n:
+            defs = [v["definition"] for v in n["definitionVariants"]]
+        else:
+            defs = sorted(n.get("definitionBySide", {}).values())
+        name = n["skos:prefLabel"]
+        if n.get("skos:altLabel"):
+            name += " (%s)" % n["skos:altLabel"]
+        nodes.append({"id": "gv:" + n["@id"][len(BASE):], "name": name, "definitions": defs,
+                      "tapps": sorted(techs[n["@id"]]), "retired": False})
     return nodes
 
 
@@ -183,8 +224,15 @@ def load_vectors(path, nodes):
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
-def find_pairs(nodes, vectors, min_def, min_name, min_emb, mutual_k):
+def find_pairs(nodes, vectors, min_def, min_name, min_emb, mutual_k, cross=False):
+    """`cross`: keep only a pair with one node from each list (`node["list"]`), and rank each
+    node's neighbours WITHIN THE OTHER LIST. Ranked over everything, a node's nearest three are
+    its own list's near-duplicates and no cross-list pair is ever mutual."""
     n = len(nodes)
+    other = np.ones((n, n), dtype=bool)
+    if cross:
+        lists = np.array([x["list"] for x in nodes])
+        other = lists[:, None] != lists[None, :]
     name_sim = _tfidf([_chargrams(x["name"]) for x in nodes])
     name_sim = name_sim @ name_sim.T
     lex_sim = _tfidf([_words(" ".join(x["definitions"])) for x in nodes])
@@ -195,13 +243,15 @@ def find_pairs(nodes, vectors, min_def, min_name, min_emb, mutual_k):
         # rank[i, j] = position of j among i's neighbours. An ABSOLUTE cosine threshold does not
         # work on these vectors: the scores are compressed (the median pair is ~0.69) and a few
         # generic definitions sit near everything. Mutual rank is robust to both.
-        order = np.argsort(-(emb_sim - 2 * np.eye(n)), axis=1)
+        order = np.argsort(-np.where(other, emb_sim - 2 * np.eye(n), -2.0), axis=1)
         rank = np.empty_like(order)
         rank[np.arange(n)[:, None], order] = np.arange(n)[None, :]
 
     pairs = []
     for i in range(n):
         for j in range(i + 1, n):
+            if not other[i, j]:
+                continue
             ls, ns = float(lex_sim[i, j]), float(name_sim[i, j])
             why = []
             if ls >= min_def:
@@ -228,23 +278,28 @@ def review_group(nodes, p):
     return 0 if p["co"] == 0 else 2
 
 
-def write_sssom(path, nodes, pairs, key, measure, measured=False):
+def write_sssom(path, nodes, pairs, key, measure, mode="registry"):
+    measured = mode != "registry"
     with io.open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("# curie_map:\n")
         if measured:
-            f.write("#   adadraft: https://ada.astromat.org/metadata/draft/\n")
+            f.write("#   gv: %s\n" % BASE)
         else:
             f.write("#   ada: https://ada.astromat.org/metadata/\n")
         f.write("#   skos: http://www.w3.org/2004/02/skos/core#\n")
         f.write("#   semapv: https://w3id.org/semapv/vocab/\n")
         f.write("# mapping_set_title: Candidate same-concept pairs among %s\n"
-                % ("properties of ADA measured variables" if measured
-                   else "gBB logical variables"))
+                % ({"measured": "properties of ADA measured variables",
+                    "cross": "ADA measured properties (subject) and procedure-parameter "
+                             "properties (object)"}.get(mode, "gBB logical variables")))
         f.write("# mapping_set_description: MACHINE-PREDICTED CANDIDATES FOR REVIEW. "
                 "Every row is skos:relatedMatch; a score ranks, it does not assert "
                 "equivalence. Subject and object ids are %s and are not minted anywhere.\n"
-                % ("built from the property labels of tools/draft_measured_variable_registry.py"
-                   if measured else "the PROPOSED ids of tools/draft_variable_registry.py"))
+                % ({"measured": "built from the property labels of "
+                                "tools/draft_measured_variable_registry.py",
+                    "cross": "built from the measured property labels (subject) and taken "
+                             "from docs/variable_registry_draft.json (object)"}.get(
+                       mode, "the PROPOSED ids of tools/draft_variable_registry.py")))
         # No mapping_date: the file is a function of the registries and the vectors, not of when
         # it was written, so two runs over the same inputs are byte-identical.
         f.write("# mapping_tool: tools/variable_similarity.py (%s)\n" % measure)
@@ -255,8 +310,9 @@ def write_sssom(path, nodes, pairs, key, measure, measured=False):
                 " and ".join(p["why"]), p["lex"], p["name"])
             if p["mrank"] is not None:
                 note += "; each is within the other's %d nearest" % p["mrank"]
-            note += "; %s carrying both %d of %d" % (
-                "records" if measured else "techniques", p["co"], p["union"])
+            if mode != "cross":     # the two lists share no context to count
+                note += "; %s carrying both %d of %d" % (
+                    "records" if measured else "techniques", p["co"], p["union"])
             for z in (x, y):
                 if z["retired"]:
                     note += "; '%s' is carried by no current workbook" % z["name"]
@@ -272,6 +328,10 @@ def main():
     ap.add_argument("--measured", metavar="DRAFT.json",
                     help="take the nodes from the measured-variable draft's properties "
                          "(docs/measured_variable_registry_draft.json) instead of the registries")
+    ap.add_argument("--cross", metavar="PARAMETERS.json",
+                    help="with --measured: compare the measured properties AGAINST the "
+                         "procedure-parameter properties (docs/variable_registry_draft.json) "
+                         "and keep only pairs with one of each")
     ap.add_argument("--out", help="write the candidates as an SSSOM TSV")
     ap.add_argument("--dump-texts", help="write [{id, text}] for embed_variable_texts.py")
     ap.add_argument("--vectors", help="the .npz embed_variable_texts.py wrote")
@@ -286,28 +346,43 @@ def main():
                     help="each label must be within the other's K nearest (default 3)")
     a = ap.parse_args()
 
+    if a.cross and not a.measured:
+        ap.error("--cross needs --measured")
     nodes = load_measured_nodes(a.measured) if a.measured else load_nodes()
+    for x in nodes:
+        x["list"] = "measured"
+    if a.cross:
+        nodes += [dict(x, list="parameter") for x in load_parameter_nodes(a.cross)]
+    mode = "cross" if a.cross else "measured" if a.measured else "registry"
     n = len(nodes)
     if a.dump_texts:
         with io.open(a.dump_texts, "w", encoding="utf-8") as f:
             json.dump([{"id": x["id"], "text": node_text(x)} for x in nodes], f, indent=1)
 
     vectors = load_vectors(a.vectors, nodes) if a.vectors else None
-    pairs, emb_sim = find_pairs(nodes, vectors, a.min_def, a.min_name, a.min_emb, a.mutual_k)
+    pairs, emb_sim = find_pairs(nodes, vectors, a.min_def, a.min_name, a.min_emb, a.mutual_k,
+                                bool(a.cross))
     key = "lex" if vectors is None else "emb"
-    said = "label + column names + units" if a.measured else "name + definition"
+    said = {"measured": "label + column names + units", "registry": "name + definition",
+            "cross": "label + column names + units against name + definition"}[mode]
     measure = ("TF-IDF cosine over definition words and bigrams" if vectors is None
                else "embedding cosine, nomic-embed-text-v1.5 over " + said)
     pairs.sort(key=lambda p: (review_group(nodes, p), -p[key], -p["name"]))
 
     print("nodes %d (retired %d); score: %s" % (n, sum(x["retired"] for x in nodes), measure))
+    if a.cross:
+        nm = sum(x["list"] == "measured" for x in nodes)
+        print("measured %d x parameter %d = %d cross-list pairs" % (nm, n - nm, nm * (n - nm)))
     c = collections.Counter(review_group(nodes, p) for p in pairs)
     print("pairs kept %d of %d: never together %d, retired %d, together %d" %
           (len(pairs), n * (n - 1) // 2, c[0], c[1], c[2]))
     print("flagged by:", dict(collections.Counter("+".join(p["why"]) for p in pairs)))
     if emb_sim is not None:
         print("embedding cosine quantiles p50 %.3f p90 %.3f p99 %.3f p99.9 %.3f" %
-              tuple(np.quantile(emb_sim[np.triu_indices(n, 1)], [.5, .9, .99, .999])))
+              tuple(np.quantile(
+                  emb_sim[np.array([x["list"] == "measured" for x in nodes])][
+                      :, np.array([x["list"] == "parameter" for x in nodes])].ravel()
+                  if a.cross else emb_sim[np.triu_indices(n, 1)], [.5, .9, .99, .999])))
     print()
     for p in pairs[:a.top]:
         x, y = nodes[p["i"]], nodes[p["j"]]
@@ -319,7 +394,7 @@ def main():
             y["name"], " [retired]" if y["retired"] else ""))
 
     if a.out:
-        write_sssom(a.out, nodes, pairs, key, measure, bool(a.measured))
+        write_sssom(a.out, nodes, pairs, key, measure, mode)
         print("\nwrote %d rows to %s" % (len(pairs), a.out))
 
 

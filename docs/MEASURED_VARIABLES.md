@@ -209,6 +209,18 @@ Three findings to carry forward:
   in both `wt%` and `at%` is two properties under this model; a concentration in `wt%` and `ppm`
   may be one whose `ppm` basis is unstated. Both cases are in the 34, left as one concept.
 
+**Identifiers (2026-12-30).** Every IRI the Turtle tool writes is under
+`https://w3id.org/geochem/variable/`, the base `draft_variable_registry.py` uses for the
+procedure parameters; nothing resolves there yet. The two lists share `unitType/analysis`, one
+node with one definition, and nothing else: the measured properties sit in the scheme
+`measuredProperties`, because `properties` is the procedure parameters' scheme. Read together
+the two files parse to 25,691 triples and 1,738 represented variables with no clash. The draft
+terms (`draft:constituent`, `draft:numerator`, `draft:denominator`) moved with the base, to
+`https://w3id.org/geochem/variable/terms/`. Each property and family carries its `skos:prefLabel`
+again as `rdfs:label`, and an EMPTY `skos:note` as a slot for content a person adds later, as
+the procedure-parameter properties do. The dated snapshot predates all of this and keeps the
+old base.
+
 ## Known limits
 
 - **The `FAMILY` rows are a first reading, unreviewed.** Putting an uncertainty or a detection
