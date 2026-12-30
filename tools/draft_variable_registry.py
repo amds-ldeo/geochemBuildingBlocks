@@ -1,61 +1,89 @@
 #!/usr/bin/env python
-"""PROTOTYPE: factor the per-technique parameter registries into a variable registry.
+"""PROTOTYPE: factor the per-technique parameter registries into shared properties and variables.
 
-Writes `docs/variable_registry_draft.json`. Report-only -- NOTHING consumes it, no schema changes,
-no generator is wired to it. It exists to answer "is this feasible, and what does it cost" with
-measurements instead of estimates, in the shape of CODATA's variable index
-(https://ai.codata.org/variableindex).
+Writes `docs/variable_registry_draft.json`, as JSON-LD. Report-only -- NOTHING consumes it, no
+schema changes, no generator is wired to it, and no identifier in it resolves. It exists to
+answer "is this feasible, and what does it cost" with measurements instead of estimates.
 
-WHAT THE REGISTRIES LOOK LIKE TODAY. Six collections under `_sources/registry/` hold 1906 `$defs`
-between them (re-measured 2026-11-22), every one minted per consuming technique: the `$def` key
+WHAT THE REGISTRIES LOOK LIKE TODAY. Six collections under `_sources/registry/` hold 2077 `$defs`
+between them (re-measured 2026-12-30), every one minted per consuming technique: the `$def` key
 carries a technique prefix (`epma_detectionLimitDefault`) and the `@id` const is
-`ada:parameter/<tapp>TAPP/<name>`. The LOGICAL variable is neither of those -- it is the
-`schema:name` const, the TAPP workbook's Metadata Item, and there are 269 distinct ones, 259 of
-them still carried by the technique whose def names them (see _live_labels). So one logical
-variable such as `Pre-Analysis Imaging and Screening` exists 116 times over, once per technique
-that consumes it.
+`ada:parameter/<tapp>TAPP/<name>`. What is shared is neither of those -- it is the `schema:name`
+const, the TAPP workbook's Metadata Item. 2037 defs are still carried by the technique whose def
+names them (see _live_labels), under 275 distinct labels. So `Pre-Analysis Imaging and Screening`
+exists 116 times over, once per technique and side that consumes it.
 
-THE TARGET SHAPE IS ALREADY DEFINED UPSTREAM, which is what makes this tractable. CDIF publishes
-`cdifDataType/cdifRepresentedVariable` and `cdifDataType/cdifInstanceVariable`, and the latter
-carries `cdif:isDefinedByRepresentedVariable` -- "the RepresentedVariable this InstanceVariable
-instantiates". The relation this registry needs is therefore a vendored CDIF property, not an
-extension we have to propose upstream:
+THE MODEL (Stephen, 2026-12-30). Three things, where the first draft of this tool had one:
 
-    267 x cdi:RepresentedVariable      the concept + value domain, not dataset-bound
-    1893 x the existing registry defs  each referencing its RepresentedVariable
+  property   a `skos:Concept`: WHAT is specified -- `electronBeamAcceleratingVoltage`. Shared by
+             every technique that means the same thing by it.
+  variable   a `cdi:RepresentedVariable`, in CDIF's vendored `cdifDataType/cdifRepresentedVariable`
+             shape: the property (`cdif:usesConcept`), a unit type (`cdif:measures`), and what
+             fixes its values (see QUANTITY KIND).
+  usage      each existing registry def. A procedure-side `schema:PropertyValueSpecification`
+             DEFINES a variable and names its property with `cdif:usesConcept`; an analysis-side
+             `schema:PropertyValue` names it with `schema:propertyID`. The two partition cleanly
+             -- 705 defs carry `schema:valueName` and no `propertyID`, 1372 the reverse, 0 both,
+             0 neither -- and schema.org gives `propertyID` to PropertyValue only, which is why
+             the specification needs the other link.
 
-Two things an earlier pass got wrong, measured here instead:
+The first draft typed the shared thing `cdi:RepresentedVariable` at `ada:variable/<name>`. That
+was one layer off: what the techniques share is the property, and a variable is a property WITH
+a unit type and a value domain.
 
-  * `schema:propertyID` is NOT patchily present. It partitions CLEANLY by side -- 1271
-    analysis-side defs carry it and none carry `schema:valueName`; 635 procedure-side defs carry
-    `valueName` and none carry `propertyID`; 0 defs carry both, 0 carry neither. There is no
-    coverage gap and no branch is needed. CDIF documents `cdif:uses` as "essentially the same as
-    schema:propertyID", so the analysis side already carries the link in all but name.
-  * The name belongs in `schema:name` and the definition in `cdif:definition`, per the vendored
-    `cdifRepresentedVariable` schema. `cdif:measures` is a different property -- it points at the
-    CONCEPT measured, not at the variable's label.
+A VALUE'S `@id` IS NOT ITS PROPERTY. Today the schemas pin `@id` and `schema:propertyID` to the
+same IRI, so every record reporting accelerating voltage carries a node with one identifier.
+Across the committed examples 218 such identifiers sit on more than one record with different
+values; loaded into one graph each is a single node. The target is `@id` OPTIONAL on a value and,
+where present, derived from the identifier of the node the value sits on. NOT IMPLEMENTED: no
+emitter writes it. `TARGET_SHAPE` records it, with an example of each form.
 
-THE REAL COST IS DEFINITIONAL, NOT MECHANICAL. 23 of the 259 live logical names carry more than
-one `description` across their defs, and only 2 of those reduce to the procedure/analysis side
-split (where two descriptions of one concept at two levels is correct, and is precisely the
-RepresentedVariable/InstanceVariable distinction this registry is built on). The other 21 conflict
-WITHIN a side: the same workbook label means subtly different things per technique. `Detection
-Limit` has 5 variants across 23 defs -- a procedure-typical estimate, a session value in ug/g, a
-method detection limit at 99% confidence, an elemental limit with units specified, and one
-carrying an isotope-dilution caveat. That is not wording drift.
+IDENTIFIERS have the base `https://w3id.org/geochem/variable/` -- `property/<name>`,
+`representedVariable/<name>`, `unitType/<name>`. Nothing resolves there yet. No technique goes
+into a name unless two techniques use ONE name for DIFFERENT properties, and then only on the
+property confined to a single technique: today that is `property/xrd/stepSize`, XRD's angular
+increment, beside `property/stepSize`, the distance between map points.
 
-So each of the 21 is a decision nobody can automate: ONE RepresentedVariable whose definition is
-chosen and whose per-technique nuance moves onto the usage, or SEVERAL because the label is
-overloaded. This tool refuses to pick. It emits them under `conflicts` with every variant and the
-defs behind it, and mints a RepresentedVariable only where the definition is already unanimous.
+QUANTITY KIND. A data type does not state one: `number` is the type of a voltage and of a current
+alike. value_domain() reads what does, from the workbook row: a number with a unit gets a QUDT
+quantity kind through `UNITS`; a controlled list gets its term set as the value domain; anything
+else gets a data type and no kind. One variable has exactly one of the three.
 
-The decisions themselves live in `docs/variable_registry_decisions.json`, which this tool does NOT
-read: 25 recorded there, and the 12 settled on 2026-10-23 are still re-reported as conflicts in
-consequence. Reading that file is the obvious next step and nobody has taken it.
+UNIT TYPE. Every variable here is given `unitType/analysis`: these are parameters and columns of a
+PROCEDURE, so they describe the analysis, where the variables a dataset reports describe the
+material (`draft_measured_represented_variables.py`). 13 labels sit in the workbooks' section
+`2. Samples` -- `Sample Mass`, `Sample Persistent Identifier`, `Digestion Temperature` -- and may
+belong to the material or to its preparation instead. They carry `unitTypeReview`; nobody has
+ruled on them.
+
+THE REAL COST IS DEFINITIONAL, NOT MECHANICAL. 24 of the 275 labels carry more than one
+definition WITHIN a side (two descriptions of one concept, one per side, is correct and is not
+counted). `Detection Limit` has 5 across 23 defs -- a procedure-typical estimate, a session value
+in ug/g, a method detection limit at 99% confidence. That is not wording drift, and each is a
+decision nobody can automate: ONE property whose definition is chosen, or SEVERAL because the
+label is overloaded.
+
+The decisions live in `docs/variable_registry_decisions.json`, and this tool now READS them:
+
+  one-of   one property, under the decided name. The decision says which wording wins in PROSE
+           ("variant 2, plus variant 1's zero convention"), so the tool does not pick: it carries
+           every wording under `definitionVariants` and the instruction under `decision`.
+  split    several properties. Defs are assigned by the TECHNIQUES the decision lists, never by
+           its `takes_variants` indices, which are positional and renumber when a def is excluded.
+           `Accelerating Voltage` becomes `electronBeamAcceleratingVoltage` (seven techniques) and
+           `xRayTubeVoltage` (lab XCT).
+
+A label with several definitions and NO decision mints nothing and is emitted under `conflicts`.
+Four are in that state, and `--group-conflicts` classes all four as wording only.
+
+NOT DONE, deliberately. The term sets are still `ada:vocab/...` identifiers. Volts carry the kind
+`EnergyPerElectricCharge`, the only one checked (see UNITS). `variable_similarity.py` still labels
+its nodes `ada:variable/<name>`.
 
 Usage:
-    python tools/draft_variable_registry.py           # measure and report
-    python tools/draft_variable_registry.py --write   # write docs/variable_registry_draft.json
+    python tools/draft_variable_registry.py                    # measure and report
+    python tools/draft_variable_registry.py --write            # write docs/variable_registry_draft.json
+    python tools/draft_variable_registry.py --group-conflicts  # triage every conflict, decided or not
 """
 import argparse
 import collections
@@ -68,7 +96,12 @@ import sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join("docs", "variable_registry_draft.json")
+OUT = os.path.join(ROOT, "docs", "variable_registry_draft.json")
+DECISIONS = os.path.join(ROOT, "docs", "variable_registry_decisions.json")
+
+# Where the registry is to be served. NOTHING RESOLVES HERE YET: w3id.org has no `geochem`
+# redirect, and adding one is a separate, deliberate step.
+BASE = "https://w3id.org/geochem/variable/"
 
 # Every collection build_tapp writes a parameter or column def into. The side is derived PER DEF
 # from which identity property it carries, never from the collection: monitoredPropertyColumns
@@ -251,7 +284,7 @@ def _live_labels():
     import build_tapp as bt
     import tapp_source
 
-    per_tapp, pooled = {}, {}
+    per_tapp, pooled, facts = {}, {}, {}
     for tapp in sorted(bt.TAPP_CONFIGS):
         try:
             bt.configure(tapp)
@@ -261,10 +294,22 @@ def _live_labels():
                              % (tapp, exc))
             continue
         labels = per_tapp.setdefault(tapp, {})
+        header = [bt.norm(c).lower() for c in rows[0]]
+        dcol = header.index("data type") if "data type" in header else None
+        section = None
         for r in rows[1:]:
             item = bt.norm(r[0]) if r else ""
-            if item and not re.match(r"^\d+\.\s", item):
+            m = re.match(r"^(\d+)\.\s", item)
+            if m:
+                section = m.group(1)
+            elif item:
                 labels.setdefault(key(item), item)
+                # What the technique's own row says, for the value domain and the unit type.
+                # The registry def does not carry either: see value_domain() and unit_type().
+                facts.setdefault((tapp, key(item)), {
+                    "dataTypeText": (bt.norm(r[dcol]) if dcol is not None and len(r) > dcol
+                                     else ""),
+                    "section": section})
     for f in glob.glob(os.path.join(ROOT, "docs", "modules", "Module_*.schemapaths.csv")):
         for r in csv.DictReader(io.open(f, encoding="utf-8-sig")):
             item = (r.get("Metadata Item") or "").strip()
@@ -275,12 +320,15 @@ def _live_labels():
         k = key(label)
         return k in pooled or tapp not in per_tapp or k in per_tapp[tapp]
 
-    return is_live
+    def row_facts(tapp, label):
+        return facts.get((tapp, key(label)), {})
+
+    return is_live, row_facts
 
 
 def load_defs():
     """Every registry $def, with the fields a variable registry would need from it."""
-    is_live = _live_labels()
+    is_live, row_facts = _live_labels()
     out = []
     for coll in COLLECTIONS:
         path = os.path.join(ROOT, "_sources", "registry", coll, "schema.yaml")
@@ -292,6 +340,7 @@ def load_defs():
                 return (_p.get(name) or {}).get("const")
 
             tapp = (const("@id") or "//").split("/")[1]
+            row = row_facts(tapp, const("schema:name"))
             out.append({
                 "collection": coll,
                 "def": key,
@@ -303,20 +352,131 @@ def load_defs():
                 # technique and not a guess. The $def key prefix agrees, but the @id is the
                 # generated identity, so it is the one to read.
                 "tapp": tapp,
+                # The technique without the generator's `TAPP` suffix, which is how
+                # docs/variable_registry_decisions.json names one.
+                "technique": re.sub(r"TAPP$", "", tapp),
                 "name": const("schema:name"),
                 # Canonicalised here, so every consumer of a definition -- the conflict triage as
                 # well as the emitted registry -- sees the same text.
                 "definition": canonicalise((sub.get("description") or "").strip()),
                 "dataType": const("ada:dataType"),
                 "unitText": const("schema:unitText"),
+                "termSet": (const("schema:inDefinedTermSet") or {}).get("@id"),
+                # The workbook row's Data Type cell and section number, for this technique.
+                "dataTypeText": row.get("dataTypeText") or "",
+                "section": row.get("section"),
                 # Does THIS TECHNIQUE still carry a row with this label? See _live_labels.
                 "live": is_live(tapp, const("schema:name")),
             })
     return out
 
 
-def build(defs):
-    """({variable @id -> node}, [conflict, ...]) grouped on the logical name."""
+# Unit text, as the workbooks' Data Type column writes it, to (QUDT unit, QUDT quantity kind).
+# Every pair was checked on 2026-12-30: the unit against the QUDT unit list cached in
+# CDIF4EOSC/cdif-repository-integrator (`cli/qudt_units_cache.json`), the kind against I-ADOPT's
+# unit-to-property lookup (`terminologies/data/unit2property/qudt.csv`). A unit text that is not
+# here keeps its text and gets no kind -- report() lists them.
+#
+# Volts read `EnergyPerElectricCharge` because that is the only kind the lookup gives for
+# unit:V and unit:KiloV. QUDT may well have a `Voltage` kind; it was not verified, so it is not
+# asserted.
+#
+# The last two rows state a CHOICE of units of one kind. The kind is known and no single unit is,
+# which is the case this table exists to show: the kind does not depend on the unit chosen.
+UNITS = {
+    "s": ("SEC", "Time"),
+    "ms": ("MilliSEC", "Time"),
+    "ns": ("NanoSEC", "Time"),
+    "L/min": ("L-PER-MIN", "VolumeFlowRate"),
+    "mL/min": ("MilliL-PER-MIN", "VolumeFlowRate"),
+    "\u00b5m": ("MicroM", "Length"),
+    "mm": ("MilliM", "Length"),
+    "nm": ("NanoM", "Length"),
+    "nA": ("NanoA", "ElectricCurrent"),
+    "\u00b5A": ("MicroA", "ElectricCurrent"),
+    "kV": ("KiloV", "EnergyPerElectricCharge"),
+    "V": ("V", "EnergyPerElectricCharge"),
+    "W": ("W", "Power"),
+    "mJ": ("MilliJ", "Energy"),
+    "Hz": ("HZ", "Frequency"),
+    "degrees": ("DEG", "Angle"),
+    "deg": ("DEG", "Angle"),
+    "\u00b0": ("DEG", "Angle"),
+    "mrad": ("MilliRAD", "Angle"),
+    "\u00b0C": ("DEG_C", "Temperature"),
+    "K": ("K", "Temperature"),
+    "%": ("PERCENT", "DimensionlessRatio"),
+    "g": ("GM", "Mass"),
+    "mbar": ("MilliBAR", "ForcePerArea"),
+    "\u00b5g/L": ("MicroGM-PER-L", "MassDensity"),
+    "J cm\u207b\u00b2": ("J-PER-CentiM2", "EnergyPerArea"),
+    "pA or nA": (None, "ElectricCurrent"),
+    "\u00b5L/min or mL/min": (None, "VolumeFlowRate"),
+}
+
+
+def value_domain(d):
+    """(class, unit text) for one def: WHICH of three things fixes the values it can take.
+
+    This is the answer to "what states the quantity kind". A data type does not: `number` is
+    the type of a voltage and of a current alike. Three different things do the job, and a
+    variable has exactly one of them:
+
+      quantity     a number WITH A UNIT. The unit fixes the quantity kind (kV -> a potential),
+                   so the kind goes in `cdif:unitOfMeasureKind` and the unit beside it.
+      terms        a controlled list. The list is the value domain, so it goes in
+                   `cdif:takesSubstantiveValuesFrom`. There is no quantity kind to state.
+      everything   else -- a bare number, text, an identifier -- has neither. Only
+                   `cdif:hasIntendedDataType` is written and no kind is claimed.
+
+    Read from the technique's own workbook row, because the registry def carries a unit on 53
+    of 2077 defs and the Data Type column carries one on every numeric row that has one. A
+    label's Data Type text is identical in every technique that carries it (measured
+    2026-12-30: 0 of 275 labels differ), so this is a property of the label in practice.
+    """
+    text = d.get("dataTypeText") or ""
+    base = re.sub(r"\s*\(.*", "", text).strip().lower()
+    m = re.search(r"\(([^)]*)\)", text)
+    unit = m.group(1).strip().replace("\u03bc", "\u00b5") if m else None
+    if base.startswith(("numeric", "integer")):
+        if unit or "unit" in base:
+            return "quantity", unit
+        return "number", None
+    if base.startswith("controlled list") or d.get("termSet"):
+        return "terms", None
+    if base.startswith("uri"):
+        return "identifier", None
+    if base.startswith("text"):
+        return "text", None
+    return "unstated", None
+
+
+def load_decisions():
+    """{workbook label: decision} from docs/variable_registry_decisions.json.
+
+    The decisions are what make "no technique in an identifier unless two techniques use one
+    name for different properties" something a tool can apply: which labels ARE two properties
+    is a ruling, recorded there, and nothing derives it.
+    """
+    doc = json.load(io.open(DECISIONS, encoding="utf-8"))
+    return {d["conflict"]: d for d in doc["decisions"]}
+
+
+def _label_from_token(token):
+    """`electronBeamAcceleratingVoltage` -> `Electron Beam Accelerating Voltage`."""
+    words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", token)
+    return words[:1].upper() + words[1:]
+
+
+def build(defs, decisions):
+    """(properties, variables, conflicts), grouped on the workbook label.
+
+    `properties` and `variables` are ordered {IRI: node}. A property is the shared concept; a
+    variable is that property with a unit type and a value domain. `conflicts` are the labels
+    that carry more than one definition and have no decision recorded: they mint nothing.
+    """
+    import draft_measured_represented_variables as dmrv
+
     by_name = collections.defaultdict(list)
     for d in defs:
         # Retired usages are EXCLUDED, not silently dropped: main() reports them under
@@ -325,7 +485,8 @@ def build(defs):
         if d["name"] and d.get("live", True):
             by_name[d["name"]].append(d)
 
-    variables, conflicts = {}, []
+    properties, variables, conflicts = collections.OrderedDict(), collections.OrderedDict(), []
+    pending = []
     for name in sorted(by_name):
         rows = by_name[name]
         variants = collections.defaultdict(list)
@@ -338,46 +499,170 @@ def build(defs):
         per_side = {s: {r["definition"] for r in rows if r["side"] == s}
                     for s in ("procedure", "analysis")}
         side_only = all(len(v) <= 1 for v in per_side.values())
+        contested = len(variants) > 1 and not side_only
+        decision = decisions.get(name)
 
-        vid = "ada:variable/" + _camel(name)
-
-        if len(variants) > 1 and not side_only:
-            # Emitted as a QUESTION, not a variable. Taking the most common definition here would
-            # bury four other readings of `Detection Limit` behind a majority vote.
+        def conflict(why, rows=rows, variants=variants):
             conflicts.append({
-                "proposed@id": vid,
+                "proposed@id": BASE + "property/" + _camel(name),
                 "schema:name": name,
                 "defs": len(rows),
-                "why": ("more than one definition within a single side, so this label is either "
-                        "overloaded -- several RepresentedVariables -- or needs one definition "
-                        "chosen and the per-technique nuance moved onto the usage"),
+                "why": why,
                 "variants": [{"definition": d, "defs": sorted(ks)}
                              for d, ks in sorted(variants.items(), key=lambda kv: -len(kv[1]))],
             })
-            continue
 
-        node = {
+        # One group per property this label resolves to: (token, rows, decided variable or None).
+        if decision and len(decision["variables"]) > 1:
+            # SPLIT: the label names several properties. Assigned by TECHNIQUE, which the
+            # decision records and which is stable; its `takes_variants` indices are positional
+            # and renumber whenever a def is excluded.
+            groups, taken = [], set()
+            for v in decision["variables"]:
+                mine = [r for r in rows if r["technique"] in (v.get("techniques") or ())]
+                taken.update(id(r) for r in mine)
+                if mine:
+                    groups.append((v["@id"].rsplit("/", 1)[-1], mine, v))
+            left = [r for r in rows if id(r) not in taken]
+            if left:
+                # A technique the decision does not name. Reported, never guessed into a group.
+                lv = collections.defaultdict(list)
+                for r in left:
+                    lv[r["definition"]].append(r["def"])
+                conflict("a SPLIT is decided for this label, but these defs belong to a technique "
+                         "the decision does not name", left, lv)
+        elif decision:
+            groups = [(decision["variables"][0]["@id"].rsplit("/", 1)[-1], rows,
+                       decision["variables"][0])]
+        elif contested:
+            # Emitted as a QUESTION, not a property. Taking the most common definition here would
+            # bury four other readings of `Detection Limit` behind a majority vote.
+            conflict("more than one definition within a single side and no decision recorded, so "
+                     "this label is either several properties or needs one definition chosen")
+            continue
+        else:
+            groups = [(_camel(name), rows, None)]
+
+        pending.extend((name, token, grows, decided, decision, len(groups) > 1)
+                       for token, grows, decided in groups)
+
+    # TWO LABELS, ONE NAME. `Step Size` is XRD's angular increment in degrees 2-theta, and the
+    # decided name for `Step Size / Pixel Size` is also `stepSize`, the distance between map
+    # points in EPMA and SEM. Different properties, so this is the one case where a technique
+    # goes into an identifier -- and only on the property confined to a single technique, because
+    # that is the only one a technique can name. Two multi-technique properties colliding is a
+    # naming decision nobody has made, and is refused.
+    by_token = collections.defaultdict(list)
+    for g in pending:
+        by_token[g[1]].append(g)
+    scoped = {}
+    for token, same in by_token.items():
+        if len(same) > 1:
+            wide = [g for g in same if len({r["technique"] for r in g[2]}) > 1]
+            if len(wide) > 1:
+                raise SystemExit("two properties in several techniques each resolve to `%s`: %s. "
+                                 "Record a name for one in %s" % (
+                                     token, ", ".join(g[0] for g in wide), DECISIONS))
+            for g in same:
+                if g not in wide:
+                    scoped[id(g)] = (g[2][0]["technique"],
+                                     sorted(o[0] for o in same if o is not g))
+
+    for g in pending:
+        name, token, grows, decided, decision, split = g
+        if id(g) in scoped:
+            token = "%s/%s" % (scoped[id(g)][0], token)
+        pid = BASE + "property/" + token
+        if pid in properties:
+            raise SystemExit("two labels resolve to one property identifier: %s" % pid)
+        prop = {
+            "@id": pid,
+            "@type": ["skos:Concept"],
+            "skos:inScheme": {"@id": BASE + "properties"},
+            # A split label cannot be the preferred label of both halves. The label is then
+            # derived from the decided token and the workbook's label kept as an alternative.
+            "skos:prefLabel": _label_from_token(token) if split else name,
+        }
+        if split:
+            prop["skos:altLabel"] = name
+        if id(g) in scoped:
+            prop["scopedToTechnique"] = ("%s also resolves to this name, and is a different "
+                                         "property" % ", ".join(scoped[id(g)][1]))
+        texts = collections.Counter(r["definition"] for r in grows if r["definition"])
+        sides = {s: sorted({r["definition"] for r in grows if r["side"] == s and r["definition"]})
+                 for s in ("procedure", "analysis")}
+        if len(texts) == 1:
+            prop["skos:definition"] = next(iter(texts))
+        elif all(len(v) <= 1 for v in sides.values()):
+            # The only divergence is the side split. Both readings are kept, keyed by side,
+            # and no one of them is written as THE definition.
+            prop["definitionBySide"] = {s: v[0] for s, v in sides.items() if v}
+        elif texts:
+            # Several wordings and a decision that says which one in PROSE. The tool does not
+            # turn that prose into a pick; it carries the wordings and the instruction.
+            prop["definitionVariants"] = [{"definition": t, "defs": n}
+                                          for t, n in texts.most_common()]
+        if decided:
+            prop["decision"] = {k: v for k, v in (
+                ("decision", decision["decision"]),
+                ("decided_by", decision.get("decided_by")),
+                ("definition_from", decided.get("definition_from")),
+                ("blocked_on", decision.get("blocked_on"))) if v}
+        properties[pid] = prop
+
+        # ---- the variable: this property, a unit type, a value domain ----
+        domains = collections.Counter(value_domain(r) for r in grows)
+        (klass, unit), _ = domains.most_common(1)[0]
+        vid = BASE + "representedVariable/" + token
+        var = {
             "@id": vid,
             "@type": ["cdi:RepresentedVariable"],
-            "schema:name": name,
-            # Where the only divergence IS the side split, both readings are kept, keyed by side,
-            # rather than collapsed: the procedure side defines what will be recorded, the
-            # analysis side what was.
-            "cdif:definition": (sorted(variants)[0] if len(variants) == 1
-                                else {s: sorted(v)[0] for s, v in per_side.items() if v}),
-            "ada:usageCount": len(rows),
-            "ada:usages": [{"@id": r["id"], "def": r["def"], "collection": r["collection"],
-                            "side": r["side"]} for r in sorted(rows, key=lambda r: r["def"])],
+            "schema:name": prop["skos:prefLabel"],
+            "cdif:usesConcept": [{"@id": pid}],
+            # Every def here is a parameter or a column of a PROCEDURE, so it describes the
+            # analysis. See UNIT TYPE in the module docstring for the 14 labels this may be
+            # wrong for.
+            "cdif:measures": {"@id": BASE + "unitType/analysis"},
+            "valueDomain": klass,
+            "usageCount": len(grows),
+            "usages": [{"currentId": r["id"], "def": r["def"], "collection": r["collection"],
+                        "side": r["side"], "technique": r["technique"]}
+                       for r in sorted(grows, key=lambda r: r["def"])],
         }
-        dtypes = sorted({r["dataType"] for r in rows if r["dataType"]})
-        units = sorted({r["unitText"] for r in rows if r["unitText"]})
-        if dtypes:
-            node["cdif:hasIntendedDataType"] = dtypes[0] if len(dtypes) == 1 else dtypes
-        if units:
-            node["cdif:describedUnitOfMeasure"] = units[0] if len(units) == 1 else units
-        variables[vid] = node
+        if len(domains) > 1:
+            var["valueDomainDisagrees"] = sorted("%s %s" % (k, u or "") for k, u in domains)
+        if klass == "quantity":
+            qunit, kind = UNITS.get(unit, (None, None))
+            if kind:
+                var["cdif:unitOfMeasureKind"] = {"@id": "quantitykind:" + kind}
+            if qunit:
+                var["cdif:describedUnitOfMeasure"] = {"@id": "unit:" + qunit}
+            if unit:
+                var["cdif:simpleUnitOfMeasure"] = unit
+        elif klass == "terms":
+            # CDIF's slot takes ONE value domain. No label names two term sets today (measured
+            # 2026-12-30); if one ever does, it is reported and the slot is left empty.
+            sets = sorted({r["termSet"] for r in grows if r["termSet"]})
+            if len(sets) == 1:
+                var["cdif:takesSubstantiveValuesFrom"] = {"@id": sets[0]}
+            elif sets:
+                var["termSets"] = sets
+        # Likewise one data type. Where the procedure-side defs disagree the types are
+        # reported and none is asserted.
+        dtypes = sorted({r["dataType"] for r in grows if r["dataType"]})
+        if len(dtypes) == 1:
+            var["cdif:hasIntendedDataType"] = dtypes[0]
+        elif dtypes:
+            var["dataTypes"] = dtypes
+        if any(r["section"] == "2" for r in grows):
+            var["unitTypeReview"] = "the workbook files this under 2. Samples"
+        variables[vid] = var
 
-    return variables, conflicts
+    unit_types = [{"@id": BASE + "unitType/" + key, "@type": ["cdi:UnitType"], "schema:name": nm,
+                   "cdif:definition": definition, "rdfs:seeAlso": {"@id": see}}
+                  for key, (nm, definition, see) in sorted(dmrv.UNIT_TYPES.items())
+                  if key == "analysis"]
+    return properties, variables, conflicts, unit_types
 
 
 # ---------------------------------------------------------------------------
@@ -521,7 +806,7 @@ def retired_usages(defs):
         for n, e in sorted(out.items(), key=lambda kv: (-kv[1]["defs"], kv[0])))
 
 
-def report(defs, variables, conflicts):
+def report(defs, properties, variables, conflicts):
     sides = collections.Counter(d["side"] for d in defs)
     retired = retired_usages(defs)
     names = {d["name"] for d in defs if d["name"] and d.get("live", True)}
@@ -533,38 +818,129 @@ def report(defs, variables, conflicts):
                      else "no workbook carries it")
             print("    %-46s %d defs  (%s)" % (n[:46], e["defs"], where[:64]))
         print()
-    print("registry $defs                       : %d" % len(defs))
+    live = sum(1 for d in defs if d["name"] and d.get("live", True))
+    used = sum(v["usageCount"] for v in variables.values())
+    decided = [p for p in properties.values() if "decision" in p]
+    print("registry $defs                       : %d (%d live)" % (len(defs), live))
     print("  procedure side (schema:valueName)  : %d" % sides["procedure"])
     print("  analysis side  (schema:propertyID) : %d" % sides["analysis"])
-    print("distinct logical variables           : %d" % len(names))
-    print("  mintable now (definition agreed)   : %d" % len(variables))
-    print("  blocked on a definitional decision : %d" % len(conflicts))
-    dedup = len(defs) - len(names)
-    print("\ndefs that would become usages of a shared variable: %d (%.0f%% of the registry)"
-          % (dedup, 100.0 * dedup / max(len(defs), 1)))
-    print("\nmost-reused variables:")
-    for vid, n in sorted(((v["@id"], v["ada:usageCount"]) for v in variables.values()),
-                         key=lambda kv: -kv[1])[:8]:
+    print("distinct workbook labels             : %d" % len(names))
+    print("properties minted                    : %d" % len(properties))
+    print("  named by a recorded decision       : %d (%d from a split label)"
+          % (len(decided), sum(1 for p in decided if "skos:altLabel" in p)))
+    print("  with several wordings, none picked : %d"
+          % sum(1 for p in properties.values() if "definitionVariants" in p))
+    print("labels blocked, no decision recorded : %d" % len(conflicts))
+    print("\nlive defs placed under a minted property : %d of %d (%.0f%%); the rest sit under "
+          "the blocked labels" % (used, live, 100.0 * used / max(live, 1)))
+
+    print("\nrepresented variables                : %d, all with unit type Analysis"
+          % len(variables))
+    klass = collections.Counter(v["valueDomain"] for v in variables.values())
+    for k, n in klass.most_common():
+        print("    %-12s %4d" % (k, n))
+    quant = [v for v in variables.values() if v["valueDomain"] == "quantity"]
+    print("  a quantity, with a quantity kind   : %d of %d"
+          % (sum(1 for v in quant if "cdif:unitOfMeasureKind" in v), len(quant)))
+    kinds = collections.Counter(v["cdif:unitOfMeasureKind"]["@id"].split(":")[1]
+                                for v in quant if "cdif:unitOfMeasureKind" in v)
+    print("    " + ", ".join("%s %d" % kv for kv in kinds.most_common()))
+    nounit = sorted(v["schema:name"] for v in quant if "cdif:simpleUnitOfMeasure" not in v)
+    unmapped = collections.Counter(v["cdif:simpleUnitOfMeasure"] for v in quant
+                                   if "cdif:simpleUnitOfMeasure" in v
+                                   and "cdif:unitOfMeasureKind" not in v)
+    print("  a quantity whose row names no unit : %d" % len(nounit))
+    print("  unit text with no kind in UNITS    : %s"
+          % (", ".join("%s (%d)" % kv for kv in unmapped.most_common()) or "none"))
+    terms = [v for v in variables.values() if v["valueDomain"] == "terms"]
+    print("  a term list, naming its term set   : %d of %d"
+          % (sum(1 for v in terms if "cdif:takesSubstantiveValuesFrom" in v), len(terms)))
+    print("  value domain differs among usages  : %d"
+          % sum(1 for v in variables.values() if "valueDomainDisagrees" in v))
+    review = sorted(v["schema:name"] for v in variables.values() if "unitTypeReview" in v)
+    print("  unit type to review (2. Samples)   : %d" % len(review))
+
+    print("\nmost-reused properties:")
+    for vid, n in sorted(((v["cdif:usesConcept"][0]["@id"][len(BASE):], v["usageCount"])
+                          for v in variables.values()), key=lambda kv: -kv[1])[:8]:
         print("   %-52s %d usages" % (vid[:52], n))
     if conflicts:
-        print("\nblocked -- each needs a human decision, worst first:")
+        print("\nblocked -- each needs a decision in %s, worst first:"
+              % os.path.relpath(DECISIONS, ROOT).replace(os.sep, "/"))
         for c in sorted(conflicts, key=lambda c: -len(c["variants"]))[:10]:
             print("   %-46s %d variants, %d defs"
                   % (c["schema:name"][:46], len(c["variants"]), c["defs"]))
 
 
+CONTEXT = collections.OrderedDict((
+    ("cdi", "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"),
+    ("cdif", "https://w3id.org/cdif/"),
+    ("skos", "http://www.w3.org/2004/02/skos/core#"),
+    ("schema", "http://schema.org/"),
+    ("rdfs", "http://www.w3.org/2000/01/rdf-schema#"),
+    ("unit", "http://qudt.org/vocab/unit/"),
+    ("quantitykind", "http://qudt.org/vocab/quantitykind/"),
+))
+
+# What an instance would carry once the schemas follow this registry. NOT IMPLEMENTED: no emitter
+# writes either form today. Both pin `@id` and the property to one `ada:parameter/<TAPP>/<name>`.
+TARGET_SHAPE = collections.OrderedDict((
+    ("property", "a skos:Concept at %sproperty/<name>. No technique in the name: a label that "
+                 "means two things in two techniques becomes two properties, each with its own "
+                 "name, by a decision recorded in docs/variable_registry_decisions.json." % BASE),
+    ("variable", "a cdi:RepresentedVariable in CDIF's cdifRepresentedVariable shape: the property "
+                 "(cdif:usesConcept), a unit type (cdif:measures) and ONE of a quantity kind "
+                 "(cdif:unitOfMeasureKind), a term set (cdif:takesSubstantiveValuesFrom) or "
+                 "neither. See value_domain()."),
+    ("specification", collections.OrderedDict((
+        ("rule", "a schema:PropertyValueSpecification in a procedure DEFINES a variable. It "
+                 "names its property with cdif:usesConcept, because schema.org gives "
+                 "schema:propertyID to PropertyValue only. Its own @id stays its own."),
+        ("example", collections.OrderedDict((
+            ("@id", "ada:parameter/epmaTAPP/acceleratingVoltageDefault"),
+            ("@type", ["schema:PropertyValueSpecification"]),
+            ("cdif:usesConcept", [{"@id": BASE + "property/electronBeamAcceleratingVoltage"}]),
+            ("schema:valueName", "acceleratingVoltageDefault"),
+            ("schema:name", "Accelerating Voltage"),
+        ))),
+    ))),
+    ("value", collections.OrderedDict((
+        ("rule", "a schema:PropertyValue in a record names its property with schema:propertyID. "
+                 "@id is OPTIONAL and is never the property's identifier. Where present it is "
+                 "derived from the identifier of the node the value sits on, so two instruments "
+                 "or two analysis events reporting one property cannot collide."),
+        ("example", collections.OrderedDict((
+            ("@id", "ex:instrument/EPMA/electronBeamAcceleratingVoltage"),
+            ("@type", ["schema:PropertyValue"]),
+            ("schema:propertyID", [{"@id": BASE + "property/electronBeamAcceleratingVoltage"}]),
+            ("schema:name", "Accelerating Voltage"),
+            ("schema:value", 20),
+            ("schema:unitText", "kV"),
+        ))),
+    ))),
+    ("report_keys", "keys with no prefix (usages, usageCount, valueDomain, decision, "
+                    "definitionBySide, definitionVariants, unitTypeReview, scopedToTechnique, "
+                    "termSets, dataTypes) are this draft's own "
+                    "bookkeeping. They are not in the @context, so a JSON-LD processor drops them."),
+))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--write", action="store_true", help="write %s" % OUT)
+    ap.add_argument("--write", action="store_true",
+                    help="write %s" % os.path.relpath(OUT, ROOT).replace(os.sep, "/"))
     ap.add_argument("--group-conflicts", action="store_true",
-                    help="triage the within-side conflicts by what actually differs")
+                    help="triage EVERY within-side conflict by what actually differs, "
+                         "decided or not")
     args = ap.parse_args()
 
     defs = load_defs()
-    variables, conflicts = build(defs)
 
     if args.group_conflicts:
+        # Against NO decisions, deliberately: this is the run a decision's `takes_variants`
+        # indices are read from, so it has to show the conflicts the decisions were taken on.
+        conflicts = build(defs, {})[2]
         groups = group_conflicts(conflicts)
         print("%d within-side conflicts, %d defs behind them\n"
               % (len(conflicts), sum(c["defs"] for c in conflicts)))
@@ -584,50 +960,40 @@ def main():
         print("resolvable mechanically  : %d" % (len(conflicts) - need))
         return 0
 
-    report(defs, variables, conflicts)
+    properties, variables, conflicts, unit_types = build(defs, load_decisions())
+    report(defs, properties, variables, conflicts)
 
-    doc = {
-        "generator": "tools/draft_variable_registry.py",
-        "status": ("DRAFT / PROTOTYPE. Nothing reads this, no schema references it, and no "
-                   "generator emits from it. It is a feasibility measurement, not a deliverable."),
-        "modelled_on": "https://ai.codata.org/variableindex",
-        "target_shape": {
-            "represented_variable": ("CDIF's vendored cdifDataType/cdifRepresentedVariable -- the "
-                                     "concept plus value domain, not bound to any dataset"),
-            "usage": ("each existing registry $def, referencing its variable through "
-                      "cdif:isDefinedByRepresentedVariable, a vendored CDIF property on "
-                      "cdifInstanceVariable, so no upstream extension is needed"),
-            "name_carrier": ("schema:name, with cdif:definition for the definition. NOT cdif:measures, "
-                             "which points at the concept measured rather than at the label."),
-            "propertyID": ("no branch needed: propertyID and valueName partition cleanly by side "
-                           "(0 defs carry both, 0 carry neither), and CDIF documents cdif:uses as "
-                           "'essentially the same as schema:propertyID'"),
-            "open": ("whether a procedure-side schema:PropertyValueSpecification should be typed "
-                     "cdi:InstanceVariable at all -- a specification is not an instance. The "
-                     "reference to the RepresentedVariable is right either way, so this draft "
-                     "records the usages without asserting an @type on them."),
-        },
+    scheme = {"@id": BASE + "properties", "@type": ["skos:ConceptScheme"],
+              "skos:prefLabel": "Properties of geochemical analytical procedures"}
+    doc = collections.OrderedDict((
+        ("@context", CONTEXT),
+        ("generator", "tools/draft_variable_registry.py"),
+        ("status", "DRAFT / PROTOTYPE. Nothing reads this, no schema references it, and no "
+                   "generator emits from it. No identifier in it resolves."),
+        ("base", BASE),
+        ("target_shape", TARGET_SHAPE),
+        ("counts", collections.OrderedDict((
+            ("registry_defs", len(defs)),
+            ("registry_defs_live", sum(1 for d in defs if d["name"] and d.get("live", True))),
+            ("workbook_labels", len({d["name"] for d in defs
+                                     if d["name"] and d.get("live", True)})),
+            ("properties", len(properties)),
+            ("represented_variables", len(variables)),
+            ("labels_blocked_no_decision", len(conflicts)),
+        ))),
         # Reported, not silently dropped. See _live_labels for why they exist and why nothing in
         # the schemas is affected by them. Keyed by label, but each entry names the TECHNIQUES the
         # excluded defs belong to, because liveness is per technique.
-        "retired_usages": retired_usages(defs),
-        "counts": {
-            "registry_defs": len(defs),
-            "registry_defs_live": sum(1 for d in defs if d.get("live", True)),
-            "distinct_logical_variables": len(
-                {d["name"] for d in defs if d["name"] and d.get("live", True)}),
-            "mintable_now": len(variables),
-            "blocked_on_a_definition": len(conflicts),
-        },
-        "conflicts": sorted(conflicts, key=lambda c: (-len(c["variants"]), c["schema:name"])),
-        "variables": variables,
-    }
+        ("retired_usages", retired_usages(defs)),
+        ("conflicts", sorted(conflicts, key=lambda c: (-len(c["variants"]), c["schema:name"]))),
+        ("@graph", [scheme] + unit_types + list(properties.values()) + list(variables.values())),
+    ))
     if args.write:
         io.open(OUT, "w", encoding="utf-8", newline="\n").write(
-            json.dumps(doc, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
-        print("\nwrote %s" % OUT)
+            json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+        print("\nwrote %s" % os.path.relpath(OUT, ROOT).replace(os.sep, "/"))
     else:
-        print("\ndry run; --write to emit %s" % OUT)
+        print("\ndry run; --write to emit %s" % os.path.relpath(OUT, ROOT).replace(os.sep, "/"))
     return 0
 
 
