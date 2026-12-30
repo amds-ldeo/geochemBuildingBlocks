@@ -47,6 +47,26 @@ column names (`Y` is yttrium or a coordinate, `P1` is a point, `BHVO` parses as 
 3. A name that is nothing but such a token leaves no pattern to test, so its RECORD decides: it is
    a species where the same record carries enough other such names.
 
+**A numeric index is factored the same way (2026-12-30).** `reflectance at measurement point 1 on
+particle 47` and `... point 2 on particle 48` are one property reported once per point and
+particle. A number in a description or a name pattern becomes `{index}` on the same evidence a
+species needs: the text it leaves behind is shared by at least 3 texts that differ in nothing
+else. Two labels differing in a number are left alone. Three limits on it:
+
+- A number that is the same in every member stays as written (`lines 1-{index}`).
+- A number inside a piece of chemistry is never an index: an isotope or ratio (`49Ti/47Ti`), a
+  formula or a labelled token (`H2O`, `Mg2852`).
+- **The index stays part of the VARIABLE, as the species does.** A pattern cannot tell a particle
+  number from the mass number in `delta66Zn`, and only the first is safe to collapse. So the
+  property count falls and the candidate count does not.
+
+**Properties are keyed without regard to case**, so `time` and `Time` are one. The exception is a
+name that is nothing but a possible species token, where `CO` is not `Co`.
+
+**Each property and each candidate lists its `recordIds`**, the DOI of every record that carries
+it, beside the count. That is what lets `variable_similarity.py --measured` ask whether one
+DATASET carries two properties (`docs/VARIABLE_SIMILARITY.md`).
+
 Whatever fails stays unfactored and is reported; nothing is guessed. Members carrying
 `schema:value` are excluded and counted: in these records that property holds the nil token the
 loader writes for a pinned variable it could not supply, so they are placeholders.
@@ -149,18 +169,19 @@ nothing reads it and no tool rewrites it. Replace it with a new dated copy, neve
 |---|---|
 | names split into species and pattern | 1,280 (18,800 instances) |
 | instances left unfactored | 5,715 |
-| candidate properties | 1,199 (997 identified by description) |
-| properties reported for 3 or more species | 69 (18,364 instances) |
-| candidate RepresentedVariables | 2,407 |
-| candidates seen in one record / in ten or more | 842 / 391 |
+| candidate properties | 856 (687 identified by description); 1,199 before index and case factoring |
+| properties that are a numbered series | 25 (355 index values, 456 instances) |
+| properties reported for 3 or more species | 77 (18,476 instances) |
+| candidate RepresentedVariables | 2,395 |
+| candidates seen in one record / in ten or more | 838 / 392 |
 | species: elements / compounds / isotopes / ratios / labelled | 66 / 25 / 131 / 68 / 28 |
 
 **The Turtle:**
 
 | | count |
 |---|---|
-| property families (3 or more species) | 69 |
-| properties (label x species) | 1,431 (1,168 in a family) |
+| property families (3 or more species) | 77 |
+| properties (label x species) | 1,431 (1,220 in a family) |
 | represented variables (property x unit) | 1,465 (18,800 instances) |
 | unit type Analysis | 716 (14,783 instances) |
 | unit type Material | 485 (3,356 instances) |
@@ -170,11 +191,12 @@ nothing reads it and no tool rewrites it. Replace it with a new dated copy, neve
 | no quantity kind | 581 (8,068 instances) |
 | with a QUDT unit | 864 |
 | properties whose units give different quantity kinds | 34 |
-| candidates left out, no species | 942 (5,715 instances) |
+| candidates left out, no species | 930 (5,715 instances) |
 
-The 218 property labels with one or two species account for 263 of the properties and 264 of the
-represented variables, for 661 instances: a fifth of the properties, under 4% of the instances.
-They are the ones with no unit type.
+264 represented variables (661 instances, under 4%) have no unit type. They belong to the 167
+property labels with one or two species, and to the 8 families that index factoring created
+(`cup-volt-mass`, `volt-mass`, five `<El>-conc-line`, `sig-conc-lines`), which have no `FAMILY`
+row yet.
 
 Three findings to carry forward:
 
@@ -194,14 +216,18 @@ Three findings to carry forward:
 - **How a property is composed is barely stated.** `draft:constituent`, `draft:numerator` and
   `draft:denominator` are draft terms; nothing standard covers them. For a concentration only the
   constituent is written: `Fe wt%` does not say mass of iron over mass of what.
-- **Candidates with no species are left out**, 942 of them. The model does not exclude them — a
-  property needs no species — but they are 925 more property labels with no authored token.
+- **Candidates with no species are left out**, 930 of them. The model does not exclude them — a
+  property needs no species — but they are 612 more property labels with no authored token.
+- **What an index IS is not decided.** The 25 series index a particle and a measurement point,
+  a mass, an emission line, an aliquot, a pixel size and, in `delta{index}Zn`, an isotope. The
+  last is a species the species rule missed. 125 labels still match another once digits are
+  masked: series of two, and labels differing in an isotope.
 - **The property label is the record's own description**, misspellings included ("Flouresence
-  correction"), so two spellings of one property stay apart. 173 properties have exactly one
+  correction"), so two spellings of one property stay apart. 123 properties have exactly one
   species, usually because the description names it in words the split cannot remove.
 - **The one- and two-species properties are the noisy end, and the Turtle repeats their errors.**
-  Thirty-odd are one property split by a number the description carries (`voltage recorded for
-  the cup at mass 53 ...`, one per mass). Some descriptions contradict their column
+  A property split by a number the description carries (`voltage recorded for the cup at mass
+  53 ...`, one per mass) is now one where three or more share the wording. Some descriptions contradict their column
   (`140Ce/144Nd ratio` on a `146Nd/152Sm` column, `measurement of 109Bi isotope` on `209Bi`), and
   a typo makes a second property (`{species}( ratio measured on Counter`). Nothing corrects them.
 - **Units are not normalised.** `um` and `micrometers` both occur; 49 (property, species) pairs
