@@ -38,6 +38,15 @@ Whatever fails stays UNFACTORED and is reported as such -- never guessed. A toke
 number of 10 or more that is not an isotope (`Al3961`, `CO44`) is kept verbatim as `labelled`:
 it may be an emission line or a mass, and a pattern does not get to decide which.
 
+A NUMERIC INDEX IS FACTORED THE SAME WAY. `... at measurement point 1 on particle 47` and `...
+point 2 on particle 48` are one property reported per point and particle, so the number becomes
+`{index}` where at least MIN_SUPPORT texts differ in nothing else; see index_templates(). The
+index stays part of the candidate variable, as the species does. Properties are keyed WITHOUT
+REGARD TO CASE (`time`, `Time`), except a name that is nothing but a possible species token.
+
+EACH PROPERTY AND CANDIDATE LISTS ITS `recordIds`, the DOI of every record carrying it, so that
+`variable_similarity.py --measured` can ask whether one dataset carries two properties.
+
 Members carrying `schema:value` are excluded and counted: in these records that property holds
 the nil token the loader writes for a pinned variable it could not supply, so they are
 placeholders, not measured variables.
@@ -134,6 +143,79 @@ def _weak(label):
     return re.match(r"^[A-Z]\d*$", label) is not None
 
 
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def numbers(text):
+    """[(start, end)] of each number in `text` that could be an INDEX.
+
+    Not a number inside a piece of chemistry: an isotope or isotope ratio (`49Ti/47Ti`), or a
+    formula or labelled token (`H2O`, `Mg2852`). Those say WHAT was measured or by which line,
+    and stay literal. A one-letter symbol with a number (`P1`, `C2`) is NOT protected: it failed
+    as a species, and it is as likely a point or a channel.
+    """
+    protected = []
+    for m in _RATIO.finditer(text):
+        if _plausible(m.group(1), m.group(2)) and _plausible(m.group(3), m.group(4)):
+            protected.append(m.span())
+    for m in _ISOTOPE.finditer(text):
+        if _plausible(m.group(1), m.group(2)):
+            protected.append(m.span())
+    for m in _ISOTOPE_UPPER.finditer(text):
+        sym = m.group(1).capitalize()
+        if sym in ELEMENTS and _plausible(m.group(2), sym):
+            protected.append(m.span())
+    for m in _FORMULA.finditer(text):
+        if re.search(r"\d", m.group(0)) and not _weak(m.group(0)):
+            protected.append(m.span())
+    return [m.span() for m in _NUMBER.finditer(text)
+            if not any(a <= m.start() < b for a, b in protected)]
+
+
+def index_templates(texts):
+    """{text: (template, index values)} for each text that is one of a numbered SERIES.
+
+    `Biconical reflectance at measurement point 1 on particle 47` and `... point 2 on particle
+    48` are one property reported once per point and particle, exactly as `Fe Bg cnt` and `Mn Bg
+    cnt` are one property reported once per species. So a number is factored out to `{index}`
+    the way a species is factored out to `{species}`, and on the same evidence: only where the
+    text it leaves behind is shared by at least MIN_SUPPORT texts that differ in nothing else.
+    Two texts differing in a number are left alone, as two species sharing a template are.
+
+    A number that is the SAME in every member of the series is not an index and stays as
+    written: the `1` of `accuracy of 1%`, the `10` of `10-8 cm3/g`. Texts are compared without
+    regard to case.
+    """
+    groups = collections.defaultdict(lambda: collections.defaultdict(list))
+    for t in sorted(set(texts)):
+        spans = numbers(t)
+        if spans:
+            masked, last = [], 0
+            for a, b in spans:
+                masked.append(t[last:a])
+                last = b
+            masked.append(t[last:])
+            groups["\x00".join(masked).lower()][t.lower()].append((t, spans))
+    out = {}
+    for members in groups.values():
+        if len(members) < MIN_SUPPORT:
+            continue
+        every = [ts for same in members.values() for ts in same]
+        width = len(every[0][1])
+        varies = [len({t[spans[j][0]:spans[j][1]] for t, spans in every}) > 1
+                  for j in range(width)]
+        for t, spans in every:
+            parts, values, last = [], [], 0
+            for (a, b), v in zip(spans, varies):
+                if v:
+                    parts.append(t[last:a] + "{index}")
+                    values.append(t[a:b])
+                    last = b
+            parts.append(t[last:])
+            out[t] = ("".join(parts), tuple(values))
+    return out
+
+
 def fetch(limit=None):
     """Yield (record key, [technique names], [variableMeasured members]) from ada2."""
     try:
@@ -213,9 +295,9 @@ def build(records):
     bare_ok = {k for k, sp in per_record.items()
                if len(sp) >= MIN_SUPPORT and sum(not _weak(s) for s in sp) >= MIN_STRONG}
 
-    props = {}
-    variables = {}
-    unfactored = collections.defaultdict(lambda: {"instances": 0, "records": set()})
+    # First pass: the species, per row. The index series are found ACROSS the corpus, so they
+    # need every row's template and description before any property is keyed.
+    split = []    # (species, kind, template, description with the species factored, informative)
     factored_instances = 0
     for key, techs, name, unit, desc in rows:
         c = choice.get(name)
@@ -232,11 +314,35 @@ def build(records):
             factored_instances += 1
         informative = (desc_t.lower() not in _UNINFORMATIVE and desc_t.lower() != name.lower()
                        and desc_t.lower() != template.lower())
-        pkey = ("description", desc_t.lower()) if informative else ("name", template)
+        split.append((species, kind, template, desc_t, informative))
+
+    # Descriptions and column-name templates are two populations, and a series is looked for
+    # within each: a description is not one of a series because three column names are.
+    desc_index = index_templates(s[3] for s in split if s[4])
+    name_index = index_templates(s[2] for s in split)
+
+    # A name that is nothing but a possible species token keeps its case: `CO` is not `Co`.
+    bare_names = {n for n in names if any(c[2] == "{species}" for c in cands[n])}
+
+    props = {}
+    variables = {}
+    unfactored = collections.defaultdict(lambda: {"instances": 0, "records": set()})
+    for (key, techs, name, unit, desc), (species, kind, template, desc_t, informative) in zip(
+            rows, split):
+        template, name_idx = name_index.get(template, (template, ()))
+        desc_t, desc_idx = desc_index.get(desc_t, (desc_t, ())) if informative else (desc_t, ())
+        index = desc_idx if informative else name_idx
+        # WITHOUT REGARD TO CASE: `time` and `Time` are one property. See bare_names.
+        pkey = (("description", desc_t.lower()) if informative
+                else ("name", template if species is None and name in bare_names
+                      else template.lower()))
         p = props.setdefault(pkey, {
             "labels": collections.Counter(), "templates": collections.Counter(),
             "units": collections.Counter(), "species": set(), "records": set(),
+            "indices": set(),
             "techniques": collections.Counter(), "instances": 0})
+        if index:
+            p["indices"].add(index)
         p["labels"][desc_t if informative else template] += 1
         p["templates"][template] += 1
         p["units"][unit] += 1
@@ -246,7 +352,10 @@ def build(records):
             p["species"].add(species)
         for t in techs:
             p["techniques"][t] += 1
-        v = variables.setdefault((pkey, species, unit), {
+        # The index stays part of the VARIABLE, as the species does: a pattern cannot tell a
+        # particle number from the mass number in `delta66Zn`, and only the first is safe to
+        # collapse.
+        v = variables.setdefault((pkey, species, unit, index), {
             "kind": kind, "names": collections.Counter(), "records": set(), "instances": 0})
         v["names"][name] += 1
         v["instances"] += 1
@@ -262,18 +371,25 @@ def build(records):
         "property": label(k), "identifiedBy": k[0],
         "templates": [t for t, _ in sorted(p["templates"].items(), key=lambda kv: (-kv[1], kv[0]))],
         "units": dict(sorted(p["units"].items(), key=lambda kv: (-kv[1], kv[0]))),
-        "species": len(p["species"]), "instances": p["instances"], "records": len(p["records"]),
+        "species": len(p["species"]), "indices": len(p["indices"]),
+        "instances": p["instances"], "records": len(p["records"]),
+        # The DOI of each record, so that two properties can be asked whether one DATASET
+        # carries both -- the fact that separates two columns of one table from two
+        # laboratories' words for one column. A count cannot answer that.
+        "recordIds": sorted(p["records"]),
         "techniques": dict(sorted(p["techniques"].items(), key=lambda kv: (-kv[1], kv[0]))[:5]),
     } for k, p in props.items()), key=lambda d: (-d["species"], -d["instances"], d["property"]))
 
     out_vars = sorted(({
         "@type": ["cdi:RepresentedVariable"],
         "property": label(k[0]), "propertyIdentifiedBy": k[0][0],
-        "species": k[1], "speciesKind": v["kind"], "unit": k[2],
+        "species": k[1], "speciesKind": v["kind"], "unit": k[2], "index": list(k[3]),
         "instances": v["instances"], "records": len(v["records"]),
+        "recordIds": sorted(v["records"]),
         "names": [n for n, _ in sorted(v["names"].items(), key=lambda kv: (-kv[1], kv[0]))],
     } for k, v in variables.items()),
-        key=lambda d: (-d["instances"], d["property"], d["species"] or "", d["unit"]))
+        key=lambda d: (-d["instances"], d["property"], d["species"] or "", d["unit"],
+                       d["index"]))
 
     return {
         "generated_by": "tools/draft_measured_variable_registry.py",
@@ -292,6 +408,8 @@ def build(records):
             "property candidates": len(props),
             "properties identified by description": sum(k[0] == "description" for k in props),
             "properties reported for 3+ species": sum(len(p["species"]) >= 3 for p in props.values()),
+            "properties that are a numbered series": sum(bool(p["indices"]) for p in props.values()),
+            "index values across those series": sum(len(p["indices"]) for p in props.values()),
             "RepresentedVariable candidates": len(variables),
             "instances with no unit": sum(not r[3] for r in rows),
             "instances with no informative description": sum(

@@ -326,9 +326,7 @@ ABBREV = {
     "{species} ratio, normalized to 94Zr/90Zr corrected for background, mass bias and interferences": "rat-norm-94Zr-90Zr",
     "{species} ratio, normalized to 94Zr/90Zr corrected for background, mass bias and interferences, using 101Ru for Ru correction": "rat-norm-94Zr-90Zr-101Ru-corr",
     "{species} ratio, normalized to 94Zr/90Zr corrected for background, mass bias and interferences, using 99Ru for Ru correction": "rat-norm-94Zr-90Zr-99Ru-corr",
-    "{species} signal (lines 1-110), {species} concentration (lines 115-154)": "sig-conc-lines-1-154",
-    "{species} signal (lines 1-136), {species} concentration (lines 141-181)": "sig-conc-lines-1-181",
-    "{species} signal (lines 1-81), {species} concentration (lines 85-125)": "sig-conc-lines-1-125",
+    "{species} signal (lines 1-{index}), {species} concentration (lines {index}-{index})": "sig-conc-lines",
     "{species}( ratio measured on Counter": "rat-Counter-paren",
     "{species}/Cl concentration (atoms/g)": "{X}-over-Cl-conc-atoms-per-g",
     u"\u00b5{species}, 142Nd/144Nd normalised to NIST SRM 3147a": "mu{X}-142Nd-144Nd-norm-NIST-SRM3147a",
@@ -396,6 +394,11 @@ ABBREV_PATTERNS = [(re.compile(rx), repl) for rx, repl in (
     (r"^voltage recorded for the cup at mass (\d+) after electronic baseline correction$", r"cup-volt-mass\1"),
     (r"^voltage recorded (?:at|for) mass (\d+) after electronic baseline correction$", r"volt-mass\1"),
     (r"^([A-Z][a-z]?) concentration based on [A-Z][a-z]? (\d+) A line$", r"\1-conc-line\2"),
+    # the same three once the draft has factored the number out as `{index}` (three or more
+    # labels differing in nothing else); the rows above still serve a series of one or two
+    (r"^voltage recorded for the cup at mass \{index\} after electronic baseline correction$", "cup-volt-mass"),
+    (r"^voltage recorded (?:at|for) mass \{index\} after electronic baseline correction$", "volt-mass"),
+    (r"^([A-Z][a-z]?) concentration based on [A-Z][a-z]? \{index\} A line$", r"\1-conc-line"),
     (r"^([A-Z][a-z]?) abundance as oxide weight percent$", r"\1-abund-oxide-wt-pct"),
     (r"^\{species\} concentration based on ((?:[A-Z][a-z]?\d+(?:, | and )?)+) lines?$", _lines),
     (r"^\{species\} concentration in aliquot/sample based on ([A-Z][a-z]?\d+) line$", r"conc-aliq-line-\1"),

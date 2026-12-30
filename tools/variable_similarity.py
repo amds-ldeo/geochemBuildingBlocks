@@ -32,6 +32,12 @@ Usage:
     python tools/variable_similarity.py --dump-texts <texts.json>      # input for the embedder
     python tools/variable_similarity.py --vectors <vectors.npz> --out <file.sssom.tsv>
 
+    # the same passes over the PROPERTIES of the measured-variable draft; see
+    # load_measured_nodes() for what stands in for a definition there, and why the lexical
+    # flags are switched off
+    python tools/variable_similarity.py --measured docs/measured_variable_registry_draft.json \
+        --vectors <vectors.npz> --min-def 2 --min-name 2 --out <file.sssom.tsv>
+
 Needs numpy, which requirements.txt does not pin because nothing gated uses it.
 """
 import argparse
@@ -76,6 +82,61 @@ def load_nodes():
             "definitions": [d for d, _ in variants.most_common()],
             "tapps": sorted({r["tapp"] for r in use}),
             "retired": not live,
+        })
+    return nodes
+
+
+def load_measured_nodes(path):
+    """One node per PROPERTY of the measured-variable draft, for --measured.
+
+    The properties, not the candidate variables: the 2407 candidates differ mostly by species
+    (`Fe wt%`, `Mg wt%`), which any text model reports as near-identical and which says nothing.
+    A property has the species factored out to `{species}`, written `X` in the text embedded.
+
+    A measured property has NO DEFINITION apart from its label -- 997 of the 1199 labels ARE the
+    record's own description of the column. What stands in for the definition here is what else
+    the records say: the column-name templates and the units. So the "definition wording" score
+    of a measured pair compares column names and units, which is a weaker thing than comparing
+    two definitions, and the embedding carries most of the weight.
+
+    `tapps` holds the RECORDS (dataset DOIs) that carry the property, not its techniques. Two
+    properties in one record are two columns of one deposited table, which is the measured
+    counterpart of two labels in one technique's workbook: deliberate siblings, review group 2.
+    Technique would not do: two laboratories describing one column in different words land in
+    the same technique, and that is exactly the pair worth finding. So "techniques carrying
+    both" in the output reads "records carrying both" for this input.
+
+    A numbered series the draft factored is written with `N` where the number was.
+    """
+    import draft_measured_represented_variables as dmrv
+
+    doc = json.load(io.open(path, encoding="utf-8"))
+    if doc["properties"] and "recordIds" not in doc["properties"][0]:
+        sys.exit("%s predates recordIds; re-run draft_measured_variable_registry.py --out" % path)
+    nodes, seen = [], set()
+    for prop in doc["properties"]:
+        label = prop["property"]
+        # One label can be two entries, one taken from a description and one from a column
+        # name (10 labels today), so the source is part of the identity.
+        nid = base = "adadraft:property/%s/%s" % (prop["identifiedBy"], dmrv.slug(label))
+        # Five labels differ from another ONLY in punctuation (`Temperature of instrument` and
+        # `Temperature of instrument.`), which the slug drops. They stay separate nodes, with a
+        # numbered id, so that the pass reports each as the pair it is.
+        k = 1
+        while nid in seen:
+            k += 1
+            nid = "%s~%d" % (base, k)
+        seen.add(nid)
+        units = sorted(u for u in prop["units"] if u)
+        said = "Columns: %s." % "; ".join(prop["templates"])
+        if units:
+            said += " Units: %s." % ", ".join(units)
+        nodes.append({
+            "id": nid,
+            "name": label.replace("{species}", "X").replace("{index}", "N"),
+            "definitions": [said.replace("{species}", "X").replace("{index}", "N")],
+            "tapps": prop["recordIds"],
+            "retired": False,
         })
     return nodes
 
@@ -167,17 +228,23 @@ def review_group(nodes, p):
     return 0 if p["co"] == 0 else 2
 
 
-def write_sssom(path, nodes, pairs, key, measure):
+def write_sssom(path, nodes, pairs, key, measure, measured=False):
     with io.open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("# curie_map:\n")
-        f.write("#   ada: https://ada.astromat.org/metadata/\n")
+        if measured:
+            f.write("#   adadraft: https://ada.astromat.org/metadata/draft/\n")
+        else:
+            f.write("#   ada: https://ada.astromat.org/metadata/\n")
         f.write("#   skos: http://www.w3.org/2004/02/skos/core#\n")
         f.write("#   semapv: https://w3id.org/semapv/vocab/\n")
-        f.write("# mapping_set_title: Candidate same-concept pairs among gBB logical variables\n")
+        f.write("# mapping_set_title: Candidate same-concept pairs among %s\n"
+                % ("properties of ADA measured variables" if measured
+                   else "gBB logical variables"))
         f.write("# mapping_set_description: MACHINE-PREDICTED CANDIDATES FOR REVIEW. "
                 "Every row is skos:relatedMatch; a score ranks, it does not assert "
-                "equivalence. Subject and object ids are the PROPOSED ids of "
-                "tools/draft_variable_registry.py and are not minted anywhere.\n")
+                "equivalence. Subject and object ids are %s and are not minted anywhere.\n"
+                % ("built from the property labels of tools/draft_measured_variable_registry.py"
+                   if measured else "the PROPOSED ids of tools/draft_variable_registry.py"))
         # No mapping_date: the file is a function of the registries and the vectors, not of when
         # it was written, so two runs over the same inputs are byte-identical.
         f.write("# mapping_tool: tools/variable_similarity.py (%s)\n" % measure)
@@ -188,7 +255,8 @@ def write_sssom(path, nodes, pairs, key, measure):
                 " and ".join(p["why"]), p["lex"], p["name"])
             if p["mrank"] is not None:
                 note += "; each is within the other's %d nearest" % p["mrank"]
-            note += "; techniques carrying both %d of %d" % (p["co"], p["union"])
+            note += "; %s carrying both %d of %d" % (
+                "records" if measured else "techniques", p["co"], p["union"])
             for z in (x, y):
                 if z["retired"]:
                     note += "; '%s' is carried by no current workbook" % z["name"]
@@ -201,6 +269,9 @@ def write_sssom(path, nodes, pairs, key, measure):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--measured", metavar="DRAFT.json",
+                    help="take the nodes from the measured-variable draft's properties "
+                         "(docs/measured_variable_registry_draft.json) instead of the registries")
     ap.add_argument("--out", help="write the candidates as an SSSOM TSV")
     ap.add_argument("--dump-texts", help="write [{id, text}] for embed_variable_texts.py")
     ap.add_argument("--vectors", help="the .npz embed_variable_texts.py wrote")
@@ -215,7 +286,7 @@ def main():
                     help="each label must be within the other's K nearest (default 3)")
     a = ap.parse_args()
 
-    nodes = load_nodes()
+    nodes = load_measured_nodes(a.measured) if a.measured else load_nodes()
     n = len(nodes)
     if a.dump_texts:
         with io.open(a.dump_texts, "w", encoding="utf-8") as f:
@@ -224,8 +295,9 @@ def main():
     vectors = load_vectors(a.vectors, nodes) if a.vectors else None
     pairs, emb_sim = find_pairs(nodes, vectors, a.min_def, a.min_name, a.min_emb, a.mutual_k)
     key = "lex" if vectors is None else "emb"
+    said = "label + column names + units" if a.measured else "name + definition"
     measure = ("TF-IDF cosine over definition words and bigrams" if vectors is None
-               else "embedding cosine, nomic-embed-text-v1.5 over name + definition")
+               else "embedding cosine, nomic-embed-text-v1.5 over " + said)
     pairs.sort(key=lambda p: (review_group(nodes, p), -p[key], -p["name"]))
 
     print("nodes %d (retired %d); score: %s" % (n, sum(x["retired"] for x in nodes), measure))
@@ -247,7 +319,7 @@ def main():
             y["name"], " [retired]" if y["retired"] else ""))
 
     if a.out:
-        write_sssom(a.out, nodes, pairs, key, measure)
+        write_sssom(a.out, nodes, pairs, key, measure, bool(a.measured))
         print("\nwrote %d rows to %s" % (len(pairs), a.out))
 
 

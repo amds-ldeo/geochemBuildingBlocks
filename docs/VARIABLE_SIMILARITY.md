@@ -103,6 +103,63 @@ Retired labels are kept as nodes on purpose, as the check that the ranking works
 the 10 has a first- or second-nearest neighbour at 0.90 or above, and `Analyte Estimation Method` lands
 on `Target Species Estimation Method`, a rename the registry prototype already documents.
 
+## The same pass over the measured variables
+
+`--measured docs/measured_variable_registry_draft.json` takes the nodes from the PROPERTIES of
+the measured-variable draft (`docs/MEASURED_VARIABLES.md`) instead of the registries: 856
+properties against 285 labels. Run 2026-12-30.
+
+```
+python tools/variable_similarity.py --measured docs/measured_variable_registry_draft.json \
+    --top 0 --dump-texts <texts.json>
+<venv>/Scripts/python tools/embed_variable_texts.py <texts.json> <vectors.npz> --cache-dir <dir>
+python tools/variable_similarity.py --measured docs/measured_variable_registry_draft.json \
+    --vectors <vectors.npz> --min-def 2 --min-name 2 \
+    --out docs/variable_similarity_candidates.measured.embedding.sssom.tsv
+```
+
+Four things differ from the registry run, and they change what a row means:
+
+- **The properties are embedded, not the 2,395 candidate variables.** The candidates differ
+  mostly by species or index, which a text model reports as near-identical. `{species}` is
+  written `X` and `{index}` is written `N`.
+- **There is no definition.** 687 of the 856 labels ARE the record's description of the column.
+  The text embedded is the label, the column-name templates and the units.
+- **`--min-def 2 --min-name 2` switches the lexical flags off.** Left on, the "definition
+  wording" score compares column names and units and flags 4,205 pairs.
+- **The context is the RECORD, not the technique.** Two properties in one dataset are two
+  columns of one deposited table: deliberate siblings, the counterpart of two labels in one
+  technique's workbook. Technique would not do, because two laboratories describing one column
+  in different words land in the same technique, and that is the pair worth finding. The draft
+  lists each property's record DOIs (`recordIds`) for this.
+
+**Result: 810 pairs.**
+
+| | pairs | a sample of 30, taken evenly through the ranking |
+|---|---|---|
+| no record carries both | 450 | 11 one property, 7 one property at another index, 6 different, 6 arguable |
+| some record carries both | 360 | 0 one property |
+
+Record co-occurrence discriminates: every sampled pair found together in one dataset was a pair
+of siblings. They are a value and its error, an X and a Z coordinate, a sample and its blank,
+one ratio under two normalisations, a standard error and a standard deviation. So the review
+queue is the 450.
+
+"Another index" means the two labels differ in something the draft does not factor: a sample
+name (`... of aggregate sample OREX-...`), a gas (`Number of cycles for the argon analysis` /
+`... neon analysis`), an element written as a word. The different pairs in the 450 are mostly
+one emission line against two (`Mn concentration based on Mn 2576 A line` / `X concentration
+based on Mn2576 and Mn2605 lines`). The score ranks; it does not assert, here as above.
+
+**Before the draft factored a numeric index, this pass found that first.** Run over the 1,199
+properties the draft then had, 364 of 1,125 pairs differed only in a number and 28 only in case
+or punctuation, and 959 shared a technique, which showed technique does not discriminate. The
+draft tool now factors the index and ignores case, which is the 1,199 to 856. 14 pairs
+differing only in punctuation or a number remain among the 450: a series of one or two is not
+factored.
+
+The median pair scores 0.739 and the 99th percentile 0.884.
+
 ## Known limits
 
 - **Vocabulary concepts are not nodes.** Most `registry/vocab` concepts carry a label and no
