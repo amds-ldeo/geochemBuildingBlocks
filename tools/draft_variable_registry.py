@@ -46,8 +46,17 @@ increment, beside `property/stepSize`, the distance between map points.
 
 QUANTITY KIND. A data type does not state one: `number` is the type of a voltage and of a current
 alike. value_domain() reads what does, from the workbook row: a number with a unit gets a QUDT
-quantity kind through `UNITS`; a controlled list gets its term set as the value domain; anything
-else gets a data type and no kind. One variable has exactly one of the three.
+quantity kind through `UNITS`; a controlled list gets its term set as the value domain and the
+scale class `qudt:NominalScale`; anything else gets a data type and neither. One variable has
+exactly one of the three.
+
+QUDT has no quantity kind for a categorical value, by design: a kind is the kind of a MEASURABLE
+quantity. What it has instead is its levels of measurement -- `qudt:NominalScale`, `OrdinalScale`,
+`IntervalScale`, `RatioScale` -- so a term-list variable states that (Stephen, 2026-12-30). It is
+written in `cdif:unitOfMeasureKind`, the one slot that says what kind of values the variable takes,
+which is a STRETCH of a slot CDIF describes as a kind of unit of measure: CDIF's represented
+variable has no slot for a scale. Every term list is called nominal; none has been checked for
+being ordinal.
 
 UNIT TYPE. Every variable here is given `unitType/analysis`: these are parameters and columns of a
 PROCEDURE, so they describe the analysis, where the variables a dataset reports describe the
@@ -425,7 +434,8 @@ def value_domain(d):
       quantity     a number WITH A UNIT. The unit fixes the quantity kind (kV -> a potential),
                    so the kind goes in `cdif:unitOfMeasureKind` and the unit beside it.
       terms        a controlled list. The list is the value domain, so it goes in
-                   `cdif:takesSubstantiveValuesFrom`. There is no quantity kind to state.
+                   `cdif:takesSubstantiveValuesFrom`. There is no quantity kind to state, so
+                   the variable states its SCALE instead: `qudt:NominalScale`.
       everything   else -- a bare number, text, an identifier -- has neither. Only
                    `cdif:hasIntendedDataType` is written and no kind is claimed.
 
@@ -640,6 +650,9 @@ def build(defs, decisions):
             if unit:
                 var["cdif:simpleUnitOfMeasure"] = unit
         elif klass == "terms":
+            # Not a quantity, so no quantity kind: the level of measurement instead. See
+            # QUANTITY KIND in the module docstring for why it sits in this slot.
+            var["cdif:unitOfMeasureKind"] = {"@id": "qudt:NominalScale"}
             # CDIF's slot takes ONE value domain. No label names two term sets today (measured
             # 2026-12-30); if one ever does, it is reported and the slot is left empty.
             sets = sorted({r["termSet"] for r in grows if r["termSet"]})
@@ -855,6 +868,9 @@ def report(defs, properties, variables, conflicts):
     terms = [v for v in variables.values() if v["valueDomain"] == "terms"]
     print("  a term list, naming its term set   : %d of %d"
           % (sum(1 for v in terms if "cdif:takesSubstantiveValuesFrom" in v), len(terms)))
+    print("  a term list, on qudt:NominalScale  : %d of %d"
+          % (sum(1 for v in terms
+                 if v.get("cdif:unitOfMeasureKind") == {"@id": "qudt:NominalScale"}), len(terms)))
     print("  value domain differs among usages  : %d"
           % sum(1 for v in variables.values() if "valueDomainDisagrees" in v))
     review = sorted(v["schema:name"] for v in variables.values() if "unitTypeReview" in v)
@@ -880,6 +896,7 @@ CONTEXT = collections.OrderedDict((
     ("rdfs", "http://www.w3.org/2000/01/rdf-schema#"),
     ("unit", "http://qudt.org/vocab/unit/"),
     ("quantitykind", "http://qudt.org/vocab/quantitykind/"),
+    ("qudt", "http://qudt.org/schema/qudt/"),
 ))
 
 # What an instance would carry once the schemas follow this registry. NOT IMPLEMENTED: no emitter
@@ -890,8 +907,8 @@ TARGET_SHAPE = collections.OrderedDict((
                  "name, by a decision recorded in docs/variable_registry_decisions.json." % BASE),
     ("variable", "a cdi:RepresentedVariable in CDIF's cdifRepresentedVariable shape: the property "
                  "(cdif:usesConcept), a unit type (cdif:measures) and ONE of a quantity kind "
-                 "(cdif:unitOfMeasureKind), a term set (cdif:takesSubstantiveValuesFrom) or "
-                 "neither. See value_domain()."),
+                 "(cdif:unitOfMeasureKind), a term set (cdif:takesSubstantiveValuesFrom, with "
+                 "qudt:NominalScale in cdif:unitOfMeasureKind) or neither. See value_domain()."),
     ("specification", collections.OrderedDict((
         ("rule", "a schema:PropertyValueSpecification in a procedure DEFINES a variable. It "
                  "names its property with cdif:usesConcept, because schema.org gives "
