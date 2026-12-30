@@ -123,6 +123,12 @@ Both outputs are in `.gitignore`: nothing reads them, and committed they would g
 the records change. Both are byte-identical across runs over the same records, from any working
 directory. The JSON draft has three lists: `properties`, `variables` and `unfactored`.
 
+**One snapshot of the Turtle IS committed**, so that it can be cited and read without database
+access: [`measured_represented_variables_snapshot_2026-12-29.ttl`](measured_represented_variables_snapshot_2026-12-29.ttl),
+a byte-for-byte copy of the tool's output over the records as they stood on 2026-12-29
+(19,455 triples, 1,465 represented variables). It is dated because it is expected to go stale;
+nothing reads it and no tool rewrites it. Replace it with a new dated copy, never edit it.
+
 ## Measured results
 
 **The corpus** (7,888 records):
