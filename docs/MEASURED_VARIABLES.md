@@ -1,8 +1,8 @@
 # Measured variables — drafting RepresentedVariables from what the records carry
 
 **PROTOTYPE, report-only.** Two tools, `tools/draft_measured_variable_registry.py` and
-`tools/draft_iadopt_variable_sets.py`, derive candidate RepresentedVariables from the measured
-variables in ADA records and express the multi-species ones as I-ADOPT variable sets. Nothing
+`tools/draft_measured_represented_variables.py`, derive candidate RepresentedVariables from the
+measured variables in ADA records and write those that name a species in CDIF's shape. Nothing
 consumes their output: no schema reads it, neither is a stage of `regenerate.py`, and no workflow
 runs them. No identifier they write is minted. Every number below was measured against `ada2` on
 2026-12-29; re-measure before quoting one.
@@ -53,31 +53,58 @@ loader writes for a pinned variable it could not supply, so they are placeholder
 
 ## What the second tool does
 
-`draft_iadopt_variable_sets.py` reads the first tool's output (no database) and writes Turtle for
-every property reported for 3 or more species, in three layers:
+`draft_measured_represented_variables.py` reads the first tool's output (no database) and writes
+Turtle for every candidate that names a species.
 
-| layer | carries |
+**The model.** A variable is three things, and CDIF's `cdifRepresentedVariable` building block
+already has a slot for each, plus two for the representation:
+
+| aspect | slot on `cdi:RepresentedVariable` | example |
+|---|---|---|
+| the property | `cdif:usesConcept` → a `skos:Concept` | `wt% element [Fe]` |
+| the unit type: the kind of thing that carries the property | `cdif:measures` → a `cdi:UnitType` | Material |
+| the quantity kind | `cdif:unitOfMeasureKind` | `quantitykind:MassFraction` |
+| the unit | `cdif:describedUnitOfMeasure`, `cdif:simpleUnitOfMeasure` | `unit:PERCENT`, `wt%` |
+
+A record's column would point at one with `cdif:isDefinedByRepresentedVariable`, which
+`cdifInstanceVariable` already defines. Nothing here writes that link.
+
+**The species is part of the property**, not a thing the variable is about:
+
+| what is written | carries |
 |---|---|
-| `iop:VariableSet` | one `iop:hasApplicableProperty`, its `iop:hasApplicableObjectOfInterest` species, and its member variables (`ro:hasMember`, as the I-ADOPT documentation suggests) |
-| `iop:Variable` | property x species, no unit: exactly one `iop:hasProperty` and one `iop:hasObjectOfInterest` |
-| `cdi:RepresentedVariable` | that variable in ONE unit: `schema:unitText`, `qudt:hasUnit`, `qudt:hasQuantityKind`, the column names, instance and record counts; `skos:broader` to its variable |
+| a property FAMILY, where 3 or more species share one property | `skos:Concept`: `wt% element` |
+| a property | `skos:Concept`, `skos:broader` its family if it has one, and `draft:constituent` naming the species. An isotope RATIO carries `draft:numerator` and `draft:denominator` instead: how a ratio is formed is a fact about the property, not about the variable |
+| a represented variable | the property in ONE unit, with the four slots above, the column names, and instance and record counts |
 
-So `Fe wt%` is a represented variable with unit `PERCENT` and quantity kind `MassFraction`, under
-the variable "wt% element [Fe]", in the "wt% element" set. An isotope ratio is an
-`iop:AsymmetricSystem` with `iop:hasNumerator` and `iop:hasDenominator`.
+So `Fe wt%` and the same property in ppm are two represented variables on one property. A property
+reported for one or two species has no family, because a family of one declares nothing.
 
-The quantity kind sits on the represented variable and NOT in `iop:hasProperty`. That is
-deliberate: see "Relationship to I-ADOPT" below.
+**Unit type and quantity kind are AUTHORED, because no record states either.** The tool's `FAMILY`
+table gives each of the 69 multi-species properties a unit type and, where the label states one, a
+quantity kind. There are two unit types:
+
+| unit type | the property belongs to | examples |
+|---|---|---|
+| Material | the material analysed | a concentration, an isotope ratio, an ε or µ value |
+| Analysis | one analytical measurement | a count rate, a counting time, a correction factor, a detection limit, an uncertainty |
+
+A property with no row carries no unit type and is counted. The quantity kind is the one the unit
+text states (`wt%` says mass); failing that the one the label states (`abundance as weight
+percent`, reported in `percent`); failing that whatever QUDT offers for the unit.
 
 **IRI tokens are abbreviated from an authored table, not derived from the label.** A token
 spelled out from the label is too long to read
 (`1-sigma-error-of-X-ion-intensity-in-A-measured-on-Faraday-Cup`), so the tool's `ABBREV` table
-holds one short token per property label (`1s-err-ion-inten-A-Faraday`). A variable's token is
+holds one short token per property label (`1s-err-ion-inten-A-Faraday`). A property's token is
 that token with the species put where the table marks `{X}`, or appended where it marks none:
 `Isot-Rat` and `128Xe/132Xe` give `Isot-Rat-128Xe-over-132Xe`. A represented variable adds a unit
-token (`wt-pct-elem-Fe-wt-pct`). A property label that is NOT in the table falls back to its
-spelled-out label and is counted in the report, so add a row when that count is not zero. Tokens
-are asserted unique.
+token (`wt-pct-elem-Fe-wt-pct`). `ABBREV_PATTERNS` covers the few label families that differ
+only in a number (`voltage recorded for the cup at mass 53 ...` is `cup-volt-mass53`). A property
+label that neither holds falls back to its spelled-out label and is counted in the report, so add
+a row when that count is not zero. Tokens are asserted unique. Where a label already names an
+element the species is still appended (`aluminum-Al`): the label is the record's wording and the
+species is what the column name gave.
 
 ## How to run them
 
@@ -88,8 +115,8 @@ The first tool needs `psycopg2` (`pip install -r requirements-db.txt`) and conne
 ```
 python tools/draft_measured_variable_registry.py                 # measure and report
 python tools/draft_measured_variable_registry.py --out docs/measured_variable_registry_draft.json
-python tools/draft_iadopt_variable_sets.py                       # reads that draft; report only
-python tools/draft_iadopt_variable_sets.py --out docs/measured_variable_sets_draft.ttl
+python tools/draft_measured_represented_variables.py             # reads that draft; report only
+python tools/draft_measured_represented_variables.py --out docs/measured_represented_variables_draft.ttl
 ```
 
 Both outputs are in `.gitignore`: nothing reads them, and committed they would go stale whenever
@@ -122,43 +149,58 @@ directory. The JSON draft has three lists: `properties`, `variables` and `unfact
 | candidates seen in one record / in ten or more | 842 / 391 |
 | species: elements / compounds / isotopes / ratios / labelled | 66 / 25 / 131 / 68 / 28 |
 
-**The variable sets:**
+**The Turtle:**
 
 | | count |
 |---|---|
-| variable sets | 69 |
-| variables (property x species) | 1,168 |
-| represented variables (x unit) | 1,201 (18,139 instances) |
-| with a QUDT unit | 807 |
-| with a specific quantity kind | 301 |
-| with only `DimensionlessRatio` | 356 |
-| variables reported in more than one unit | 33 |
-| members left out, no species | 12 (225 instances) |
+| property families (3 or more species) | 69 |
+| properties (label x species) | 1,431 (1,168 in a family) |
+| represented variables (property x unit) | 1,465 (18,800 instances) |
+| unit type Analysis | 716 (14,783 instances) |
+| unit type Material | 485 (3,356 instances) |
+| no unit type: the property has no `FAMILY` row | 264 (661 instances) |
+| a specific quantity kind | 482 (7,890 instances) |
+| only `DimensionlessRatio` | 402 (2,842 instances) |
+| no quantity kind | 581 (8,068 instances) |
+| with a QUDT unit | 864 |
+| properties whose units give different quantity kinds | 34 |
+| candidates left out, no species | 942 (5,715 instances) |
 
-Two findings to carry forward:
+The 218 property labels with one or two species account for 263 of the properties and 264 of the
+represented variables, for 661 instances: a fifth of the properties, under 4% of the instances.
+They are the ones with no unit type.
 
+Three findings to carry forward:
+
+- **Most of what the columns report belongs to the measurement, not the material.** Of the 18,800
+  instances, 79% sit on the Analysis unit type and 18% on Material.
 - **The unit does not give the quantity kind.** `ppm` and `percent` do not say mass or amount, so
-  QUDT offers only `DimensionlessRatio` for them. Only unit text that states the kind (`wt%`)
-  yields a specific one.
-- **Quantity kind can change the variable, not only its representation.** The common multi-unit
-  case is a bare element column in both `wt%` and `at%`, which are different quantity kinds.
+  QUDT offers only `DimensionlessRatio` for them. Only unit text or a label that states the kind
+  (`wt%`, `weight percent`) yields a specific one.
+- **Quantity kind can change the property, not only its representation.** A bare element column
+  in both `wt%` and `at%` is two properties under this model; a concentration in `wt%` and `ppm`
+  may be one whose `ppm` basis is unstated. Both cases are in the 34, left as one concept.
 
 ## Known limits
 
-- **The species is the object of interest everywhere**, including for count rates, counting times
-  and correction factors, whose object is arguably the signal or the measurement. A one-off
-  keyword sort (not part of either tool) put about 15% of instances as a property of the sample,
-  62% on the measurement side and 23% with no species at all.
-- **The sample is not modelled.** `Fe wt%` does not say what the iron is in, so concentrations
-  carry no matrix or denominator. It would have to come from the record.
+- **The `FAMILY` rows are a first reading, unreviewed.** Putting an uncertainty or a detection
+  limit on the Analysis rather than on the Material is the arguable call among them.
+- **How a property is composed is barely stated.** `draft:constituent`, `draft:numerator` and
+  `draft:denominator` are draft terms; nothing standard covers them. For a concentration only the
+  constituent is written: `Fe wt%` does not say mass of iron over mass of what.
+- **Candidates with no species are left out**, 942 of them. The model does not exclude them — a
+  property needs no species — but they are 925 more property labels with no authored token.
 - **The property label is the record's own description**, misspellings included ("Flouresence
   correction"), so two spellings of one property stay apart. 173 properties have exactly one
   species, usually because the description names it in words the split cannot remove.
+- **The one- and two-species properties are the noisy end, and the Turtle repeats their errors.**
+  Thirty-odd are one property split by a number the description carries (`voltage recorded for
+  the cup at mass 53 ...`, one per mass). Some descriptions contradict their column
+  (`140Ce/144Nd ratio` on a `146Nd/152Sm` column, `measurement of 109Bi isotope` on `209Bi`), and
+  a typo makes a second property (`{species}( ratio measured on Counter`). Nothing corrects them.
 - **Units are not normalised.** `um` and `micrometers` both occur; 49 (property, species) pairs
-  appear in more than one unit; 95 represented variables carry unit text with no QUDT match.
+  appear in more than one unit; 169 represented variables carry unit text with no QUDT match.
 - **Species are local draft entities**, linked to no external vocabulary.
-- **`skos:broader` between the two variable layers is a placeholder.** Nothing standard links a
-  represented variable to an I-ADOPT variable.
 - **A token with a number of 10 or more that is not an isotope** (`Al3961`, `CO44`) is kept
   verbatim: it may be an emission line or a mass.
 - **The split was checked by reading the species lists and the unfactored names**, not by
@@ -166,41 +208,39 @@ Two findings to carry forward:
 - **The properties were not compared with the TAPP reported-property tables**, which organise the
   procedure side on the same property x species axis.
 
-## Relationship to I-ADOPT
+## Checked against CDIF's schema
+
+Every represented variable in the Turtle, rewritten as a JSON-LD node, validates against the
+vendored `cdifRepresentedVariable` schema (`snapshot-2026-12-16`): 1,465 nodes, 0 errors, with a
+deliberately wrong node failing as a control. That checks the SHAPE of the five slots. It says
+nothing about whether a unit type or quantity kind is the right one.
+
+## Why not I-ADOPT
 
 [I-ADOPT](https://github.com/i-adopt) publishes an ontology for decomposing a variable
-(`https://w3id.org/iadopt/ont`, v1.1.0: 9 classes, 17 object properties), a set of pattern
-decision records, and a corpus of 102 worked examples. The second tool was written after reading
-`ontology` at `604a560`, `patterns` at `65cb468`, `Corpus` at `7893df3` and `terminologies` at
-`615d527`. It uses the ontology's terms and none of its code or services.
+(`https://w3id.org/iadopt/ont`, v1.1.0), a set of pattern decision records, and a corpus of 102
+worked examples. The second tool first wrote its output in I-ADOPT terms
+(`tools/draft_iadopt_variable_sets.py` in git history): the species as `iop:hasObjectOfInterest`
+of an `iop:Variable`, an isotope ratio as an `iop:AsymmetricSystem`, one `iop:VariableSet` per
+multi-species property. That rendering was dropped on 2026-12-29, for these reasons:
 
-**Used**
+- **The species is not what carries the property.** A concentration is a property of the
+  material. I-ADOPT's reading makes the object of interest the species, or a species-in-matrix
+  system, and puts the numerator and denominator on the variable. Here they belong to the
+  property.
+- **Property and quantity kind share one slot.** I-ADOPT has only `iop:hasProperty`, and 61 of its
+  102 examples fill it with a QUDT quantity kind.
+- **There is no unit.** Its decision record on integrating units (011) is still pending.
+- **It excludes the method by design**, and most of what ADA columns report is measurement-side.
+  The corpus has no analytical-geochemistry example; its two geology entries are peak ground
+  acceleration and strike of bedding.
 
-- `iop:VariableSet` with its `hasApplicable…` properties, for one property over many species.
-- `iop:Variable`, `iop:Property`, `iop:Entity`, and `iop:AsymmetricSystem` for isotope ratios.
-- `ro:hasMember` from set to variable, and `skos:broader` between variables.
+Reviewed at `ontology` `604a560`, `patterns` `65cb468`, `Corpus` `7893df3` and `terminologies`
+`615d527`.
 
-**Deliberately different**
-
-- **Property and quantity kind are kept apart.** I-ADOPT has one slot, `iop:hasProperty`, and 61
-  of its 102 examples fill it with a QUDT quantity kind. Here the property is what the record
-  says is reported and the quantity kind is a separate statement on the represented variable.
-- **The unit is on the represented variable.** I-ADOPT leaves units out of a variable; its
-  decision record on integrating them (011) is still pending, and one option it considers leaves
-  the unit on the column, which is the arrangement used here.
-
-**Not used:** `iop:hasMatrix` and `iop:hasContextObject` (the sample is not modelled),
-`iop:Constraint` (free-text labels in the corpus, with the vocabulary question undecided),
-`iop:StatisticalModifier` (the corpus models uncertainty two different ways), the catalogue of
-terminologies, and the LLM decomposition service.
-
-**Where it does not fit.** I-ADOPT excludes the method by design, and most of what ADA columns
-report is measurement-side. The corpus has no analytical-geochemistry example; its two geology
-entries are peak ground acceleration and strike of bedding.
-
-**QUDT terms.** Every unit and quantity kind in the tool's `UNITS` table was checked against
-I-ADOPT's unit-to-property lookup (`terminologies/data/unit2property/qudt.csv`) or its corpus,
-except `FemtoA`, `NUM` and `UNITLESS`, which were confirmed only against the unit cache in
+**QUDT terms.** Every unit and quantity kind in the tool's `UNITS` and `FAMILY` tables was checked
+against I-ADOPT's unit-to-property lookup (`terminologies/data/unit2property/qudt.csv`) or its
+corpus, except `FemtoA`, `NUM` and `UNITLESS`, which were confirmed only against the unit cache in
 CDIF4EOSC's `cdif-repository-integrator`.
 
 ## Relationship to the other variable tools

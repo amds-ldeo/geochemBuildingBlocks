@@ -105,7 +105,7 @@ artifact.
 | [empa-to-epma-rename.md](empa-to-epma-rename.md) | the EMPA → EPMA rename, its scope and what is still outstanding |
 | [upstream-requests.md](upstream-requests.md) | table problems that belong to `amds-ldeo/tapp`, not here |
 | [VARIABLE_SIMILARITY.md](VARIABLE_SIMILARITY.md) | **PROTOTYPE, report-only** — ranking registry labels that may be one concept under two names, how to run it, and how it relates to CDIF4EOSC's `cdif-repository-integrator` |
-| [MEASURED_VARIABLES.md](MEASURED_VARIABLES.md) | **PROTOTYPE, report-only** — drafting RepresentedVariables from the measured variables in ADA records, expressing the multi-species ones as I-ADOPT variable sets, and how that relates to I-ADOPT |
+| [MEASURED_VARIABLES.md](MEASURED_VARIABLES.md) | **PROTOTYPE, report-only** — drafting RepresentedVariables from the measured variables in ADA records, writing those that name a species in CDIF's represented-variable shape (property, unit type, quantity kind), and why not I-ADOPT |
 | `TierImplementationPatterns.xlsx` | the canonical Protocol × Analysis tier matrix |
 
 Moved out of `CLAUDE.md` on 2026-10-25. These record measurements, decisions and history; `CLAUDE.md` keeps a short summary of each and says when to read it:
