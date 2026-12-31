@@ -177,7 +177,7 @@ nothing reads it and no tool rewrites it. Replace it with a new dated copy, neve
 |---|---|
 | names split into species and pattern | 1,280 (18,800 instances) |
 | instances left unfactored | 5,715 |
-| candidate properties | 856 (687 identified by description); 1,199 before index and case factoring |
+| candidate properties | 854 (685 identified by description); 856 before two descriptions were corrected, 1,199 before index and case factoring |
 | properties that are a numbered series | 25 (355 index values, 456 instances) |
 | properties reported for 3 or more species | 77 (18,476 instances) |
 | candidate RepresentedVariables | 2,395 |
@@ -189,15 +189,15 @@ nothing reads it and no tool rewrites it. Replace it with a new dated copy, neve
 | | count |
 |---|---|
 | property families (3 or more species) | 74 |
-| properties (label x species) | 1,356 (1,142 in a family) |
+| properties (label x species) | 1,356 (1,144 in a family) |
 | represented variables (property x unit) | 1,465 (18,800 instances) |
-| unit type Analysis | 638 (11,237 instances) |
-| unit type Material | 485 (3,356 instances) |
+| unit type Analysis | 640 (11,241 instances) |
+| unit type Material | 538 (3,544 instances) |
 | unit type Result | 78 (3,546 instances), on 26 result unit types |
-| no unit type: the property has no `FAMILY` row | 264 (661 instances) |
-| a specific quantity kind | 482 (7,890 instances) |
-| only `DimensionlessRatio` | 480 (6,388 instances) |
-| no quantity kind | 503 (4,522 instances) |
+| no unit type: the property has no `FAMILY` row | 209 (469 instances) |
+| a specific quantity kind | 684 (8,854 instances) |
+| only `DimensionlessRatio` | 301 (5,476 instances) |
+| no quantity kind | 480 (4,470 instances) |
 | with a QUDT unit | 864 |
 | properties whose units give different quantity kinds | 34 |
 | candidates left out, no species | 930 (5,715 instances) |
@@ -223,7 +223,7 @@ Three findings to carry forward:
 procedure parameters; nothing resolves there yet. The two lists share `unitType/analysis`, one
 node with one definition, and nothing else: the measured properties sit in the scheme
 `measuredProperties`, because `properties` is the procedure parameters' scheme. Read together
-the two files parse to 25,334 triples and 1,738 represented variables with no clash. The draft
+the two files parse to 25,414 triples and 1,738 represented variables with no clash. The draft
 terms (`draft:constituent`, `draft:analyte`, `draft:numerator`, `draft:denominator`, `draft:resultOf`) moved with the base, to
 `https://w3id.org/geochem/variable/terms/`. Each property and family carries its `skos:prefLabel`
 again as `rdfs:label`, and a `skos:note`: EMPTY, a slot for content a person adds later, as
@@ -284,6 +284,65 @@ qualifies; `docs/VARIABLE_RELATIONSHIP_HANDOVER.md` is the proposal for that, an
 record the existing `cdif:role: Attribute` and `cdif:qualifies` on the instance variable can say
 it.
 
+**Quantity kinds for the concentration families (2026-12-31).** "Concentration" and "abundance"
+name no quantity kind. The records use "concentration" for a mass ratio (ppm, wt%), a gas volume
+per gram and a count of atoms per gram, and "abundance" for a mass fraction, a mole fraction and
+an absolute amount in mol; "abundance in wt%" and "concentration of sample" in wt% are the same
+quantity. So each family is read from what its label and unit say the amount is divided by:
+
+| family | unit | quantity kind | variables (instances) |
+|---|---|---|---|
+| `calc-conc-ppm` | ppm | `MassFraction` | 120 (695) |
+| `conc-aliq-ICP` | ppm | `MassFraction` | 11 (44) |
+| `conc-sam` | wt%, ppm | `MassFraction` | 11 (44) |
+| five emission-line families, and the single-line properties of the same shape (`Fe-conc-line`, `Co-conc-line2286`) | ppm | `MassFraction` | 25 (105) |
+| `conc-cm3g-Counter` | 10-8 cm3/g | `AmountOfSubstancePerUnitMass` | 6 (12) |
+| `1s-tot-err-conc-cm3g-Counter` | 10-8 cm3/g | `AmountOfSubstancePerUnitMass` | 6 (12) |
+| `1s-unc-conc` | none stated | `AmountOfSubstancePerUnitMass` | 3 (8) |
+
+Three calls in that table are arguable, and each is stated beside `FAMILY` in the tool:
+
+- **ppm is read as a mass ratio.** A ppm is a ratio, so it cannot be a per-volume concentration,
+  and geochemistry means mass unless it says ppmv or ppma. Not checked for the two families
+  measured on a SOLUTION (`calc-conc-ppm`, `conc-aliq-ICP`), where a laboratory may write ppm for
+  mg/L.
+- **A gas volume per gram is an amount per mass**, not QUDT's kind for the bare unit,
+  `SpecificVolume`, which is the volume a material itself occupies. The same technique reports
+  mol/g in other records.
+- **An absolute uncertainty takes the kind of what it qualifies.** `1s-unc-conc` states no unit;
+  one file (`10.60707/1dst-en63`) shows a concentration of 3.50E+10 beside an error of 6.57E+08.
+
+The emission-line tokens come from `ABBREV_PATTERNS`, which `FAMILY` cannot name, so they have a
+row in a new `FAMILY_PATTERNS`. That row also gave those 25 variables the Material unit type.
+One of them, `Ca-conc-line-Ca3179`, is recorded in `gram` in four instances and is `MassFraction`
+all the same: the label says concentration and the record's unit contradicts it.
+
+**The concentration properties outside the families** (one or two species each) take the kind of
+the family they are a twin of: 21 more ppm variables are `MassFraction` (the other line-based
+and aliquot properties, and `conc-ICP`) and 7 are
+`AmountOfSubstancePerUnitMass` (the Faraday-cup twins of the two Counter families, and the
+atoms/g properties). `FAMILY` therefore now holds rows for properties that are not families; it
+is keyed by token, not by species count. All told, of the 214 concentration variables (999
+instances), 188 are `MassFraction` and 22 `AmountOfSubstancePerUnitMass`.
+
+**Four are deliberately left without a kind**: `sig-conc-lines` (three variables) and
+`sig-of-sig-conc-lines-1-125`. Each is one column that holds a signal in fA on some lines of the
+file and a concentration in mol/g on others, so two quantities share the variable and no one
+kind is true of it.
+
+**Corrected descriptions (Stephen, 2026-12-31).** A property label is the record's description,
+and the draft tool now reads three of them differently from how the records write them.
+`DESCRIPTION_FIXES` holds two, keyed by column name and description so a fix cannot reach
+another column: the `ExtCal.Average 140Ce (KED)` column is described in six records as
+"calculated concentraions of 140Ca in ppm" and the `Ce` column in six others as "... of Ca in
+ppm"; both name calcium on a cerium column. `DESCRIPTION_SPELLING` corrects "concentraions"
+wherever it occurs, to the singular "concentration": a species has one concentration at a time. 695 instances are affected (683 by the spelling alone), and the summary
+counts them. The two cerium properties had stood apart from their family because the species
+in the description did not match the column; they are now members of `calc-conc-ppm`, which is
+"calculated concentration of {species} in ppm". **The records themselves are unchanged** and
+still say calcium: that is a correction for whoever holds them, not something this draft can
+make.
+
 ## Known limits
 
 - **The `FAMILY` rows are a first reading, unreviewed.** Putting an uncertainty or a detection
@@ -298,7 +357,8 @@ it.
   last is a species the species rule missed. 125 labels still match another once digits are
   masked: series of two, and labels differing in an isotope.
 - **The property label is the record's own description**, misspellings included ("Flouresence
-  correction"), so two spellings of one property stay apart. 123 properties have exactly one
+  correction"), so two spellings of one property stay apart, except for the three corrections
+  described above. 121 properties have exactly one
   species, usually because the description names it in words the split cannot remove.
 - **The one- and two-species properties are the noisy end, and the Turtle repeats their errors.**
   A property split by a number the description carries (`voltage recorded for the cup at mass
