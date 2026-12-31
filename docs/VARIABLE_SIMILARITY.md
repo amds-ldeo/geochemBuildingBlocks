@@ -160,6 +160,60 @@ factored.
 
 The median pair scores 0.739 and the 99th percentile 0.884.
 
+## Comparing the two lists
+
+`--cross docs/variable_registry_draft.json`, with `--measured`, compares the measured
+properties AGAINST the procedure-parameter properties and keeps only pairs with one of each:
+856 x 273 = 233,688 pairs. Run 2026-12-30. Dump the texts and embed them with the same two
+options, because the node list is both lists together.
+
+```
+python tools/variable_similarity.py --measured docs/measured_variable_registry_draft.json \
+    --cross docs/variable_registry_draft.json --vectors <vectors.npz> \
+    --min-def 2 --min-name 2 \
+    --out docs/variable_similarity_candidates.cross.embedding.sssom.tsv
+```
+
+- The parameter nodes are read from the draft, not from the registries, so they carry the ids
+  that draft mints and a split label is the two properties it was decided to be.
+- Each node's neighbours are ranked WITHIN THE OTHER LIST. Ranked over everything, a node's
+  nearest three are its own list's near-duplicates and no cross-list pair is ever mutual.
+- There is no shared context to count: one list knows records, the other techniques.
+- Both lists' ids are under `https://w3id.org/geochem/variable/` (`gv:`). The measured ids are
+  `gv:measuredProperty/...`, built from the label, and are not nodes of the Turtle.
+
+**Result: 156 pairs, all read.** 107 measured labels against 76 parameter properties.
+
+| reading | pairs |
+|---|---|
+| one property | 16 |
+| arguable | 32 |
+| different | 108 |
+
+**The two lists barely overlap.** The 16 land on 11 parameter properties: `Sample Mass`,
+`Sample Aliquot Mass or Volume`, `Sample Dimensions`, `Sample Temperature`, `Chamber
+Pressure`, `Peak Counting Time`, `Beam Dwell Time Per Pixel`, `Mass Resolution Setting`,
+`Counting Statistics Error`, `Detection Limit` and `Goodness-of-Fit or Dispersion Statistic`.
+They are facts about the sample or the session, and quality statistics the workbooks key as
+reported properties. Nothing a dataset reports about its chemistry (a concentration, a ratio,
+a count rate) has a counterpart among the procedure parameters, which is as it should be.
+
+The arguable pairs are mostly one quantity at two scopes or in two forms: `Detection limit (3
+sigma)` / `EDS Detection Limit`, `power of the laser` / `Laser Energy`, `Sample ID during
+isotopic analysis` / `Sample Persistent Identifier`. The different pairs share a word and
+nothing else: `Peak x-ray count rate` / `Peak Counting Time`, `Reflectance at corresponding
+wavelength` / `Reflectance Standard`, `voltage recorded for mass N` / `X-ray Power`.
+
+Cross-list scores are lower than within either list: the median pair is 0.665, the 99th
+percentile 0.767 and the best pair 0.89. So the 0.80 floor binds here, where within a list the
+mutual rank does the work.
+
+**The label pass finds a few the embedding misses.** A one-word column name has too little
+text to be anyone's nearest neighbour: `Mount` / `Sample Mount`, `preparation` / `Sample
+Preparation Method`, `Number of cycles` / `Number of Cycles per Block` and `Temperature` /
+`Sample Temperature` are flagged by label similarity alone (run with `--min-emb 2` and the
+default `--min-name`, 77 pairs).
+
 ## Known limits
 
 - **Vocabulary concepts are not nodes.** Most `registry/vocab` concepts carry a label and no

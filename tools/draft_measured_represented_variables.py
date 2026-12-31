@@ -4,14 +4,16 @@
 Report-only, and a TRIAL of a modelling, not a registry. Reads the draft that
 `draft_measured_variable_registry.py --out` writes and emits Turtle. NOTHING consumes its output,
 it is not a stage of `regenerate.py`, and no workflow runs it. Every IRI it writes sits under
-`https://ada.astromat.org/metadata/draft/` and is minted nowhere.
+`https://w3id.org/geochem/variable/` and is minted nowhere.
 
 THE MODEL. A variable is three things, and CDIF's `cdifRepresentedVariable` building block
 already has a slot for each, plus two for the representation:
 
     the property        cdif:usesConcept            a skos:Concept: `wt% element [Fe]`
     the unit type       cdif:measures               a cdi:UnitType: the kind of thing that
-                                                    carries the property
+                                                    is the CARRIER of the property the
+                                                    variable's value specifies, qualifies
+                                                    or quantifies
     the quantity kind   cdif:unitOfMeasureKind      a QUDT quantity kind
     the unit            cdif:describedUnitOfMeasure a QUDT unit, and cdif:simpleUnitOfMeasure,
                                                     the unit text as the records write it
@@ -20,8 +22,9 @@ So `Fe wt%` is a cdi:RepresentedVariable using the property `wt% element [Fe]`, 
 unit type Material, of kind MassFraction, in PERCENT. `Fe wt%` and the same property in ppm are
 two represented variables on one property.
 
-THE SPECIES IS PART OF THE PROPERTY, not a thing the variable is about. `draft:constituent` on
-the property names it. An isotope RATIO is a property with `draft:numerator` and
+THE SPECIES IS PART OF THE PROPERTY, not a thing the variable is about. The property names it:
+`draft:constituent` where the material carries the property (iron in `Fe wt%`), `draft:analyte`
+where the analysis does (the element a count rate or a correction factor concerns). An isotope RATIO is a property with `draft:numerator` and
 `draft:denominator`: how a ratio is formed is a fact about the property, not about the variable.
 A property reported for MIN_SPECIES or more species also gets a FAMILY concept (`wt% element`),
 which its members point at with skos:broader; a family of one or two would declare nothing.
@@ -49,7 +52,8 @@ WHAT THIS DOES NOT DECIDE, and a reader should not take from the output:
 
   * The `FAMILY` rows are a first reading, unreviewed. Putting an UNCERTAINTY or a DETECTION
     LIMIT on the analysis rather than on the material is the arguable call among them.
-  * `draft:constituent`, `draft:numerator` and `draft:denominator` are draft terms. Nothing
+  * `draft:constituent`, `draft:analyte`, `draft:numerator` and `draft:denominator` are draft
+    terms. Nothing
     standard says how a property is composed, and for a concentration only the constituent is
     written: `Fe wt%` does not say mass of iron over mass of what.
   * ONE property can arrive in units that give TWO quantity kinds. A bare `Fe` column in `wt%`
@@ -94,7 +98,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFT = os.path.join(ROOT, "docs", "measured_variable_registry_draft.json")
-BASE = "https://ada.astromat.org/metadata/draft/"
+# The base draft_variable_registry.py uses for the procedure parameters, so the two lists share
+# one namespace and ONE pair of unit-type nodes (`unitType/analysis`, `unitType/material`).
+BASE = "https://w3id.org/geochem/variable/"
 MIN_SPECIES = 3
 
 _U, _K = "http://qudt.org/vocab/unit/", "http://qudt.org/vocab/quantitykind/"
@@ -358,7 +364,8 @@ FAMILY = {
     "1s-tot-err-rat-Counter": (_A, None), "1s-unc-activ": (_A, None), "1s-unc-conc": (_A, None),
     "2sd-mean-eps{X}": (_A, None), "2se-mass-bias-corr-rat": (_A, None),
     "2se-mean-eps{X}": (_A, None), "2se-mu{X}": (_A, None), "Isot-Rat": (_M, None),
-    "L-value": (_A, None), "Z-corr": (_A, None), "abs-corr": (_A, None),
+    "L-value": (_A, None), "Z-corr": (_A, "DimensionlessRatio"),
+    "abs-corr": (_A, "DimensionlessRatio"),
     "abund-in-wt-pct": (_M, "MassFraction"), "abund-mol": (_M, "AmountOfSubstance"),
     "abund-norm-molar": (_M, None), "abund-oxide-wt-pct": (_M, "MassFraction"),
     "abund-wt-pct": (_M, "MassFraction"), "aliq-num-ICP": (_A, None),
@@ -367,7 +374,8 @@ FAMILY = {
     "calc-err-RSD": (_A, None), "cation": (_M, None), "conc-aliq-ICP": (_M, None),
     "conc-cm3g-Counter": (_M, None), "conc-sam": (_M, None), "count-rate": (_A, "Frequency"),
     "counts-{X}-isot": (_A, "Count"), "det-lim": (_A, None), "det-lim-3s": (_A, None),
-    "eps{X}-bracket": (_M, None), "err-pct": (_A, None), "fluor-corr": (_A, None),
+    "eps{X}-bracket": (_M, None), "err-pct": (_A, None),
+    "fluor-corr": (_A, "DimensionlessRatio"),
     "ion-inten-A-Faraday": (_A, "ElectricCurrent"), "ion-inten-cps-Counter": (_A, "Frequency"),
     "ion-sig-cps": (_A, "Frequency"), "mass-pct-elem": (_M, "MassFraction"),
     "mass-pct-oxide": (_M, "MassFraction"), "max-curr-nA": (_A, "ElectricCurrent"),
@@ -382,6 +390,18 @@ FAMILY = {
     "wt-pct-oxide": (_M, "MassFraction"), "xray-cps-per-nA": (_A, None), "{X}": (_M, None),
 }
 assert set(FAMILY) <= set(ABBREV.values()), sorted(set(FAMILY) - set(ABBREV.values()))
+
+# A concept ABOVE families, so that a reader can tell a kind of property apart without reading
+# labels. token -> (label, definition, the FAMILY tokens under it). AUTHORED.
+PARENTS = {
+    "correction-factor": (
+        "Correction factor",
+        "A dimensionless factor applied to another result of the same analysis to correct it. "
+        "It is not itself a measurement of the material.",
+        ("Z-corr", "abs-corr", "fluor-corr")),
+}
+assert {t for _, _, fam in PARENTS.values() for t in fam} <= set(FAMILY)
+assert not set(PARENTS) & set(ABBREV.values())
 assert {t for t, _ in FAMILY.values()} <= set(UNIT_TYPES)
 
 
@@ -471,6 +491,7 @@ def model(draft):
                      if "{species}" in p["property"] else "%s [%s]" % (p["property"], v["species"]))
             prop = properties.setdefault(token, {
                 "token": token, "label": label, "family": family, "of": k,
+                "unitType": unit_type,
                 "species": v["species"], "speciesKind": v["speciesKind"]})
             assert (prop["of"], prop["species"]) == (k, v["species"]), \
                 "two properties share the token %s" % token
@@ -486,6 +507,8 @@ def model(draft):
                 "instances": v["instances"], "records": v["records"]})
         if family:
             families.append({"token": family, "label": p["property"],
+                             "parent": next((t for t, (_, _, fam) in sorted(PARENTS.items())
+                                             if abbr[k] in fam), None),
                              # the name patterns of its species members; a pattern without the
                              # placeholder belongs to a candidate that was left out
                              "templates": [t for t in p["templates"] if "{species}" in t],
@@ -519,7 +542,8 @@ def turtle(m):
         w.append("<%s>" % subject)
         w.append(" ;\n".join("    %s %s" % (p, o) for p, o in pairs) + " .\n")
 
-    w.append("# ---- unit types: the kind of thing that carries a property ----\n")
+    w.append("# ---- unit types: the kind of thing that is the carrier of the property a "
+             "variable's value specifies, qualifies or quantifies ----\n")
     for token in sorted(UNIT_TYPES):
         name, definition, beside = UNIT_TYPES[token]
         block("unitType/" + token, [("a", "cdi:UnitType"), ("schema:name", _lit(name)),
@@ -528,17 +552,31 @@ def turtle(m):
 
     w.append("# ---- properties: a family where %d or more species share one, then its members ----\n"
              % MIN_SPECIES)
-    block("properties", [("a", "skos:ConceptScheme"),
+    # Not `properties`: under the shared base that is the scheme of the procedure parameters.
+    block("measuredProperties", [("a", "skos:ConceptScheme"),
                          ("skos:prefLabel", _lit("ADA measured properties (draft)"))])
+
+    def labelled(label):
+        # As draft_variable_registry.py writes its properties: the preferred label again for a
+        # reader that looks for rdfs:label and not SKOS, and an EMPTY note, a slot for content
+        # a person adds later. Nothing fills it here.
+        return [("rdfs:label", _lit(label)), ("skos:note", '""')]
+
+    for token, (name, definition, _) in sorted(PARENTS.items()):
+        block("propertyFamily/" + token, [
+            ("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
+            ("skos:prefLabel", _lit(name))] + labelled(name) + [
+            ("skos:definition", _lit(definition))])
     for f in m["families"]:
         block("propertyFamily/" + f["token"], [
-            ("a", "skos:Concept"), ("skos:inScheme", "<properties>"),
-            ("skos:prefLabel", _lit(f["label"]))] + [
+            ("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
+            ("skos:prefLabel", _lit(f["label"]))] + labelled(f["label"]) + [
+            ("skos:broader", "<propertyFamily/%s>" % f["parent"])] * bool(f["parent"]) + [
             ("skos:altLabel", _lit(t)) for t in f["templates"] if t != f["label"]] + [
             ("draft:instances", str(f["instances"])), ("draft:records", str(f["records"]))])
     for p in m["properties"]:
-        pairs = [("a", "skos:Concept"), ("skos:inScheme", "<properties>"),
-                 ("skos:prefLabel", _lit(p["label"]))]
+        pairs = [("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
+                 ("skos:prefLabel", _lit(p["label"]))] + labelled(p["label"])
         if p["family"]:
             pairs.append(("skos:broader", "<propertyFamily/%s>" % p["family"]))
         if p["speciesKind"] == "isotope ratio":
@@ -546,7 +584,11 @@ def turtle(m):
             pairs += [("draft:numerator", "<species/%s>" % m["sslug"][num]),
                       ("draft:denominator", "<species/%s>" % m["sslug"][den])]
         else:
-            pairs.append(("draft:constituent", "<species/%s>" % m["sslug"][p["species"]]))
+            # Carbon is a CONSTITUENT of the material in `C wt%`. It is not a constituent of a
+            # count rate or a correction factor: there it is the ANALYTE the measurement
+            # concerns. Where no FAMILY row gives a unit type, the first reading is kept.
+            pairs.append(("draft:analyte" if p["unitType"] == "analysis" else "draft:constituent",
+                          "<species/%s>" % m["sslug"][p["species"]]))
         block("property/" + p["token"], pairs)
 
     w.append("# ---- species: draft entities, linked to no external vocabulary ----\n")
