@@ -159,7 +159,7 @@ ABBREV = {
     "Average {species} current of the sample during the run (in nano-Ampere)": "avg-curr-nA",
     "Average {species} signal intensity": "avg-sig-inten",
     "Background x-ray count rate": "bkg-xray-cps",
-    "calculated concentraions of {species} in ppm": "calc-conc-ppm",
+    "calculated concentrations of {species} in ppm": "calc-conc-ppm",
     "cation": "cation",
     "detection limit": "det-lim",
     "Detection limit (3 sigma)": "det-lim-3s",
@@ -307,8 +307,6 @@ ABBREV = {
     "aluminum": "aluminum",
     "average {species} concentration in aliquot/sample based on Co2286 line": "avg-conc-aliq-line-Co2286",
     "average {species} concentration in aliquot/sample based on Fe2382, Fe2598 and Fe2599 lines for {species}<15 ppm and Fe2598 line for {species}>15 ppm": "avg-conc-aliq-lines-Fe2382-Fe2598-Fe2599",
-    "calculated concentraions of 140Ca in ppm": "calc-conc-ppm-140Ca",
-    "calculated concentraions of Ca in ppm": "calc-conc-ppm-Ca",
     "carbon isotope value": "C-isot-val",
     "d {species}": "d{X}",
     "d {species} Mean": "d{X}-mean",
@@ -369,13 +367,31 @@ UNIT_TYPES = {
                "http://www.w3.org/ns/sosa/Result"),
 }
 
-# ABBREV token of a multi-species property -> (unit type, the quantity kind its LABEL states).
+# ABBREV token of a property -> (unit type, the quantity kind its LABEL states). Written for
+# the multi-species properties; a concentration reported for one or two species has a row too.
 # AUTHORED: no record states either. None where the label does not say.
 _M, _A, _R = "material", "analysis", "result"
+# THE CONCENTRATION FAMILIES (2026-12-31). "Concentration" names no quantity kind: the records
+# use it for a mass ratio, a gas volume per gram and a count of atoms per gram alike, so each
+# row is read from what the label and unit say the amount is divided by.
+#   `ppm`, and `wt%` beside it     MassFraction. A ppm is a ratio, so it is not a per-volume
+#                                  concentration, and in geochemistry it is by mass unless it
+#                                  says ppmv or ppma. NOT CHECKED for the two families measured
+#                                  on a SOLUTION (`calc-conc-ppm`, `conc-aliq-ICP`), where a
+#                                  laboratory may write ppm for mg/L.
+#   `10-8 cm3/g`, atoms/g          AmountOfSubstancePerUnitMass. A noble-gas volume at standard
+#                                  conditions is an amount of gas, which is why the same
+#                                  technique reports mol/g elsewhere; QUDT's kind for the bare
+#                                  unit, SpecificVolume, is the volume a material itself
+#                                  occupies per mass and would be the wrong concept.
+#   an absolute 1-sigma on either  the kind of the quantity it qualifies. `1s-unc-conc` states
+#                                  no unit; one file (10.60707/1dst-en63) shows a concentration
+#                                  of 3.50E+10 beside an error of 6.57E+08, so it is absolute.
+_PER_MASS = "AmountOfSubstancePerUnitMass"
 FAMILY = {
     "1s-err-Isot-Rat": (_A, None), "1s-err-ion-inten-A-Faraday": (_A, "ElectricCurrent"),
-    "1s-err-ion-inten-cps-Counter": (_A, "Frequency"), "1s-tot-err-conc-cm3g-Counter": (_A, None),
-    "1s-tot-err-rat-Counter": (_A, None), "1s-unc-activ": (_A, None), "1s-unc-conc": (_A, None),
+    "1s-err-ion-inten-cps-Counter": (_A, "Frequency"), "1s-tot-err-conc-cm3g-Counter": (_A, _PER_MASS),
+    "1s-tot-err-rat-Counter": (_A, None), "1s-unc-activ": (_A, None), "1s-unc-conc": (_A, _PER_MASS),
     "2sd-mean-eps{X}": (_A, None), "2se-mass-bias-corr-rat": (_A, None),
     "2se-mean-eps{X}": (_A, None), "2se-mu{X}": (_A, None), "Isot-Rat": (_M, None),
     "L-value": (_A, None), "Z-corr": (_R, "DimensionlessRatio"),
@@ -384,9 +400,9 @@ FAMILY = {
     "abund-norm-molar": (_M, None), "abund-oxide-wt-pct": (_M, "MassFraction"),
     "abund-wt-pct": (_M, "MassFraction"), "aliq-num-ICP": (_A, None),
     "avg-curr-nA": (_A, "ElectricCurrent"), "avg-sig-inten": (_A, None),
-    "bkg-xray-cps": (_A, None), "blank-over-sam": (_A, None), "calc-conc-ppm": (_M, None),
-    "calc-err-RSD": (_A, None), "cation": (_M, None), "conc-aliq-ICP": (_M, None),
-    "conc-cm3g-Counter": (_M, None), "conc-sam": (_M, None), "count-rate": (_A, "Frequency"),
+    "bkg-xray-cps": (_A, None), "blank-over-sam": (_A, None), "calc-conc-ppm": (_M, "MassFraction"),
+    "calc-err-RSD": (_A, None), "cation": (_M, None), "conc-aliq-ICP": (_M, "MassFraction"),
+    "conc-cm3g-Counter": (_M, _PER_MASS), "conc-sam": (_M, "MassFraction"), "count-rate": (_A, "Frequency"),
     "counts-{X}-isot": (_A, "Count"), "det-lim": (_A, None), "det-lim-3s": (_A, None),
     "eps{X}-bracket": (_M, None), "err-pct": (_A, None),
     "fluor-corr": (_R, "DimensionlessRatio"),
@@ -402,8 +418,21 @@ FAMILY = {
     "unc-ion-sig-cps": (_A, "Frequency"), "unk-k-rat": (_A, None),
     "wt-pct": (_M, "MassFraction"), "wt-pct-elem": (_M, "MassFraction"),
     "wt-pct-oxide": (_M, "MassFraction"), "xray-cps-per-nA": (_A, None), "{X}": (_M, None),
+    # concentration properties reported for one or two species: the twins of the families above
+    "conc-ICP": (_M, "MassFraction"), "Fe-conc-aliq-{X}-line": (_M, "MassFraction"),
+    "avg-conc-aliq-line-Co2286": (_M, "MassFraction"),
+    "avg-conc-aliq-lines-Fe2382-Fe2598-Fe2599": (_M, "MassFraction"),
+    "conc-atoms-per-g": (_M, _PER_MASS), "{X}-over-Cl-conc-atoms-per-g": (_M, _PER_MASS),
+    "conc-cm3g-Faraday": (_M, _PER_MASS), "1s-tot-err-conc-cm3g-Faraday": (_A, _PER_MASS),
+    # NOT given a kind: `sig-conc-lines` and `sig-of-sig-conc-lines-1-125`, one column that is a
+    # signal in fA on some lines of the file and a concentration in mol/g on others. Two
+    # quantities share the variable, so no one kind is true of it.
 }
 assert set(FAMILY) <= set(ABBREV.values()), sorted(set(FAMILY) - set(ABBREV.values()))
+# The same, for a token `ABBREV_PATTERNS` builds and `FAMILY` therefore cannot name: a
+# concentration read from emission lines, in ppm (`Fe-conc-line`, `Co-conc-line2286`,
+# `conc-line-Al3961`, `conc-aliq-line-Co2286`).
+FAMILY_PATTERNS = [(re.compile(r"^(?:[A-Z][a-z]?-)?conc(?:-aliq)?-line"), (_M, "MassFraction"))]
 
 # A concept ABOVE families, so that a reader can tell a kind of property apart without reading
 # labels. token -> (label, definition, the FAMILY tokens under it). AUTHORED.
@@ -553,7 +582,8 @@ def model(draft):
     for k in sorted(members, key=ftok.get):
         p, mine = props[k], members[k]
         family = ftok[k] if p["species"] >= MIN_SPECIES else None
-        unit_type, label_kind = FAMILY.get(abbr[k], (None, None))
+        unit_type, label_kind = FAMILY.get(abbr[k]) or next(
+            (row for rx, row in FAMILY_PATTERNS if rx.match(abbr[k])), (None, None))
         parent = next((t for t, (_, _, fam) in sorted(PARENTS.items()) if abbr[k] in fam), None)
         templates = [t for t in p["templates"] if "{species}" in t]
         carried = RESULT_CARRIER.get(abbr[k])

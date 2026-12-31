@@ -90,6 +90,26 @@ _FORMULA = re.compile(_B + r"(?:%s\d*)+" % _EL + _E)
 _PART = re.compile(r"(%s)(\d*)" % _EL)
 
 _UNINFORMATIVE = {"", "missing", "n/a", "none", "unknown"}
+
+# A description the records get WRONG, and what this draft reads in its place. AUTHORED
+# (Stephen, 2026-12-31). Keyed by (column name, description as the records write it), so a fix
+# cannot reach another column. The records themselves are NOT changed and still say calcium on
+# a cerium column; the summary counts the rows corrected, so the divergence stays a number.
+DESCRIPTION_FIXES = {
+    ("ExtCal.Average 140Ce (KED)", "calculated concentraions of 140Ca in ppm"):
+        "calculated concentrations of 140Ce in ppm",
+    ("Ce", "calculated concentraions of Ca in ppm"): "calculated concentrations of Ce in ppm",
+}
+# A misspelling, corrected wherever a description carries it.
+DESCRIPTION_SPELLING = {"concentraions": "concentrations"}
+
+
+def corrected(name, desc):
+    """The description to read for this column, and whether it differs from the record's."""
+    fixed = DESCRIPTION_FIXES.get((name, desc), desc)
+    for wrong, right in DESCRIPTION_SPELLING.items():
+        fixed = fixed.replace(wrong, right)
+    return fixed, fixed != desc
 _SURE = ("isotope", "isotope ratio")
 
 
@@ -244,7 +264,7 @@ def fetch(limit=None):
 
 def build(records):
     """The draft, as a plain dict. `records` is what fetch() yields."""
-    n_records = with_property = placeholders = 0
+    n_records = with_property = placeholders = n_corrected = 0
     rows = []     # (record, techniques, name, unit, description)
     for key, techs, vm in records:
         n_records += 1
@@ -258,8 +278,9 @@ def build(records):
                 continue
             unit = _ws(v.get("schema:unitText") if isinstance(v.get("schema:unitText"), str) else "")
             desc = v.get("schema:description")
-            rows.append((key, techs, _ws(name), "" if unit.lower() == "missing" else unit,
-                         _ws(desc if isinstance(desc, str) else "")))
+            desc, changed = corrected(_ws(name), _ws(desc if isinstance(desc, str) else ""))
+            n_corrected += changed
+            rows.append((key, techs, _ws(name), "" if unit.lower() == "missing" else unit, desc))
 
     names = sorted({r[2] for r in rows})
     cands = {n: candidates(n) for n in names}
@@ -414,6 +435,7 @@ def build(records):
             "instances with no unit": sum(not r[3] for r in rows),
             "instances with no informative description": sum(
                 r[4].lower() in _UNINFORMATIVE or r[4].lower() == r[2].lower() for r in rows),
+            "instances whose description was corrected (authored)": n_corrected,
         },
         "properties": out_props,
         "variables": out_vars,
