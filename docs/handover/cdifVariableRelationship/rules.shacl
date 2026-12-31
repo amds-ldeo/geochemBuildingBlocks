@@ -1,0 +1,67 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix cdi:    <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif:   <https://w3id.org/cdif/> .
+@prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
+
+# ------------------------------------------------------------
+# cdi:VariableRelationship — a directed, typed relation between
+# variables: "source <semantics> target".
+#
+# Two node shapes, value form first. tools/audit_shacl_coverage.py reads one
+# severity per node shape and keeps the LAST one it meets for a path, so a
+# Warning beside the Violations, or after them, makes it report every required
+# property as "Warning in SHACL".
+# ------------------------------------------------------------
+
+# -- VALUE FORM (Warning) --
+# Presence and value are separate so that a malformed value is not reported as
+# a missing property.
+
+cdifd:cdifVariableRelationshipSemanticsValueShape
+	a sh:NodeShape ;
+	sh:targetClass cdi:VariableRelationship ;
+	sh:property [
+		sh:path cdif:semantics ;
+		sh:or (
+			[ sh:nodeKind sh:IRI ]
+			[ sh:datatype xsd:string ; sh:minLength 1 ]
+			[ sh:class skos:Concept ]
+			[ sh:class schema:DefinedTerm ]
+		) ;
+		sh:severity sh:Warning ;
+		sh:message "cdif:semantics must be an IRI, a non-empty string, a skos:Concept, or a schema:DefinedTerm." ;
+	] ;
+	.
+
+# -- REQUIRED (Violation): what the JSON Schema requires --
+
+cdifd:cdifVariableRelationshipShape
+	a sh:NodeShape ;
+	sh:targetClass cdi:VariableRelationship ;
+	sh:property [
+		sh:path cdif:hasSourceVariable ;
+		sh:minCount 1 ;
+		sh:nodeKind sh:BlankNodeOrIRI ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:VariableRelationship must name at least one source variable via cdif:hasSourceVariable, as a node or an IRI." ;
+	] ;
+	sh:property [
+		sh:path cdif:hasTargetVariable ;
+		sh:minCount 1 ;
+		sh:nodeKind sh:BlankNodeOrIRI ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:VariableRelationship must name at least one target variable via cdif:hasTargetVariable, as a node or an IRI." ;
+	] ;
+	sh:property [
+		sh:path cdif:semantics ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:VariableRelationship must state exactly one relation type via cdif:semantics." ;
+	] ;
+	.

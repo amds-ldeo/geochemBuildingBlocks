@@ -82,7 +82,7 @@ already has a slot for each, plus two for the representation:
 | aspect | slot on `cdi:RepresentedVariable` | example |
 |---|---|---|
 | the property | `cdif:usesConcept` → a `skos:Concept` | `wt% element [Fe]` |
-| the unit type: the kind of thing that carries the property | `cdif:measures` → a `cdi:UnitType` | Material |
+| the unit type: the kind of thing that is the CARRIER of the property the variable's value specifies, qualifies or quantifies | `cdif:measures` → a `cdi:UnitType` | Material |
 | the quantity kind | `cdif:unitOfMeasureKind` | `quantitykind:MassFraction` |
 | the unit | `cdif:describedUnitOfMeasure`, `cdif:simpleUnitOfMeasure` | `unit:PERCENT`, `wt%` |
 
@@ -94,11 +94,17 @@ A record's column would point at one with `cdif:isDefinedByRepresentedVariable`,
 | what is written | carries |
 |---|---|
 | a property FAMILY, where 3 or more species share one property | `skos:Concept`: `wt% element` |
-| a property | `skos:Concept`, `skos:broader` its family if it has one, and `draft:constituent` naming the species. An isotope RATIO carries `draft:numerator` and `draft:denominator` instead: how a ratio is formed is a fact about the property, not about the variable |
+| a property | `skos:Concept`, `skos:broader` its family if it has one, and the species: `draft:constituent` where the material carries the property (iron in `Fe wt%`), `draft:analyte` where the analysis does (the element a count rate or a correction factor concerns). An isotope RATIO carries `draft:numerator` and `draft:denominator` instead: how a ratio is formed is a fact about the property, not about the variable |
 | a represented variable | the property in ONE unit, with the four slots above, the column names, and instance and record counts |
 
 So `Fe wt%` and the same property in ppm are two represented variables on one property. A property
 reported for one or two species has no family, because a family of one declares nothing.
+
+**Unit type is read as the carrier of the property** (Stephen, 2026-12-30), not as DDI-CDI's
+"class of objects of interest" nor as I-ADOPT's object of interest. It is the working test for a
+`FAMILY` row: ask what kind of thing HAS the property the value states. Iron mass fraction is
+carried by the material; a count rate, a detection limit or a correction factor by the analysis.
+It is also what decides `draft:constituent` against `draft:analyte`.
 
 **Unit type and quantity kind are AUTHORED, because no record states either.** The tool's `FAMILY`
 table gives each of the 69 multi-species properties a unit type and, where the label states one, a
@@ -187,8 +193,8 @@ nothing reads it and no tool rewrites it. Replace it with a new dated copy, neve
 | unit type Material | 485 (3,356 instances) |
 | no unit type: the property has no `FAMILY` row | 264 (661 instances) |
 | a specific quantity kind | 482 (7,890 instances) |
-| only `DimensionlessRatio` | 402 (2,842 instances) |
-| no quantity kind | 581 (8,068 instances) |
+| only `DimensionlessRatio` | 480 (6,388 instances) |
+| no quantity kind | 503 (4,522 instances) |
 | with a QUDT unit | 864 |
 | properties whose units give different quantity kinds | 34 |
 | candidates left out, no species | 930 (5,715 instances) |
@@ -214,12 +220,25 @@ Three findings to carry forward:
 procedure parameters; nothing resolves there yet. The two lists share `unitType/analysis`, one
 node with one definition, and nothing else: the measured properties sit in the scheme
 `measuredProperties`, because `properties` is the procedure parameters' scheme. Read together
-the two files parse to 25,691 triples and 1,738 represented variables with no clash. The draft
-terms (`draft:constituent`, `draft:numerator`, `draft:denominator`) moved with the base, to
+the two files parse to 25,778 triples and 1,738 represented variables with no clash. The draft
+terms (`draft:constituent`, `draft:analyte`, `draft:numerator`, `draft:denominator`) moved with the base, to
 `https://w3id.org/geochem/variable/terms/`. Each property and family carries its `skos:prefLabel`
 again as `rdfs:label`, and an EMPTY `skos:note` as a slot for content a person adds later, as
 the procedure-parameter properties do. The dated snapshot predates all of this and keeps the
 old base.
+
+**Analyte, and correction factors (2026-12-30).** Of the 1,431 properties, 647 name their
+species with `draft:analyte`, 544 with `draft:constituent` and 240 are ratios. The rule is the
+unit type: `analyte` where the `FAMILY` row says Analysis. 156 of the 544 have no `FAMILY` row
+and keep `constituent` only because nothing says otherwise.
+
+The three EPMA correction families (`abs-corr`, `Z-corr`, `fluor-corr`: 78 properties, 3,546
+instances) now state `quantitykind:DimensionlessRatio` and sit under a parent concept,
+`propertyFamily/correction-factor`, so that a reader can tell a correction from a measurement
+without reading labels. `PARENTS` in the tool is the authored table for such concepts. **What a
+correction is applied TO is still not stated.** DDI-CDI's `VariableRelationship` is the standard
+home for that link at this level and CDIF has no building block for it; in a dataset record the
+existing `cdif:role: Attribute` and `cdif:qualifies` on the instance variable can say it.
 
 ## Known limits
 
