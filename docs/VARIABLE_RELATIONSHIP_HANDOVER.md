@@ -1,5 +1,13 @@
 # Handover to metadataBuildingBlocks: a `cdifVariableRelationship` building block
 
+> **SUPERSEDED 2026-12-31.** The draft was taken into metadataBuildingBlocks and is under review
+> as [Cross-Domain-Interoperability-Framework/metadataBuildingBlocks#226](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/pull/226)
+> (branch `feat/variable-relationship`, `920cb57306` when this was written; open, not merged).
+> **Read the block there, not here.** It differs from this copy: each of `cdif:hasSourceVariable`
+> and `cdif:hasTargetVariable` is ONE object and no longer an array, so a relation among several
+> variables is several relationships, and its SHACL checks that each end is a variable. The copy
+> below is kept as the record of what was handed over and is not maintained.
+
 **From** the geochemBuildingBlocks variable-registry work, 2026-12-31. **For** whoever holds the
 metadataBuildingBlocks (mBB) session. Nothing here is committed in mBB; this repo only reads it.
 

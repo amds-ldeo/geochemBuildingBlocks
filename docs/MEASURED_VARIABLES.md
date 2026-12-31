@@ -94,7 +94,7 @@ A record's column would point at one with `cdif:isDefinedByRepresentedVariable`,
 | what is written | carries |
 |---|---|
 | a property FAMILY, where 3 or more species share one property | `skos:Concept`: `wt% element` |
-| a property | `skos:Concept`, `skos:broader` its family if it has one, and the species: `draft:constituent` where the material carries the property (iron in `Fe wt%`), `draft:analyte` where the analysis does (the element a count rate or a correction factor concerns). An isotope RATIO carries `draft:numerator` and `draft:denominator` instead: how a ratio is formed is a fact about the property, not about the variable |
+| a property | `skos:Concept`, `skos:broader` its family if it has one, and the species: `draft:constituent` where the material carries the property (iron in `Fe wt%`), `draft:analyte` where the analysis does (the element a count rate concerns). A property carried by a RESULT names no species: the species is on the carrier. An isotope RATIO carries `draft:numerator` and `draft:denominator` instead: how a ratio is formed is a fact about the property, not about the variable |
 | a represented variable | the property in ONE unit, with the four slots above, the column names, and instance and record counts |
 
 So `Fe wt%` and the same property in ppm are two represented variables on one property. A property
@@ -103,17 +103,19 @@ reported for one or two species has no family, because a family of one declares 
 **Unit type is read as the carrier of the property** (Stephen, 2026-12-30), not as DDI-CDI's
 "class of objects of interest" nor as I-ADOPT's object of interest. It is the working test for a
 `FAMILY` row: ask what kind of thing HAS the property the value states. Iron mass fraction is
-carried by the material; a count rate, a detection limit or a correction factor by the analysis.
+carried by the material; a count rate or a detection limit by the analysis; a ZAF correction
+factor by the k-ratio it corrects.
 It is also what decides `draft:constituent` against `draft:analyte`.
 
 **Unit type and quantity kind are AUTHORED, because no record states either.** The tool's `FAMILY`
 table gives each of the 69 multi-species properties a unit type and, where the label states one, a
-quantity kind. There are two unit types:
+quantity kind. There are three unit types:
 
 | unit type | the property belongs to | examples |
 |---|---|---|
 | Material | the material analysed | a concentration, an isotope ratio, an ε or µ value |
-| Analysis | one analytical measurement | a count rate, a counting time, a correction factor, a detection limit, an uncertainty |
+| Analysis | one analytical measurement | a count rate, a counting time, a detection limit, an uncertainty |
+| Result | a result the analysis produced: one value of another property | the absorption, atomic number and fluorescence corrections of an unknown k-ratio |
 
 A property with no row carries no unit type and is counted. The quantity kind is the one the unit
 text states (`wt%` says mass); failing that the one the label states (`abundance as weight
@@ -186,11 +188,12 @@ nothing reads it and no tool rewrites it. Replace it with a new dated copy, neve
 
 | | count |
 |---|---|
-| property families (3 or more species) | 77 |
-| properties (label x species) | 1,431 (1,220 in a family) |
+| property families (3 or more species) | 74 |
+| properties (label x species) | 1,356 (1,142 in a family) |
 | represented variables (property x unit) | 1,465 (18,800 instances) |
-| unit type Analysis | 716 (14,783 instances) |
+| unit type Analysis | 638 (11,237 instances) |
 | unit type Material | 485 (3,356 instances) |
+| unit type Result | 78 (3,546 instances), on 26 result unit types |
 | no unit type: the property has no `FAMILY` row | 264 (661 instances) |
 | a specific quantity kind | 482 (7,890 instances) |
 | only `DimensionlessRatio` | 480 (6,388 instances) |
@@ -220,11 +223,11 @@ Three findings to carry forward:
 procedure parameters; nothing resolves there yet. The two lists share `unitType/analysis`, one
 node with one definition, and nothing else: the measured properties sit in the scheme
 `measuredProperties`, because `properties` is the procedure parameters' scheme. Read together
-the two files parse to 25,778 triples and 1,738 represented variables with no clash. The draft
-terms (`draft:constituent`, `draft:analyte`, `draft:numerator`, `draft:denominator`) moved with the base, to
+the two files parse to 25,334 triples and 1,738 represented variables with no clash. The draft
+terms (`draft:constituent`, `draft:analyte`, `draft:numerator`, `draft:denominator`, `draft:resultOf`) moved with the base, to
 `https://w3id.org/geochem/variable/terms/`. Each property and family carries its `skos:prefLabel`
-again as `rdfs:label`, and an EMPTY `skos:note` as a slot for content a person adds later, as
-the procedure-parameter properties do. The dated snapshot predates all of this and keeps the
+again as `rdfs:label`, and a `skos:note`: EMPTY, a slot for content a person adds later, as
+the procedure-parameter properties do, except the six the tool's `NOTES` table fills. The dated snapshot predates all of this and keeps the
 old base.
 
 **Analyte, and correction factors (2026-12-30).** Of the 1,431 properties, 647 name their
@@ -235,10 +238,51 @@ and keep `constituent` only because nothing says otherwise.
 The three EPMA correction families (`abs-corr`, `Z-corr`, `fluor-corr`: 78 properties, 3,546
 instances) now state `quantitykind:DimensionlessRatio` and sit under a parent concept,
 `propertyFamily/correction-factor`, so that a reader can tell a correction from a measurement
-without reading labels. `PARENTS` in the tool is the authored table for such concepts. **What a
-correction is applied TO is still not stated.** DDI-CDI's `VariableRelationship` is the standard
-home for that link at this level and CDIF has no building block for it; in a dataset record the
-existing `cdif:role: Attribute` and `cdif:qualifies` on the instance variable can say it.
+without reading labels. `PARENTS` in the tool is the authored table for such concepts. That
+paragraph is superseded by the next one for everything but the quantity kind and the parent.
+
+**A correction factor is carried by the k-ratio it corrects (Stephen, 2026-12-31).** The three
+families are now three PROPERTIES, `property/abs-corr`, `property/Z-corr` and
+`property/fluor-corr`, in place of 78 per-element ones and their three families. The element
+moved to the carrier: the variable `C (A)` uses `property/abs-corr` and measures the unit type
+`unitType/result/unk-k-rat-C`, which is `skos:broader` the new `unitType/result` and
+`draft:resultOf` the property `property/unk-k-rat-C`, where `draft:analyte` names carbon. So
+there are 26 result unit types, one per element, each shared by its three corrections.
+`RESULT_CARRIER` in the tool is the authored table. The count of properties falls from 1,431 to
+1,356: 569 `draft:analyte`, 544 `draft:constituent`, 240 ratios, 3 with no species.
+
+**Which k-ratio, and which way the factors run, was MEASURED, and the first reading of the
+direction was wrong.** The files carry two k-ratios per element. `NOTES` in the tool states both
+in the `skos:note` of their families:
+
+| label | numerator | denominator |
+|---|---|---|
+| raw k-ratio, `Ix/Istd` | intensity of the element's line on the unknown | intensity of the same line on the standard that was measured |
+| unknown k-ratio, `Ix/Ipure` | the same | the intensity the pure element would give: seldom measured, it is the raw k-ratio times the standard k-factor (mass fraction of the element in the standard over its ZAF correction there) |
+
+Three University of Arizona files fetched from the archive (`10.60707/07wx-9c57`, `hksv-r156`,
+`zz0q-3p11`; only the tabular CSV of each, by range request) give, over the 480 values with
+wt% >= 1:
+
+| tested against the reported wt% | median ratio | range |
+|---|---|---|
+| 100 x (Ix/Ipure) / (Z x A x F) | 1.000 | 0.975 to 1.017 |
+| 100 x (Ix/Ipure) x Z x A x F | 0.59 to 0.78 by file | 0.23 to 1.09 |
+| 100 x (Ix/Istd) x Z x A x F | 1.8 to 2.6 by file | 0.68 to 12.0 |
+
+So the carrier is the unknown k-ratio, and the factors DIVIDE: these files report how the
+matrix changes the intensity relative to the pure element (`Ix/Ipure = C x Z x A x F`). The
+Probe for EPMA manual prints the reciprocal, one factor that multiplies, and reading that
+convention into these files predicted concentrations 22 to 41 percent low. All three files are
+one laboratory's; the other 64 records were not opened. The standard k-factor, the link between
+the two k-ratios, is not among the measured variables.
+
+**What this leaves for a `VariableRelationship`.** The carrier now says what a correction
+corrects, so that link no longer needs one. The chain raw k-ratio -> unknown k-ratio -> mass
+fraction still has no statement, nor does any uncertainty or detection limit say which result it
+qualifies; `docs/VARIABLE_RELATIONSHIP_HANDOVER.md` is the proposal for that, and in a dataset
+record the existing `cdif:role: Attribute` and `cdif:qualifies` on the instance variable can say
+it.
 
 ## Known limits
 

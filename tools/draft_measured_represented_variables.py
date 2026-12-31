@@ -24,7 +24,8 @@ two represented variables on one property.
 
 THE SPECIES IS PART OF THE PROPERTY, not a thing the variable is about. The property names it:
 `draft:constituent` where the material carries the property (iron in `Fe wt%`), `draft:analyte`
-where the analysis does (the element a count rate or a correction factor concerns). An isotope RATIO is a property with `draft:numerator` and
+where the analysis does (the element a count rate concerns). A property carried by a RESULT
+names no species: its unit type does (below). An isotope RATIO is a property with `draft:numerator` and
 `draft:denominator`: how a ratio is formed is a fact about the property, not about the variable.
 A property reported for MIN_SPECIES or more species also gets a FAMILY concept (`wt% element`),
 which its members point at with skos:broader; a family of one or two would declare nothing.
@@ -40,7 +41,16 @@ of the multi-species properties a unit type and, where the LABEL states one, a q
 
     material   the property belongs to the material analysed (a concentration, an isotope ratio)
     analysis   the property belongs to one analytical measurement (a count rate, a counting
-               time, a correction factor, a detection limit, an uncertainty)
+               time, a detection limit, an uncertainty)
+    result     the property belongs to a RESULT the analysis produced, one value of another
+               property. `RESULT_CARRIER` says which: the three ZAF correction factors are
+               carried by the unknown k-ratio (Ix/Ipure) of an element. Such a property is ONE
+               concept (`property/abs-corr`), and each variable measures a unit type of its
+               own, `unitType/result/unk-k-rat-C`, that is `draft:resultOf` the carrying
+               property, where the element is named
+
+`NOTES` fills the skos:note of the two k-ratio families, the three corrections and their parent
+with what each ratio's numerator and denominator are; every other note is empty.
 
 A property with no row carries NO unit type and is counted, so the gap is a number to act on.
 The quantity kind is the one the unit text states (`wt%` says mass); failing that the one the
@@ -52,8 +62,8 @@ WHAT THIS DOES NOT DECIDE, and a reader should not take from the output:
 
   * The `FAMILY` rows are a first reading, unreviewed. Putting an UNCERTAINTY or a DETECTION
     LIMIT on the analysis rather than on the material is the arguable call among them.
-  * `draft:constituent`, `draft:analyte`, `draft:numerator` and `draft:denominator` are draft
-    terms. Nothing
+  * `draft:constituent`, `draft:analyte`, `draft:resultOf`, `draft:numerator` and
+    `draft:denominator` are draft terms. Nothing
     standard says how a property is composed, and for a concentration only the constituent is
     written: `Fe wt%` does not say mass of iron over mass of what.
   * ONE property can arrive in units that give TWO quantity kinds. A bare `Fe` column in `wt%`
@@ -353,19 +363,23 @@ UNIT_TYPES = {
                  "One analytical measurement: a spot, a run, an acquisition. The property is a "
                  "property of that measurement or of its signal, not of the material.",
                  "http://www.w3.org/ns/sosa/Observation"),
+    "result": ("Result",
+               "A result an analysis produced: one value of another property. The property is a "
+               "property of that result, not of the measurement or of the material.",
+               "http://www.w3.org/ns/sosa/Result"),
 }
 
 # ABBREV token of a multi-species property -> (unit type, the quantity kind its LABEL states).
 # AUTHORED: no record states either. None where the label does not say.
-_M, _A = "material", "analysis"
+_M, _A, _R = "material", "analysis", "result"
 FAMILY = {
     "1s-err-Isot-Rat": (_A, None), "1s-err-ion-inten-A-Faraday": (_A, "ElectricCurrent"),
     "1s-err-ion-inten-cps-Counter": (_A, "Frequency"), "1s-tot-err-conc-cm3g-Counter": (_A, None),
     "1s-tot-err-rat-Counter": (_A, None), "1s-unc-activ": (_A, None), "1s-unc-conc": (_A, None),
     "2sd-mean-eps{X}": (_A, None), "2se-mass-bias-corr-rat": (_A, None),
     "2se-mean-eps{X}": (_A, None), "2se-mu{X}": (_A, None), "Isot-Rat": (_M, None),
-    "L-value": (_A, None), "Z-corr": (_A, "DimensionlessRatio"),
-    "abs-corr": (_A, "DimensionlessRatio"),
+    "L-value": (_A, None), "Z-corr": (_R, "DimensionlessRatio"),
+    "abs-corr": (_R, "DimensionlessRatio"),
     "abund-in-wt-pct": (_M, "MassFraction"), "abund-mol": (_M, "AmountOfSubstance"),
     "abund-norm-molar": (_M, None), "abund-oxide-wt-pct": (_M, "MassFraction"),
     "abund-wt-pct": (_M, "MassFraction"), "aliq-num-ICP": (_A, None),
@@ -375,7 +389,7 @@ FAMILY = {
     "conc-cm3g-Counter": (_M, None), "conc-sam": (_M, None), "count-rate": (_A, "Frequency"),
     "counts-{X}-isot": (_A, "Count"), "det-lim": (_A, None), "det-lim-3s": (_A, None),
     "eps{X}-bracket": (_M, None), "err-pct": (_A, None),
-    "fluor-corr": (_A, "DimensionlessRatio"),
+    "fluor-corr": (_R, "DimensionlessRatio"),
     "ion-inten-A-Faraday": (_A, "ElectricCurrent"), "ion-inten-cps-Counter": (_A, "Frequency"),
     "ion-sig-cps": (_A, "Frequency"), "mass-pct-elem": (_M, "MassFraction"),
     "mass-pct-oxide": (_M, "MassFraction"), "max-curr-nA": (_A, "ElectricCurrent"),
@@ -403,6 +417,62 @@ PARENTS = {
 assert {t for _, _, fam in PARENTS.values() for t in fam} <= set(FAMILY)
 assert not set(PARENTS) & set(ABBREV.values())
 assert {t for t, _ in FAMILY.values()} <= set(UNIT_TYPES)
+
+# A property carried by a RESULT says which result: FAMILY token -> the FAMILY token of the
+# property whose value carries it. The species then belongs to the carrier and the property is
+# ONE concept, not one per species: the absorption correction of the unknown k-ratio of carbon.
+# AUTHORED (Stephen, 2026-12-31), and MEASURED the same day on three University of Arizona files
+# fetched from the archive (10.60707/07wx-9c57, hksv-r156, zz0q-3p11): over the 480 values with
+# wt% >= 1, 100 x (Ix/Ipure) / (Z x A x F) is the reported wt% to a median ratio of 1.000
+# (0.975 to 1.017, the k-ratios being rounded to four places). Against Ix/Istd nothing fits. The
+# factors DIVIDE: these files report how the matrix changes the intensity, where Probe for EPMA
+# prints the reciprocal, one factor that multiplies. Assuming the multiplying form gave 0.59-0.78.
+RESULT_CARRIER = {"Z-corr": "unk-k-rat", "abs-corr": "unk-k-rat", "fluor-corr": "unk-k-rat"}
+assert set(RESULT_CARRIER) == {t for t, (u, _) in FAMILY.items() if u == _R}
+assert set(RESULT_CARRIER.values()) <= set(FAMILY)
+
+_ZAF = ("One of the three ZAF matrix correction factors, which relate the unknown k-ratio of an "
+        "element (Ix/Ipure) to its mass fraction C in the specimen. As the ADA files report "
+        "them, the factor is the amount by which the matrix changes the intensity relative to "
+        "the pure element: Ix/Ipure = C x Z x A x F, so C = (Ix/Ipure) / (Z x A x F), and a value "
+        "below 1 means the matrix lowers the intensity. Some software reports the reciprocal, a "
+        "factor that multiplies the k-ratio. Each depends on the composition of the specimen, so "
+        "it is calculated, by iteration, and not measured.")
+# skos:note for a family, a parent or a result-carried property, by token. AUTHORED, from the
+# Probe for EPMA manual (v. 14.2.6: glossary, and the analysis printout on its pages 250-252).
+NOTES = {
+    "raw-k-rat": (
+        "Ix/Istd. Numerator: the X-ray intensity of the element's line measured on the unknown. "
+        "Denominator: the intensity of the same line measured on the standard assigned to that "
+        "element, which is often a compound and not the pure element. Both are net count rates, "
+        "corrected for background, dead time, beam drift and interferences. No matrix correction "
+        "has been applied. Against a pure-element standard it approximates the mass fraction of "
+        "the element (Castaing's first approximation)."),
+    "unk-k-rat": (
+        "Ix/Ipure. Numerator: the X-ray intensity of the element's line measured on the unknown. "
+        "Denominator: the intensity the pure element would give under the same conditions. That "
+        "is seldom measured: the ratio is the raw k-ratio (Ix/Istd) multiplied by the standard "
+        "k-factor, which is the mass fraction of the element in the standard divided by the ZAF "
+        "correction for the element in the standard. Divided by the product of the atomic "
+        "number, absorption and fluorescence correction factors reported beside it, it gives the "
+        "mass fraction of the element: C = (Ix/Ipure) / (Z x A x F). The standard k-factor "
+        "itself is not among the measured variables."),
+    "Z-corr": (
+        "The Z of ZAF: corrects for the effect of the mean atomic number of the specimen on how "
+        "many X-rays the beam generates (electron backscatter and stopping power). " + _ZAF),
+    "abs-corr": (
+        "The A of ZAF: corrects for the absorption, inside the specimen, of the element's "
+        "characteristic X-rays on their way to the detector. " + _ZAF),
+    "fluor-corr": (
+        "The F of ZAF: corrects for characteristic X-rays of the element excited by X-rays from "
+        "other elements in the specimen and not by the beam (secondary fluorescence). " + _ZAF),
+    "correction-factor": (
+        "In electron microprobe analysis the chain is: raw k-ratio (Ix/Istd) x standard k-factor "
+        "= unknown k-ratio (Ix/Ipure); unknown k-ratio / (Z x A x F) = mass fraction. The "
+        "factors under this concept are carried by the unknown k-ratio they correct, so the "
+        "element is named on that carrier and not on the factor."),
+}
+assert set(NOTES) <= set(FAMILY) | set(PARENTS)
 
 
 def _lines(m):
@@ -479,43 +549,59 @@ def model(draft):
     sslug = {sp: slug(sp) for sp in species}
     _distinct(sslug.values(), "species")
 
-    families, properties, represented = [], {}, []
+    families, properties, represented, carriers = [], {}, [], set()
     for k in sorted(members, key=ftok.get):
         p, mine = props[k], members[k]
         family = ftok[k] if p["species"] >= MIN_SPECIES else None
         unit_type, label_kind = FAMILY.get(abbr[k], (None, None))
+        parent = next((t for t, (_, _, fam) in sorted(PARENTS.items()) if abbr[k] in fam), None)
+        templates = [t for t in p["templates"] if "{species}" in t]
+        carried = RESULT_CARRIER.get(abbr[k])
+        if carried:
+            family = None       # one property stands where the family and its members stood
         for v in mine:
             sp = slug(v["species"], "-over-")
             token = (abbr[k].replace("{X}", sp) if "{X}" in abbr[k] else "%s-%s" % (abbr[k], sp))
             label = (p["property"].replace("{species}", v["species"])
                      if "{species}" in p["property"] else "%s [%s]" % (p["property"], v["species"]))
-            prop = properties.setdefault(token, {
-                "token": token, "label": label, "family": family, "of": k,
-                "unitType": unit_type,
-                "species": v["species"], "speciesKind": v["speciesKind"]})
-            assert (prop["of"], prop["species"]) == (k, v["species"]), \
-                "two properties share the token %s" % token
+            if carried:
+                carrier = "%s-%s" % (carried, sp)
+                carriers.add(carrier)
+                prop = properties.setdefault(abbr[k], {
+                    "token": abbr[k], "label": p["property"], "family": None, "of": k,
+                    "unitType": unit_type, "species": None, "speciesKind": None,
+                    "parent": parent, "templates": templates})
+                assert prop["of"] == k, "two properties share the token %s" % abbr[k]
+            else:
+                carrier = None
+                prop = properties.setdefault(token, {
+                    "token": token, "label": label, "family": family, "of": k,
+                    "unitType": unit_type,
+                    "species": v["species"], "speciesKind": v["speciesKind"]})
+                assert (prop["of"], prop["species"]) == (k, v["species"]), \
+                    "two properties share the token %s" % token
             unit, unit_kind = UNITS.get(v["unit"], (None, None))
             represented.append({
                 "token": token + ("-" + (UNIT_TOKENS.get(v["unit"]) or slug(v["unit"]))
                                   if v["unit"] else ""),
-                "property": token, "label": v["names"][0], "names": v["names"][1:],
-                "unitType": unit_type, "unitText": v["unit"], "unit": unit,
+                "property": prop["token"], "label": v["names"][0], "names": v["names"][1:],
+                "unitType": unit_type, "carrier": carrier, "unitText": v["unit"], "unit": unit,
                 # what the unit text states, else what the label states, else what QUDT offers
                 "kind": (unit_kind if unit_kind not in (None, "DimensionlessRatio")
                          else label_kind or unit_kind),
                 "instances": v["instances"], "records": v["records"]})
         if family:
-            families.append({"token": family, "label": p["property"],
-                             "parent": next((t for t, (_, _, fam) in sorted(PARENTS.items())
-                                             if abbr[k] in fam), None),
+            families.append({"token": family, "label": p["property"], "parent": parent,
                              # the name patterns of its species members; a pattern without the
                              # placeholder belongs to a candidate that was left out
-                             "templates": [t for t in p["templates"] if "{species}" in t],
+                             "templates": templates,
                              "instances": sum(v["instances"] for v in mine),
                              "records": p["records"]})
     _distinct([r["token"] for r in represented], "represented variables")
+    # a carrier is a result OF a property; one the records never report is counted, not invented
     return {"families": families,
+            "carriers": {c: properties[c]["label"] if c in properties else None
+                         for c in sorted(carriers)},
             "properties": sorted(properties.values(), key=lambda x: x["token"]),
             "represented": sorted(represented, key=lambda r: r["token"]),
             "species": species, "sslug": sslug, "no_species": no_species,
@@ -549,6 +635,12 @@ def turtle(m):
         block("unitType/" + token, [("a", "cdi:UnitType"), ("schema:name", _lit(name)),
                                     ("cdif:definition", _lit(definition)),
                                     ("rdfs:seeAlso", "<%s>" % beside)])
+    for c, label in m["carriers"].items():
+        # the kind of result that carries a property: every value of ONE other property
+        block("unitType/result/" + c, [
+            ("a", "cdi:UnitType"), ("schema:name", _lit(label or c)),
+            ("skos:broader", "<unitType/result>")] + [
+            ("draft:resultOf", "<property/%s>" % c)] * bool(label))
 
     w.append("# ---- properties: a family where %d or more species share one, then its members ----\n"
              % MIN_SPECIES)
@@ -556,30 +648,35 @@ def turtle(m):
     block("measuredProperties", [("a", "skos:ConceptScheme"),
                          ("skos:prefLabel", _lit("ADA measured properties (draft)"))])
 
-    def labelled(label):
+    def labelled(label, token=None):
         # As draft_variable_registry.py writes its properties: the preferred label again for a
-        # reader that looks for rdfs:label and not SKOS, and an EMPTY note, a slot for content
-        # a person adds later. Nothing fills it here.
-        return [("rdfs:label", _lit(label)), ("skos:note", '""')]
+        # reader that looks for rdfs:label and not SKOS, and a note. The note is EMPTY, a slot
+        # for content a person adds later, except where `NOTES` holds one for the token.
+        return [("rdfs:label", _lit(label)), ("skos:note", _lit(NOTES.get(token, "")))]
 
     for token, (name, definition, _) in sorted(PARENTS.items()):
         block("propertyFamily/" + token, [
             ("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
-            ("skos:prefLabel", _lit(name))] + labelled(name) + [
+            ("skos:prefLabel", _lit(name))] + labelled(name, token) + [
             ("skos:definition", _lit(definition))])
     for f in m["families"]:
         block("propertyFamily/" + f["token"], [
             ("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
-            ("skos:prefLabel", _lit(f["label"]))] + labelled(f["label"]) + [
+            ("skos:prefLabel", _lit(f["label"]))] + labelled(f["label"], f["token"]) + [
             ("skos:broader", "<propertyFamily/%s>" % f["parent"])] * bool(f["parent"]) + [
             ("skos:altLabel", _lit(t)) for t in f["templates"] if t != f["label"]] + [
             ("draft:instances", str(f["instances"])), ("draft:records", str(f["records"]))])
     for p in m["properties"]:
         pairs = [("a", "skos:Concept"), ("skos:inScheme", "<measuredProperties>"),
-                 ("skos:prefLabel", _lit(p["label"]))] + labelled(p["label"])
-        if p["family"]:
-            pairs.append(("skos:broader", "<propertyFamily/%s>" % p["family"]))
-        if p["speciesKind"] == "isotope ratio":
+                 ("skos:prefLabel", _lit(p["label"]))]
+        # a result-carried property is ONE concept and takes the note its family would have had
+        pairs += labelled(p["label"], p["token"] if not p["species"] else None)
+        if p["family"] or p.get("parent"):
+            pairs.append(("skos:broader", "<propertyFamily/%s>" % (p["family"] or p["parent"])))
+        pairs += [("skos:altLabel", _lit(t)) for t in p.get("templates", ())]
+        if not p["species"]:
+            pass                # the species is named on the carrier, not here
+        elif p["speciesKind"] == "isotope ratio":
             num, den = p["species"].split("/")
             pairs += [("draft:numerator", "<species/%s>" % m["sslug"][num]),
                       ("draft:denominator", "<species/%s>" % m["sslug"][den])]
@@ -602,7 +699,8 @@ def turtle(m):
         pairs += [("cdif:displayLabel", _lit(n)) for n in r["names"]]
         pairs.append(("cdif:usesConcept", "<property/%s>" % r["property"]))
         if r["unitType"]:
-            pairs.append(("cdif:measures", "<unitType/%s>" % r["unitType"]))
+            pairs.append(("cdif:measures", "<unitType/%s>" % "/".join(
+                [r["unitType"]] + [r["carrier"]] * bool(r["carrier"]))))
         if r["kind"]:
             pairs.append(("cdif:unitOfMeasureKind", "quantitykind:" + r["kind"]))
         if r["unit"]:
@@ -640,6 +738,9 @@ def main():
     for token in sorted(UNIT_TYPES):
         line("  unit type %s" % token, [r for r in rep if r["unitType"] == token])
     line("  NO unit type (property has no FAMILY row)", [r for r in rep if not r["unitType"]])
+    print("  result unit types (one per carrying result)   %5d  (%d of them a result of NO "
+          "property in the draft)" % (len(m["carriers"]),
+                                      sum(1 for v in m["carriers"].values() if not v)))
     line("  a specific quantity kind",
          [r for r in rep if r["kind"] not in (None, "DimensionlessRatio")])
     line("  only DimensionlessRatio", [r for r in rep if r["kind"] == "DimensionlessRatio"])
