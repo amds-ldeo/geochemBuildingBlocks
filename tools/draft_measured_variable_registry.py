@@ -97,11 +97,12 @@ _UNINFORMATIVE = {"", "missing", "n/a", "none", "unknown"}
 # a cerium column; the summary counts the rows corrected, so the divergence stays a number.
 DESCRIPTION_FIXES = {
     ("ExtCal.Average 140Ce (KED)", "calculated concentraions of 140Ca in ppm"):
-        "calculated concentrations of 140Ce in ppm",
-    ("Ce", "calculated concentraions of Ca in ppm"): "calculated concentrations of Ce in ppm",
+        "calculated concentration of 140Ce in ppm",
+    ("Ce", "calculated concentraions of Ca in ppm"): "calculated concentration of Ce in ppm",
 }
-# A misspelling, corrected wherever a description carries it.
-DESCRIPTION_SPELLING = {"concentraions": "concentrations"}
+# A misspelling, corrected wherever a description carries it. To the SINGULAR: a species has one
+# concentration at a time, so the plural the records meant is wrong as well as misspelled.
+DESCRIPTION_SPELLING = {"concentraions": "concentration"}
 
 
 def corrected(name, desc):

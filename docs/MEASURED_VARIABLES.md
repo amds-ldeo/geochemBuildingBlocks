@@ -336,10 +336,10 @@ and the draft tool now reads three of them differently from how the records writ
 another column: the `ExtCal.Average 140Ce (KED)` column is described in six records as
 "calculated concentraions of 140Ca in ppm" and the `Ce` column in six others as "... of Ca in
 ppm"; both name calcium on a cerium column. `DESCRIPTION_SPELLING` corrects "concentraions"
-wherever it occurs. 695 instances are affected (683 by the spelling alone), and the summary
+wherever it occurs, to the singular "concentration": a species has one concentration at a time. 695 instances are affected (683 by the spelling alone), and the summary
 counts them. The two cerium properties had stood apart from their family because the species
 in the description did not match the column; they are now members of `calc-conc-ppm`, which is
-"calculated concentrations of {species} in ppm". **The records themselves are unchanged** and
+"calculated concentration of {species} in ppm". **The records themselves are unchanged** and
 still say calcium: that is a correction for whoever holds them, not something this draft can
 make.
 

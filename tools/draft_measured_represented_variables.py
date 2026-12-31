@@ -159,7 +159,7 @@ ABBREV = {
     "Average {species} current of the sample during the run (in nano-Ampere)": "avg-curr-nA",
     "Average {species} signal intensity": "avg-sig-inten",
     "Background x-ray count rate": "bkg-xray-cps",
-    "calculated concentrations of {species} in ppm": "calc-conc-ppm",
+    "calculated concentration of {species} in ppm": "calc-conc-ppm",
     "cation": "cation",
     "detection limit": "det-lim",
     "Detection limit (3 sigma)": "det-lim-3s",
